@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html class="box-border" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta content="Cửa hàng tinh dầu xịt Pnairex và Pranatha." name="description"/>
+    <title>Pnairex &amp; Pranatha | Tinh dầu cho không gian sống</title>
+    <meta http-equiv="Content-Security-Policy"
+          content="form-action 'self' https://formspree.io; connect-src 'self' https://formspree.io;">
+    <link rel="stylesheet" href="../css/output.css">
+</head>
+<body class="box-border m-0 bg-[#F8F6EF] text-[#23352E] leading-[1.6] antialiased">
+<div class="box-border bg-[#102F27] text-[#e4eae2] text-center [padding:7px_14px] text-[11px] tracking-[.08em] [@media(max-width:640px)]:text-[10px]">
+    PNAIREX &amp; PRANATHA   /   TINH DẦU CHO KHÔNG GIAN SỐNG
+</div>
+<!-- Navbar: giữ nguyên tông màu của trang, cố định khi cuộn. -->
+<header class="box-border sticky top-0 z-40 bg-[#F8F6EF] border-b border-[#dfe4db]">
+    <nav aria-label="Điều hướng chính"
+         class="box-border max-w-[1180px] mx-auto px-6 flex items-center justify-between gap-3 min-h-[78px] [@media(max-width:640px)]:px-[17px] [@media(max-width:640px)]:min-h-[65px]">
+        <a href="/tinhdauduoichuotmuoi" class="flex min-w-0 items-center gap-3 max-[400px]:gap-2">
+            <img src="/logo/logo.ico" alt="Logo LanVy Shop" width="199" height="103"
+                 class="block w-[80px] max-[640px]:w-[58px] h-auto shrink-0 object-contain">
+            <span class="border-l border-[#ccd7cb] pl-3 max-[400px]:pl-2 text-[21px] max-[640px]:text-[17px] font-extrabold leading-tight text-[#194438] whitespace-nowrap">LanVy Shop</span>
+        </a>
+        <button id="cartBtn" type="button"
+                class="box-border inline-flex shrink-0 items-center justify-center gap-2 rounded-[10px] border border-[#194438] bg-[#194438] px-4 py-2.5 text-[14px] font-bold text-white cursor-pointer hover:bg-[#102F27] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 max-[640px]:px-3 max-[640px]:text-[12px] max-[400px]:gap-1.5 max-[400px]:px-2">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 class="size-5 shrink-0">
+                <path d="M2 3h2l2.5 12h12.7l2.3-9H5"/>
+                <circle cx="9" cy="20" r="1.5"/>
+                <circle cx="18" cy="20" r="1.5"/>
+            </svg>
+            <span class="whitespace-nowrap">Giỏ hàng</span>
+            <span id="cartCount" aria-live="polite"
+                  class="inline-flex min-w-[22px] h-[22px] items-center justify-center rounded-full bg-[#E8B45B] px-1.5 text-[11px] font-extrabold tabular-nums text-[#102F27]">0</span>
+        </button>
+    </nav>
+</header>
+<main class="box-border max-w-[1180px] [margin:auto] [padding:0_24px] [@media(max-width:640px)]:[padding:0_17px]">
+    <div class="box-border text-[12px] text-[#748075] [margin:28px_0_18px] [@media(max-width:640px)]:mt-[17px]">Trang
+        chủ   /   Tinh dầu xịt   /   <span class="box-border" id="crumb">Pnairex</span></div>
+    <!-- 01. Gallery + thông tin sản phẩm -->
+    <section
+            class="box-border grid grid-cols-[1.04fr_1fr] gap-[64px] items-start [@media(max-width:850px)]:gap-[30px] [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[22px]"
+            id="san-pham">
+        <div class="box-border">
+            <div class="box-border relative bg-[#e5e9dd] rounded-[20px] overflow-hidden aspect-square [@media(max-width:640px)]:aspect-square">
+                <img alt="Chai tinh dầu Pnairex" class="box-border block w-full h-full object-cover object-[center_52%]"
+                     id="mainImage" src="./img/pnairex-01.webp"/><span
+                    class="box-border absolute top-[18px] left-[18px] bg-[#F8F6EF] [padding:7px_13px] text-[11px] tracking-[.08em] font-bold rounded-[50px]"
+                    id="photoTag">PNAIREX / 200 ML</span><span
+                    class="box-border absolute right-[16px] bottom-[16px] bg-[#102f27d9] text-white rounded-[30px] [padding:5px_12px] text-[11px]"
+                    id="counter">01 / 04</span></div>
+            <div aria-label="Thư viện hình ảnh sản phẩm" class="box-border grid grid-cols-4 gap-[10px] mt-[12px]"
+                 id="thumbs"></div>
+        </div>
+        <div class="box-border [padding:8px_0] [@media(max-width:640px)]:p-0">
+            <div class="box-border text-[11px] tracking-[.18em] uppercase font-bold text-[#567467]" id="productEyebrow">
+                01 / PNAIREX
+            </div>
+            <h1 class="box-border [margin:12px_0_15px] tracking-[-.045em] leading-[1.15] text-[clamp(32px,4.2vw,55px)] font-bold text-[#102F27] [@media(max-width:640px)]:text-[36px]"
+                id="productTitle">Tinh dầu xịt<br class="box-border"/>đuổi chuột</h1>
+            <p class="box-border m-0 text-[15px] text-[#65746a] max-w-[470px]" id="productIntro">Dạng chai xịt tiện
+                dụng, thiết kế cho nhu cầu chăm sóc không gian sống.
+                Dung tích 200 ml.</p>
+            <div class="box-border flex items-center flex-wrap gap-[9px] text-[12px] [margin:16px_0] text-[#68766c]">
+                <span aria-label="4,7 sao" class="box-border text-[#a96c13] tracking-[2px]">★★★★★</span><b
+                    class="box-border">4,7</b><span class="box-border">· 957 đánh giá · 1,6K lượt mua</span><span
+                    class="box-border text-[10px] text-[#758177]">(minh họa)</span></div>
+            <hr class="box-border border-0 [border-top:1px_solid_#dfe4db] [margin:20px_0]"/>
+            <div class="box-border text-[25px] text-[#194438] font-bold tracking-[-.04em]">Liên hệ báo giá</div>
+            <p class="box-border m-0 text-[12px] text-[#788276]">Giá bán sẽ được cập nhật sau.</p>
+            <div class="box-border mt-[19px] text-[14px] font-bold">Chọn dòng sản
+                phẩm
+            </div>
+            <div class="box-border grid grid-cols-2 gap-[10px] [margin:10px_0_18px]">
+                <button aria-pressed="true"
+                        class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] bg-[#fffdf7] [border:1px_solid_#d8dfd5] flex items-center gap-[10px] rounded-[12px] text-left [padding:11px] text-[#23352E] [@media(max-width:640px)]:[padding:9px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed aria-pressed:[border:1.5px_solid_#194438] aria-pressed:bg-[#e9eee5] aria-pressed:[box-shadow:0_0_0_1px_#194438]"
+                        data-product="mouse" type="button"><span
+                        class="box-border w-[28px] h-[34px] flex-none rounded-[6px] block [background:linear-gradient(180deg,#194438_36%,#e8b45b_36%)]"></span><span
+                        class="box-border"><b class="box-border text-[13px] block leading-[1.3]">Pnairex</b><small
+                        class="box-border text-[11px] text-[#718075] block">Xịt đuổi chuột</small></span>
+                </button>
+                <button aria-pressed="false"
+                        class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] bg-[#fffdf7] [border:1px_solid_#d8dfd5] flex items-center gap-[10px] rounded-[12px] text-left [padding:11px] text-[#23352E] [@media(max-width:640px)]:[padding:9px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed aria-pressed:[border:1.5px_solid_#194438] aria-pressed:bg-[#e9eee5] aria-pressed:[box-shadow:0_0_0_1px_#194438]"
+                        data-product="mosquito" type="button"><span
+                        class="box-border w-[28px] h-[34px] flex-none rounded-[6px] block [background:linear-gradient(180deg,#f1f1e9_24%,#194438_24%)]"></span><span
+                        class="box-border"><b class="box-border text-[13px] block leading-[1.3]">Pranatha</b><small
+                        class="box-border text-[11px] text-[#718075] block">Xịt đuổi muỗi</small></span>
+                </button>
+            </div>
+            <p class="box-border m-0 text-[14px] font-bold">Số lượng</p>
+            <div class="box-border flex gap-[14px] items-center mt-[8px]">
+                <div class="box-border [border:1px_solid_#cfd9cf] rounded-[9px] flex items-center overflow-hidden bg-[#fffdf7]">
+                    <button aria-label="Giảm số lượng"
+                            class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] border-0 bg-transparent w-[40px] h-[43px] text-[#194438] text-[20px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                            id="minus" type="button">−
+                    </button>
+                    <span aria-live="polite" class="box-border min-w-[38px] text-center font-bold text-[14px]"
+                          id="quantity">1</span>
+                    <button aria-label="Tăng số lượng"
+                            class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] border-0 bg-transparent w-[40px] h-[43px] text-[#194438] text-[20px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                            id="plus" type="button">+
+                    </button>
+                </div>
+                <span class="box-border text-[#66766c] text-[13px]">Chai 200 ml</span></div>
+            <div class="box-border grid gap-[9px] mt-[17px]">
+                <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-[#194438] text-white focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#102F27]"
+                        id="addBtn" type="button">Thêm vào giỏ hàng
+                </button>
+                <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-[#E8B45B] [border-color:#e8b45b] text-[#102F27] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                        id="buyBtn" type="button">Mua ngay
+                </button>
+                <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-transparent text-[#194438] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                        id="contactBtn" type="button">Liên hệ tư vấn
+                </button>
+            </div>
+            <div class="box-border grid grid-cols-3 gap-[10px] mt-[20px] [border-top:1px_solid_#dfe4db] pt-[15px] [@media(max-width:640px)]:gap-[6px]">
+                <div class="box-border text-[12px] text-[#68766c]"><b
+                        class="box-border block text-[#194438] text-[13px] [@media(max-width:640px)]:text-[12px]">200
+                    ml</b>Dung tích
+                </div>
+                <div class="box-border text-[12px] text-[#68766c]"><b
+                        class="box-border block text-[#194438] text-[13px] [@media(max-width:640px)]:text-[12px]">Dạng
+                    xịt</b>Thiết kế vòi xịt
+                </div>
+                <div class="box-border text-[12px] text-[#68766c]"><b
+                        class="box-border block text-[#194438] text-[13px] [@media(max-width:640px)]:text-[12px]">Việt
+                    Nam</b>Xuất xứ trên nhãn
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 02. Mô tả + ảnh minh họa -->
+    <section class="box-border [padding:78px_0_0] [@media(max-width:640px)]:pt-[50px]" id="mo-ta">
+        <div class="box-border text-[11px] tracking-[.18em] uppercase font-bold text-[#567467]">01 / Product details
+        </div>
+        <h2 class="box-border [margin:8px_0_17px] tracking-[-.045em] leading-[1.15] text-[clamp(28px,4vw,42px)] text-[#102F27]">
+            Thông tin sản phẩm</h2>
+        <div class="box-border grid grid-cols-2 gap-[55px] items-start [@media(max-width:850px)]:gap-[25px] [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[22px]">
+            <div class="box-border"><p class="box-border m-0 text-[#66766c]" id="description">Pnairex là sản phẩm tinh
+                dầu dạng xịt đuổi chuột. Chai màu hổ phách
+                kết hợp nhãn xanh lá và vàng, dung tích 200 ml. Sử dụng theo hướng dẫn và cảnh báo ghi trên bao bì.</p>
+                <p class="box-border m-0 text-[#66766c] text-[13px] mt-[14px]">Lưu ý: Không uống, không xịt trực tiếp
+                    lên người, vật
+                    nuôi hoặc thực phẩm. Tránh mắt và nguồn lửa. Để xa tầm tay trẻ em.</p></div>
+            <div class="box-border grid gap-[0] mt-[8px] [border-top:1px_solid_#dfe4db]">
+                <div class="box-border flex gap-[16px] justify-between [border-bottom:1px_solid_#dfe4db] [padding:12px_0] text-[14px]">
+                    <span class="box-border text-[#67766a]">Thương hiệu</span><b class="box-border" id="specBrand">Pnairex</b>
+                </div>
+                <div class="box-border flex gap-[16px] justify-between [border-bottom:1px_solid_#dfe4db] [padding:12px_0] text-[14px]">
+                    <span class="box-border text-[#67766a]">Dòng sản phẩm</span><b class="box-border" id="specType">Xịt
+                    đuổi chuột</b></div>
+                <div class="box-border flex gap-[16px] justify-between [border-bottom:1px_solid_#dfe4db] [padding:12px_0] text-[14px]">
+                    <span class="box-border text-[#67766a]">Dung tích</span><b
+                        class="box-border block text-[#194438] text-[13px] [@media(max-width:640px)]:text-[12px]">200
+                    ml</b></div>
+                <div class="box-border flex gap-[16px] justify-between [border-bottom:1px_solid_#dfe4db] [padding:12px_0] text-[14px]">
+                    <span class="box-border text-[#67766a]">Quy cách</span><b class="box-border">Chai có vòi xịt</b>
+                </div>
+            </div>
+        </div>
+        <div class="box-border grid grid-cols-2 rounded-[20px] overflow-hidden bg-[#194438] text-white mt-[32px] min-h-[310px] [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[22px]">
+            <img alt="Hình ảnh mặt trước và mặt sau sản phẩm"
+                 class="box-border block w-full h-full max-h-[370px] object-contain object-[center] bg-[#163b30] [@media(max-width:640px)]:max-h-[280px]"
+                 id="featureImage" loading="lazy" src="./img/pnairex-02.webp"/>
+            <div class="box-border [padding:45px] self-center [@media(max-width:850px)]:[padding:28px] [@media(max-width:640px)]:[padding:27px]">
+                <div class="box-border text-[11px] tracking-[.18em] uppercase font-bold text-[#E8B45B]">HOME CARE /
+                    COLLECTION
+                </div>
+                <h3 class="box-border [margin:12px_0] text-[clamp(25px,3vw,39px)] leading-[1.15] tracking-[-.04em]"
+                    id="featureTitle">Chăm sóc không gian sống, từ những điều nhỏ nhất.</h3>
+                <p class="box-border m-0 text-[14px] text-[#e0e9de]">Hai dòng sản phẩm, một ngôn ngữ thiết kế. Tìm hiểu
+                    thông tin và chọn loại phù hợp với nhu cầu của
+                    bạn.</p></div>
+        </div>
+    </section>
+    <!-- 03. Đánh giá (dữ liệu minh họa từ phác thảo, không phải phản hồi thật) -->
+    <section class="box-border [padding:78px_0_0] [@media(max-width:640px)]:pt-[50px]" id="danh-gia">
+        <div class="box-border text-[11px] tracking-[.18em] uppercase font-bold text-[#567467]">02 / Customer reviews
+        </div>
+        <h2 class="box-border [margin:8px_0_17px] tracking-[-.045em] leading-[1.15] text-[clamp(28px,4vw,42px)] text-[#102F27]">
+            Đánh giá sản phẩm</h2>
+        <div class="box-border grid grid-cols-[240px_1fr] gap-[44px] [border-top:1px_solid_#dfe4db] pt-[25px] [@media(max-width:850px)]:grid-cols-[190px_1fr] [@media(max-width:850px)]:gap-[24px] [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[18px]">
+            <div class="box-border">
+                <div class="box-border text-[60px] font-bold text-[#194438] leading-[1.1] tracking-[-.07em]">4,7<span
+                        class="box-border text-[22px] text-[#879687]">/5</span></div>
+                <div class="box-border text-[#a96c13] tracking-[2px] text-[19px] [margin:7px_0]">★★★★★</div>
+                <p class="box-border m-0 text-[#66766c] text-[13px]">957 lượt đánh giá · 1,6K lượt mua</p>
+                <p class="box-border m-0 text-[10px] text-[#758177] mt-[7px]">Số liệu mẫu từ bản vẽ, chưa xác minh.</p>
+            </div>
+            <div class="box-border">
+                <article class="box-border [border-bottom:1px_solid_#dfe4db] [padding:0_0_18px] mb-[18px]">
+                    <div class="box-border flex items-center gap-[10px] text-[13px]"><span
+                            class="box-border w-[32px] h-[32px] rounded-[100%] bg-[#e3eade] grid place-items-center font-bold text-[#194438]">A</span><b
+                            class="box-border">Khách hàng mẫu 01</b><span
+                            class="box-border text-[#a96c13] tracking-[2px] ml-auto">★★★★★</span>
+                    </div>
+                    <p class="box-border [margin:10px_0_0_42px] text-[14px] text-[#68766c]">Vị trí hiển thị nội dung
+                        đánh giá thực tế của khách hàng.</p></article>
+                <article class="box-border [border-bottom:1px_solid_#dfe4db] [padding:0_0_18px] mb-[18px]">
+                    <div class="box-border flex items-center gap-[10px] text-[13px]"><span
+                            class="box-border w-[32px] h-[32px] rounded-[100%] bg-[#e3eade] grid place-items-center font-bold text-[#194438]">B</span><b
+                            class="box-border">Khách hàng mẫu 02</b><span
+                            class="box-border text-[#a96c13] tracking-[2px] ml-auto">★★★★★</span>
+                    </div>
+                    <p class="box-border [margin:10px_0_0_42px] text-[14px] text-[#68766c]">Vị trí hiển thị nhận xét và
+                        hình ảnh do khách hàng cung cấp.</p></article>
+                <p class="box-border m-0 text-[#66766c] text-[13px]">Bản demo chưa kết nối dữ liệu đánh giá.</p></div>
+        </div>
+    </section>
+    <!-- 04. Thông tin mua hàng + FAQ -->
+    <section
+            class="box-border [padding:78px_0_0] grid grid-cols-[1fr_1.2fr] gap-[50px] pb-[75px] [@media(max-width:850px)]:gap-[25px] [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[22px] [@media(max-width:640px)]:pt-[50px] [@media(max-width:640px)]:pb-[45px]"
+            id="faq">
+        <div class="box-border">
+            <div class="box-border text-[11px] tracking-[.18em] uppercase font-bold text-[#567467]">03 / Customer care
+            </div>
+            <h2 class="box-border [margin:8px_0_17px] tracking-[-.045em] leading-[1.15] text-[clamp(28px,4vw,42px)] text-[#102F27]">
+                Thông tin mua hàng</h2>
+            <p class="box-border m-0 text-[#66766c]">Những câu hỏi thường gặp trước khi lựa chọn sản phẩm.</p></div>
+        <div class="box-border">
+            <details class="box-border [border-bottom:1px_solid_#dfe4db] [padding:15px_0]" open="">
+                <summary
+                        class="box-border cursor-pointer text-[15px] font-semibold text-[#194438] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4">
+                    Hai dòng sản phẩm khác nhau thế nào?
+                </summary>
+                <p class="box-border m-0 text-[14px] text-[#65746a] [padding:10px_0]">Pnairex là tinh dầu xịt đuổi
+                    chuột; Pranatha là tinh dầu xịt khử mùi đuổi muỗi hương sả chanh.</p>
+            </details>
+            <details class="box-border [border-bottom:1px_solid_#dfe4db] [padding:15px_0]">
+                <summary
+                        class="box-border cursor-pointer text-[15px] font-semibold text-[#194438] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4">
+                    Dung tích sản phẩm là bao nhiêu?
+                </summary>
+                <p class="box-border m-0 text-[14px] text-[#65746a] [padding:10px_0]">Cả hai dòng có dung tích 200 ml
+                    theo thông tin trên nhãn.</p></details>
+            <details class="box-border [border-bottom:1px_solid_#dfe4db] [padding:15px_0]">
+                <summary
+                        class="box-border cursor-pointer text-[15px] font-semibold text-[#194438] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4">
+                    Cần lưu ý gì khi sử dụng?
+                </summary>
+                <p class="box-border m-0 text-[14px] text-[#65746a] [padding:10px_0]">Đọc hướng dẫn trên nhãn, không
+                    uống hoặc xịt trực tiếp vào người, vật nuôi, thực phẩm. Tránh nguồn
+                    lửa và để xa trẻ em.</p></details>
+            <details class="box-border [border-bottom:1px_solid_#dfe4db] [padding:15px_0]">
+                <summary
+                        class="box-border cursor-pointer text-[15px] font-semibold text-[#194438] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4">
+                    Đặt hàng và giao hàng như thế nào?
+                </summary>
+                <p class="box-border m-0 text-[14px] text-[#65746a] [padding:10px_0]">Chọn sản phẩm, số lượng và nhấn
+                    Mua ngay hoặc đặt hàng từ giỏ hàng. Shop sẽ liên hệ xác nhận giá bán, phí giao hàng và các điều kiện
+                    mua hàng.</p></details>
+        </div>
+    </section>
+</main>
+<footer class="box-border bg-[#102F27] text-[#dce7de] [padding:36px_0]">
+    <div class="box-border max-w-[1180px] [margin:auto] [padding:0_24px] flex justify-between gap-[24px] items-center flex-wrap [@media(max-width:640px)]:[padding:0_17px] [@media(max-width:640px)]:items-start">
+        <div class="box-border">
+            <div class="box-border text-[24px] font-extrabold tracking-[-.06em] leading-[1] text-[#F8F6EF] [@media(max-width:640px)]:text-[21px]">
+                Pnairex &amp; Pranatha<small
+                    class="box-border block text-[12px] tracking-[.2em] text-[#aebfb3] mt-[8px]">HOME CARE
+                COLLECTION</small></div>
+        </div>
+        <small class="box-border text-[12px] text-[#aebfb3]">© 2026 · Pnairex &amp; Pranatha</small>
+        <button type="button" id="backToTop"
+                class="box-border [-webkit-tap-highlight-color:transparent] bg-transparent border-0 cursor-pointer [color:inherit] text-[13px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4">
+            Về đầu trang ↑
+        </button>
+    </div>
+</footer>
+<dialog class="box-border m-auto w-[min(92vw,480px)] border-0 rounded-[18px] bg-[#F8F6EF] text-[#23352E] [padding:25px] [box-shadow:0_20px_80px_#102f2744] backdrop:bg-[#102f2777] [&amp;_p]:[margin:10px_0]"
+        id="modal" aria-labelledby="modalTitle">
+    <button aria-label="Đóng"
+            class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] float-right border-0 bg-transparent text-[#194438] text-[24px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
+            id="closeModal">×
+    </button>
+    <h2 class="box-border m-0 tracking-[-.045em] leading-[1.15] text-[28px] mb-[12px]" id="modalTitle">Giỏ hàng</h2>
+    <div class="box-border" id="modalBody"></div>
+    <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-[#194438] text-white w-full mt-[12px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#102F27]"
+            id="modalDone">Đóng
+    </button>
+</dialog>
+<!-- ĐẶT HÀNG: kế thừa cơ chế Formspree từ trang Mẹ Chọn -->
+<dialog id="orderModal" aria-labelledby="orderTitle"
+        class="m-auto w-[calc(100%_-_24px)] max-w-[850px] max-h-[calc(100dvh_-_24px)] overflow-auto overscroll-contain border border-[#CFD9CF] rounded-[18px] bg-[#F8F6EF] text-[#23352E] p-0 shadow-[0_20px_80px_#102f2744] backdrop:bg-[#102f2777]">
+    <header class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#dfe4db] bg-[#F8F6EF] p-4 sm:px-6">
+        <div>
+            <p class="text-[11px] tracking-[.18em] uppercase font-bold text-[#567467]">Pnairex &amp; Pranatha / Home
+                care</p>
+            <h2 id="orderTitle" class="text-[26px] font-bold tracking-[-.045em] text-[#102F27]">Thông tin đặt hàng</h2>
+            <p class="text-[13px] text-[#66766c]">Shop sẽ liên hệ để xác nhận giá và giao hàng.</p>
+        </div>
+        <button id="closeOrder" type="button" aria-label="Đóng form"
+                class="shrink-0 size-10 rounded-[9px] border border-[#CFD9CF] bg-white text-[#194438] text-2xl cursor-pointer disabled:opacity-50">
+            ×
+        </button>
+    </header>
+    <form id="orderForm" action="https://formspree.io/f/xaqzjqjv" method="POST">
+        <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-5 p-4 sm:p-6 items-start">
+            <div class="min-w-0"><h3 class="text-base font-extrabold mb-3 flex items-center gap-2"><span
+                    class="rounded-full bg-[#E9EFE7] text-[#194438] text-xs size-[25px] inline-grid place-items-center">1</span>
+                Thông tin giao hàng</h3>
+                <div class="grid grid-cols-1 min-[361px]:grid-cols-2 gap-3">
+                    <div class="min-w-0 grid gap-[5px] mb-3 [&_label]:text-[.8rem] [&_label]:font-bold"><label
+                            for="fullName">Họ và tên *</label><input
+                            class="w-full min-w-0 border border-[#CFD9CF] bg-white rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#23352E] min-h-[46px] focus:border-[#194438] focus:outline-2 focus:outline-[#E8B45B] focus:outline-offset-1 disabled:bg-[#F0F2EB] disabled:text-[#777]"
+                            id="fullName" name="Ho_Ten" autocomplete="name" required maxlength="100"
+                            placeholder="Nguyễn Văn A"></div>
+                    <div class="min-w-0 grid gap-[5px] mb-3 [&_label]:text-[.8rem] [&_label]:font-bold"><label
+                            for="phone">Số điện thoại *</label><input
+                            class="w-full min-w-0 border border-[#CFD9CF] bg-white rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#23352E] min-h-[46px] focus:border-[#194438] focus:outline-2 focus:outline-[#E8B45B] focus:outline-offset-1 disabled:bg-[#F0F2EB] disabled:text-[#777]"
+                            id="phone" name="So_Dien_Thoai" type="tel" autocomplete="tel" inputmode="tel" required
+                            pattern="[0-9]{10,11}" title="Nhập 10 hoặc 11 chữ số" placeholder="09xxxxxxxx"></div>
+                </div>
+                <div class="flex items-center gap-[15px] flex-wrap mb-3.5 text-[.84rem] [&_label]:flex [&_label]:items-center [&_label]:gap-1.5">
+                    <span class="text-[.8rem] font-bold">Giới tính (tùy chọn):</span><label><input
+                        class="accent-[#194438] size-[17px] m-0 shrink-0" type="radio" name="Gioi_Tinh" value="Nam"> Nam</label><label><input
+                        class="accent-[#194438] size-[17px] m-0 shrink-0" type="radio" name="Gioi_Tinh" value="Nữ">
+                    Nữ</label></div>
+                <div class="py-2.5 px-3 bg-[#E9EFE7] text-[#194438] rounded-[10px] text-[.78rem] mb-[13px] flex items-center gap-2 [&_svg]:size-[19px]">
+                    Chọn địa chỉ TP.HCM theo danh mục cũ trước 01/07/2025 hoặc nhập địa chỉ hiện tại bên dưới. Shop sẽ
+                    xác nhận khả năng giao hàng và phí ship.
+                </div>
+                <label class="flex items-center gap-2 text-sm mb-3 cursor-pointer"><input type="checkbox"
+                                                                                          id="manualAddress"
+                                                                                          class="size-4 accent-[#194438]">
+                    Nhập địa chỉ mới / địa chỉ ngoài danh mục</label>
+                <div id="legacyAddress" class="[&[hidden]]:hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="min-w-0 grid gap-[5px] mb-3 [&_label]:text-[.8rem] [&_label]:font-bold col-span-full">
+                        <label for="province">Tỉnh / Thành phố *</label><select
+                            class="w-full min-w-0 border border-[#CFD9CF] bg-white rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#23352E] min-h-[46px] focus:border-[#194438] focus:outline-2 focus:outline-[#E8B45B] focus:outline-offset-1 disabled:bg-[#F0F2EB] disabled:text-[#777]"
+                            id="province" name="Tinh_Thanh" required autocomplete="address-level1">
+                        <option value="TP.Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                    </select></div>
+                    <div class="min-w-0 grid gap-[5px] mb-3 [&_label]:text-[.8rem] [&_label]:font-bold">
+                        <label for="district">Quận / Huyện / TP *</label><select
+                            class="w-full min-w-0 border border-[#CFD9CF] bg-white rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#23352E] min-h-[46px] focus:border-[#194438] focus:outline-2 focus:outline-[#E8B45B] focus:outline-offset-1 disabled:bg-[#F0F2EB] disabled:text-[#777]"
+                            id="district" name="Quan_Huyen" autocomplete="address-level2" required
+                            aria-describedby="deliveryAreaNote">
+                        <option value="">Chọn quận / huyện / TP</option>
+                    </select></div>
+                    <div class="min-w-0 grid gap-[5px] mb-3 [&_label]:text-[.8rem] [&_label]:font-bold">
+                        <label for="ward">Phường / Xã / Thị trấn *</label><select
+                            class="w-full min-w-0 border border-[#CFD9CF] bg-white rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#23352E] min-h-[46px] focus:border-[#194438] focus:outline-2 focus:outline-[#E8B45B] focus:outline-offset-1 disabled:bg-[#F0F2EB] disabled:text-[#777]"
+                            id="ward" name="Phuong_Xa" required disabled autocomplete="address-level3"
+                            aria-describedby="deliveryAreaNote">
+                        <option value="">Chọn quận / huyện / TP trước</option>
+                    </select></div>
+                </div>
+                <div id="manualFields" hidden class="[&[hidden]]:hidden grid gap-3 sm:grid-cols-2 mb-3">
+                    <label class="grid gap-1 text-sm font-bold">Tỉnh / Thành phố *
+                        <input id="manualProvince" name="Tinh_Thanh" required disabled maxlength="100"
+                               autocomplete="address-level1"
+                               class="w-full min-w-0 rounded-[10px] border border-[#CFD9CF] bg-white p-3 font-normal focus:outline-[#194438]"
+                               placeholder="Tỉnh / thành phố">
+                    </label>
+                    <label class="grid gap-1 text-sm font-bold">Phường / Xã *
+                        <input id="manualWard" name="Phuong_Xa" required disabled maxlength="100"
+                               autocomplete="address-level2"
+                               class="w-full min-w-0 rounded-[10px] border border-[#CFD9CF] bg-white p-3 font-normal focus:outline-[#194438]"
+                               placeholder="Phường / xã">
+                    </label>
+                </div>
+                <p id="deliveryAreaNote" class="text-[.78rem] text-[#66766C] mb-3" aria-live="polite">Shop sẽ xác nhận
+                    phí và khu vực giao hàng.</p>
+                <div class="min-w-0 grid gap-[5px] mb-3 [&_label]:text-[.8rem] [&_label]:font-bold"><label
+                        for="address">Địa chỉ chi tiết *</label><input
+                        class="w-full min-w-0 border border-[#CFD9CF] bg-white rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#23352E] min-h-[46px] focus:border-[#194438] focus:outline-2 focus:outline-[#E8B45B] focus:outline-offset-1 disabled:bg-[#F0F2EB] disabled:text-[#777]"
+                        id="address" name="Dia_Chi" required autocomplete="street-address"
+                        placeholder="Số nhà, tên đường..." maxlength="250"></div>
+                <div class="min-w-0 grid gap-[5px] mb-3 [&_label]:text-[.8rem] [&_label]:font-bold"><label for="note">Ghi
+                    chú (tùy chọn)</label><textarea
+                        class="w-full min-w-0 border border-[#CFD9CF] bg-white rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#23352E] min-h-[46px] focus:border-[#194438] focus:outline-2 focus:outline-[#E8B45B] focus:outline-offset-1 disabled:bg-[#F0F2EB] disabled:text-[#777] resize-y"
+                        id="note" name="Ghi_Chu" rows="2" maxlength="500"
+                        placeholder="Thời gian nhận hàng, lưu ý giao hàng..."></textarea></div>
+            </div>
+            <div class="min-w-0 rounded-[14px] border border-[#dfe4db] bg-[#fffdf7] p-4">
+                <h3 class="text-base font-bold mb-3 flex items-center gap-2"><span
+                        class="rounded-full bg-[#E9EFE7] text-[#194438] text-xs size-[25px] inline-grid place-items-center">2</span>
+                    Sản phẩm đặt hàng</h3>
+                <p class="text-xs text-[#66766c] mb-3">Có thể điều chỉnh số lượng của cả hai loại. Nhập 0 nếu không
+                    mua.</p>
+                <div class="grid gap-3">
+                    <label class="flex items-center gap-3 rounded-[10px] border border-[#dfe4db] bg-white p-3">
+                        <img src="./img/pnairex-01.webp" alt="" class="size-14 shrink-0 object-cover rounded-md">
+                        <span class="flex-1 min-w-0"><strong class="block text-sm text-[#194438]">Pnairex</strong><span
+                                class="block text-xs text-[#66766c]">Xịt đuổi chuột · 200 ml</span></span>
+                        <input id="orderMouse" type="number" min="0" max="99" step="1" value="0" required
+                               inputmode="numeric" aria-label="Số chai Pnairex"
+                               class="w-16 rounded-[8px] border border-[#CFD9CF] p-2 text-center font-bold">
+                    </label>
+                    <label class="flex items-center gap-3 rounded-[10px] border border-[#dfe4db] bg-white p-3">
+                        <img src="./img/pranatha-01.webp" alt="" class="size-14 shrink-0 object-cover rounded-md">
+                        <span class="flex-1 min-w-0"><strong class="block text-sm text-[#194438]">Pranatha</strong><span
+                                class="block text-xs text-[#66766c]">Xịt khử mùi đuổi muỗi · 200 ml</span></span>
+                        <input id="orderMosquito" type="number" min="0" max="99" step="1" value="0" required
+                               inputmode="numeric" aria-label="Số chai Pranatha"
+                               class="w-16 rounded-[8px] border border-[#CFD9CF] p-2 text-center font-bold">
+                    </label>
+                </div>
+                <div class="mt-4 rounded-[10px] bg-[#E9EFE7] p-3 text-sm grid gap-2">
+                    <div class="flex justify-between gap-2"><span>Tổng số lượng</span><strong id="orderCount"
+                                                                                              aria-live="polite">0
+                        chai</strong></div>
+                    <div class="flex justify-between gap-2"><span>Tiền hàng</span><strong>Chờ báo giá</strong></div>
+                    <div class="flex justify-between gap-2"><span>Phí vận chuyển</span><strong>Chờ xác nhận</strong>
+                    </div>
+                    <div class="flex justify-between gap-2 pt-2 border-t border-[#CFD9CF] text-[#194438] font-bold">
+                        <span>Tổng thanh toán</span><span>Chờ xác nhận</span></div>
+                </div>
+                <button id="submitOrder" type="submit"
+                        class="mt-4 w-full rounded-[9px] bg-[#194438] px-4 py-3 font-bold text-white cursor-pointer hover:bg-[#102F27] disabled:opacity-50 disabled:cursor-not-allowed">
+                    Gửi đơn đặt hàng
+                </button>
+                <p class="mt-2 text-xs text-center text-[#66766c]">Thông tin được gửi qua Formspree để shop liên hệ và
+                    xử lý đơn hàng.</p>
+                <p id="formError" role="alert" hidden
+                   class="[&[hidden]]:hidden mt-3 rounded-[9px] bg-[#fce8e6] p-3 text-sm text-[#9b2727]"></p>
+            </div>
+        </div>
+    </form>
+</dialog>
+<dialog id="successOverlay" aria-labelledby="successTitle"
+        class="m-auto w-[calc(100%_-_32px)] max-w-[440px] rounded-[18px] border-0 bg-[#F8F6EF] text-[#23352E] p-6 text-center shadow-[0_20px_80px_#102f2744] backdrop:bg-[#102f2777]">
+    <div class="mx-auto mb-4 grid size-16 place-items-center rounded-full bg-[#E9EFE7] text-[#194438] text-3xl"
+         aria-hidden="true">✓
+    </div>
+    <h2 id="successTitle" class="font-bold text-[26px] tracking-[-.045em] text-[#102F27]">Đã gửi đơn đặt hàng!</h2>
+    <p class="mt-3 text-sm text-[#66766c]">Cảm ơn bạn. Shop sẽ liên hệ để xác nhận sản phẩm, giá bán và phí vận
+        chuyển.</p>
+    <button id="closeSuccess" type="button"
+            class="mt-5 w-full rounded-[9px] bg-[#194438] px-4 py-3 font-bold text-white cursor-pointer hover:bg-[#102F27]">
+        Đã hiểu
+    </button>
+</dialog>
+<div class="box-border fixed bottom-[20px] right-[20px] max-w-[calc(100vw_-_40px)] bg-[#102F27] text-white rounded-[10px] [padding:13px_18px] text-[13px] z-[10] [&amp;[hidden]]:hidden"
+     hidden="" id="toast" role="status"></div>
+<script>
+    // 05. Dữ liệu sản phẩm và tương tác phía client. Đặt hàng qua Formspree; không thanh toán online.
+    const products = {
+        mouse: {
+            brand: 'Pnairex',
+            title: 'Tinh dầu xịt<br>đuổi chuột',
+            type: 'Xịt đuổi chuột',
+            intro: 'Dạng chai xịt tiện dụng, thiết kế cho nhu cầu chăm sóc không gian sống. Dung tích 200 ml.',
+            description: 'Pnairex là sản phẩm tinh dầu dạng xịt đuổi chuột. Chai màu hổ phách kết hợp nhãn xanh lá và vàng, dung tích 200 ml. Sử dụng theo hướng dẫn và cảnh báo ghi trên bao bì.',
+            images: ['./img/pnairex-01.webp', './img/pnairex-02.webp', './img/pnairex-03.webp', './img/pnairex-04.webp'],
+            feature: './img/pnairex-02.webp'
+        },
+        mosquito: {
+            brand: 'Pranatha',
+            title: 'Tinh dầu xịt khử mùi<br>đuổi muỗi',
+            type: 'Xịt khử mùi đuổi muỗi',
+            intro: 'Tinh dầu xịt khử mùi đuổi muỗi hương sả chanh. Dạng chai xịt 200 ml với nhãn xanh lá và trắng.',
+            description: 'Pranatha là tinh dầu xịt khử mùi đuổi muỗi hương sả chanh, dung tích 200 ml. Bao bì có vòi xịt và thân chai màu hổ phách. Sử dụng theo hướng dẫn và cảnh báo ghi trên bao bì.',
+            images: ['./img/pranatha-01.webp', './img/pranatha-02.webp', './img/pranatha-03.webp', './img/pranatha-04.webp'],
+            feature: './img/pranatha-01.webp'
+        }
+    };
+    const $ = id => document.getElementById(id);
+    // Chỉ lưu số lượng sản phẩm, không lưu thông tin cá nhân của khách.
+    const CART_STORAGE_KEY = 'lanvyshop:pnairex-pranatha:cart:v1';
+
+    function parseCart(raw) {
+        try {
+            const saved = JSON.parse(raw);
+            const normalize = value => Number.isInteger(value) ? Math.max(0, Math.min(99, value)) : 0;
+            return {mouse: normalize(saved?.mouse), mosquito: normalize(saved?.mosquito)};
+        } catch (error) {
+            return {mouse: 0, mosquito: 0};
+        }
+    }
+
+    function loadCart() {
+        try {
+            return parseCart(localStorage.getItem(CART_STORAGE_KEY));
+        } catch (error) {
+            console.warn('Không thể đọc giỏ hàng từ localStorage:', error);
+            return {mouse: 0, mosquito: 0};
+        }
+    }
+
+    function saveCart() {
+        try {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        } catch (error) {
+            console.warn('Không thể lưu giỏ hàng vào localStorage:', error);
+        }
+    }
+
+    let selected = 'mouse', quantity = 1, currentImage = 0, cart = loadCart(), toastTimer;
+    const labels = ['Ảnh sản phẩm', 'Góc nhìn sản phẩm', 'Chi tiết nhãn', 'Mặt sau bao bì'];
+
+    function showImage(index) {
+        currentImage = index;
+        const p = products[selected];
+        $('mainImage').src = p.images[index];
+        const image = $('mainImage');
+        image.classList.remove('object-cover', 'object-contain', 'object-[center_52%]', 'object-[center_80%]', 'object-[center_96%]', 'object-center');
+        image.classList.add(index === 0 ? 'object-cover' : 'object-contain', index === 0 ? (selected === 'mouse' ? 'object-[center_80%]' : 'object-[center_96%]') : 'object-center');
+        $('mainImage').alt = p.brand + ' — ' + labels[index];
+        $('counter').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(p.images.length).padStart(2, '0');
+        $('thumbs').querySelectorAll('button').forEach((b, i) => {
+            b.setAttribute('aria-pressed', String(i === index));
+        });
+    }
+
+    function selectProduct(key) {
+        selected = key;
+        const p = products[key];
+        $('crumb').textContent = p.brand;
+        $('productEyebrow').textContent = (key === 'mouse' ? '01' : '02') + ' / ' + p.brand.toUpperCase();
+        $('productTitle').innerHTML = p.title;
+        $('productIntro').textContent = p.intro;
+        $('description').textContent = p.description;
+        $('specBrand').textContent = p.brand;
+        $('specType').textContent = p.type;
+        $('photoTag').textContent = p.brand.toUpperCase() + ' / 200 ML';
+        $('featureImage').src = p.feature;
+        $('featureImage').alt = 'Mặt trước và mặt sau ' + p.brand;
+        document.querySelectorAll('[data-product]').forEach(b => {
+            const active = b.dataset.product === key;
+            b.setAttribute('aria-pressed', String(active));
+        });
+        $('thumbs').replaceChildren();
+        p.images.forEach((src, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'box-border p-0 bg-[#e9eee7] [aspect-ratio:1.2] [border:2px_solid_transparent] rounded-[10px] overflow-hidden cursor-pointer [font:inherit] [-webkit-tap-highlight-color:transparent] aria-pressed:border-[#194438] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed';
+            b.setAttribute('aria-label', labels[i]);
+            const im = document.createElement('img');
+            im.className = 'box-border block w-full h-full object-cover object-[center_55%]';
+            im.src = src;
+            im.alt = labels[i];
+            b.append(im);
+            b.addEventListener('click', () => showImage(i));
+            $('thumbs').append(b);
+        });
+        showImage(0);
+        quantity = 1;
+        updateQty();
+    }
+
+    function updateQty() {
+        $('quantity').textContent = quantity;
+        $('minus').disabled = quantity === 1;
+        $('plus').disabled = quantity === 99;
+    }
+
+    function notify(text) {
+        $('toast').textContent = text;
+        $('toast').hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $('toast').hidden = true, 2800);
+    }
+
+    function countCart() {
+        $('cartCount').textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+    }
+
+    function showModal(title, html) {
+        $('modalTitle').textContent = title;
+        $('modalBody').innerHTML = html;
+        if (!$('modal').open) $('modal').showModal();
+    }
+
+    function showCart() {
+        const rows = Object.keys(cart).filter(k => cart[k] > 0).map(k => `<p><b>${products[k].brand}</b> · ${products[k].type} × ${cart[k]} <button type="button" data-remove="${k}" class="float-right text-[#194438] bg-transparent border-0 underline cursor-pointer focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4">Xóa</button></p>`).join('');
+        showModal('Giỏ hàng', rows || '<p>Giỏ hàng đang trống.</p>');
+        if (rows) {
+            $('modalBody').insertAdjacentHTML('beforeend', '<p class="text-[13px] text-[#66766c]">Giá bán và phí giao hàng sẽ được shop xác nhận.</p><button id="checkoutBtn" type="button" class="mt-3 w-full rounded-[9px] bg-[#E8B45B] text-[#102F27] font-bold p-3 cursor-pointer">Đặt hàng từ giỏ hàng</button>');
+            $('checkoutBtn').onclick = () => openOrder(cart, 'cart');
+            $('modalBody').querySelectorAll('[data-remove]').forEach(b => b.onclick = () => {
+                cart[b.dataset.remove] = 0;
+                saveCart();
+                countCart();
+                showCart();
+            });
+        }
+    }
+
+    // 06. Địa chỉ và Formspree (kế thừa luồng xử lý từ trang Mẹ Chọn).
+    // Danh mục địa chỉ lịch sử của TP.HCM trước 01/07/2025, giữ nguyên từ file 1.
+    const wardsData = {
+        "Quận 1": ["Phường Bến Nghé", "Phường Bến Thành", "Phường Cầu Kho", "Phường Cầu Ông Lãnh", "Phường Cô Giang", "Phường Đa Kao", "Phường Nguyễn Cư Trinh", "Phường Nguyễn Thái Bình", "Phường Phạm Ngũ Lão", "Phường Tân Định"],
+        "Quận 3": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5", "Phường 9", "Phường 11", "Phường 12", "Phường 14", "Phường Võ Thị Sáu"],
+        "Quận 4": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 8", "Phường 9", "Phường 13", "Phường 15", "Phường 16", "Phường 18"],
+        "Quận 5": ["Phường 1", "Phường 2", "Phường 4", "Phường 5", "Phường 7", "Phường 9", "Phường 11", "Phường 12", "Phường 13", "Phường 14"],
+        "Quận 6": ["Phường 1", "Phường 2", "Phường 7", "Phường 8", "Phường 9", "Phường 10", "Phường 11", "Phường 12", "Phường 13", "Phường 14"],
+        "Quận 7": ["Phường Bình Thuận", "Phường Phú Mỹ", "Phường Phú Thuận", "Phường Tân Hưng", "Phường Tân Kiểng", "Phường Tân Phong", "Phường Tân Phú", "Phường Tân Quy", "Phường Tân Thuận Đông", "Phường Tân Thuận Tây"],
+        "Quận 8": ["Phường 4", "Phường 5", "Phường 6", "Phường 7", "Phường 14", "Phường 15", "Phường 16", "Phường Hưng Phú", "Phường Rạch Ông", "Phường Xóm Củi"],
+        "Quận 10": ["Phường 1", "Phường 2", "Phường 4", "Phường 6", "Phường 8", "Phường 9", "Phường 10", "Phường 12", "Phường 13", "Phường 14", "Phường 15"],
+        "Quận 11": ["Phường 1", "Phường 3", "Phường 5", "Phường 7", "Phường 8", "Phường 10", "Phường 11", "Phường 14", "Phường 15", "Phường 16"],
+        "Quận 12": ["Phường An Phú Đông", "Phường Đông Hưng Thuận", "Phường Hiệp Thành", "Phường Tân Chánh Hiệp", "Phường Tân Hưng Thuận", "Phường Tân Thới Hiệp", "Phường Tân Thới Nhất", "Phường Thạnh Lộc", "Phường Thạnh Xuân", "Phường Thới An", "Phường Trung Mỹ Tây"],
+        "Quận Bình Tân": ["Phường An Lạc", "Phường An Lạc A", "Phường Bình Hưng Hòa", "Phường Bình Hưng Hòa A", "Phường Bình Hưng Hòa B", "Phường Bình Trị Đông", "Phường Bình Trị Đông A", "Phường Bình Trị Đông B", "Phường Tân Tạo", "Phường Tân Tạo A"],
+        "Quận Bình Thạnh": ["Phường 1", "Phường 2", "Phường 5", "Phường 7", "Phường 11", "Phường 12", "Phường 13", "Phường 14", "Phường 17", "Phường 19", "Phường 22", "Phường 25", "Phường 26", "Phường 27", "Phường 28"],
+        "Quận Gò Vấp": ["Phường 1", "Phường 3", "Phường 5", "Phường 6", "Phường 8", "Phường 10", "Phường 11", "Phường 12", "Phường 14", "Phường 15", "Phường 16", "Phường 17"],
+        "Quận Phú Nhuận": ["Phường 1", "Phường 2", "Phường 4", "Phường 5", "Phường 7", "Phường 8", "Phường 9", "Phường 10", "Phường 11", "Phường 13", "Phường 15"],
+        "Quận Tân Bình": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5", "Phường 6", "Phường 7", "Phường 8", "Phường 9", "Phường 10", "Phường 11", "Phường 12", "Phường 13", "Phường 14", "Phường 15"],
+        "Quận Tân Phú": ["Phường Hiệp Tân", "Phường Hòa Thạnh", "Phường Phú Thạnh", "Phường Phú Thọ Hòa", "Phường Phú Trung", "Phường Sơn Kỳ", "Phường Tân Quý", "Phường Tân Sơn Nhì", "Phường Tân Thành", "Phường Tân Thới Hòa", "Phường Tây Thạnh"],
+        "Thành phố Thủ Đức": ["Phường An Khánh", "Phường An Lợi Đông", "Phường An Phú", "Phường Bình Chiểu", "Phường Bình Thọ", "Phường Bình Trưng Đông", "Phường Bình Trưng Tây", "Phường Cát Lái", "Phường Hiệp Bình Chánh", "Phường Hiệp Bình Phước", "Phường Hiệp Phú", "Phường Linh Chiểu", "Phường Linh Đông", "Phường Linh Tây", "Phường Linh Trung", "Phường Linh Xuân", "Phường Long Bình", "Phường Long Phước", "Phường Long Thạnh Mỹ", "Phường Long Trường", "Phường Phú Hữu", "Phường Phước Bình", "Phường Phước Long A", "Phường Phước Long B", "Phường Tam Bình", "Phường Tam Phú", "Phường Tăng Nhơn Phú A", "Phường Tăng Nhơn Phú B", "Phường Tân Phú", "Phường Thảo Điền", "Phường Thạnh Mỹ Lợi", "Phường Thủ Thiêm", "Phường Trường Thạnh", "Phường Trường Thọ"],
+        "Huyện Bình Chánh": ["Thị trấn Tân Túc", "Xã An Phú Tây", "Xã Bình Chánh", "Xã Bình Hưng", "Xã Bình Lợi", "Xã Đa Phước", "Xã Hưng Long", "Xã Lê Minh Xuân", "Xã Phạm Văn Hai", "Xã Phong Phú", "Xã Qui Đức", "Xã Tân Kiên", "Xã Tân Nhựt", "Xã Tân Quý Tây", "Xã Vĩnh Lộc A", "Xã Vĩnh Lộc B"],
+        "Huyện Cần Giờ": ["Thị trấn Cần Thạnh", "Xã An Thới Đông", "Xã Bình Khánh", "Xã Long Hòa", "Xã Lý Nhơn", "Xã Tam Thôn Hiệp", "Xã Thạnh An"],
+        "Huyện Củ Chi": ["Thị trấn Củ Chi", "Xã An Nhơn Tây", "Xã An Phú", "Xã Bình Mỹ", "Xã Hòa Phú", "Xã Nhuận Đức", "Xã Phạm Văn Cội", "Xã Phú Hòa Đông", "Xã Phú Mỹ Hưng", "Xã Phước Hiệp", "Xã Phước Thạnh", "Xã Phước Vĩnh An", "Xã Tân An Hội", "Xã Tân Phú Trung", "Xã Tân Thạnh Đông", "Xã Tân Thạnh Tây", "Xã Tân Thông Hội", "Xã Thái Mỹ", "Xã Trung An", "Xã Trung Lập Hạ", "Xã Trung Lập Thượng"],
+        "Huyện Hóc Môn": ["Thị trấn Hóc Môn", "Xã Bà Điểm", "Xã Đông Thạnh", "Xã Nhị Bình", "Xã Tân Hiệp", "Xã Tân Thới Nhì", "Xã Tân Xuân", "Xã Thới Tam Thôn", "Xã Trung Chánh", "Xã Xuân Thới Đông", "Xã Xuân Thới Sơn", "Xã Xuân Thới Thượng"],
+        "Huyện Nhà Bè": ["Thị trấn Nhà Bè", "Xã Hiệp Phước", "Xã Long Thới", "Xã Nhơn Đức", "Xã Phú Xuân", "Xã Phước Kiển", "Xã Phước Lộc"]
+    };
+    const form = $('orderForm'), orderModal = $('orderModal'), success = $('successOverlay');
+    const district = $('district'), ward = $('ward'), submitButton = $('submitOrder');
+    const wardCollator = new Intl.Collator('vi', {numeric: true});
+    let sending = false, orderSource = 'direct';
+    Object.keys(wardsData).forEach(name => district.append(new Option(name, name)));
+
+    function populateWards() {
+        const names = wardsData[district.value] || [];
+        ward.replaceChildren(new Option(names.length ? 'Chọn phường / xã / thị trấn' : 'Chọn quận / huyện / TP trước', ''));
+        [...names].sort(wardCollator.compare).forEach(name => ward.append(new Option(name, name)));
+        ward.disabled = $('manualAddress').checked || !names.length;
+    }
+
+    function syncAddressMode() {
+        const manual = $('manualAddress').checked;
+        $('legacyAddress').hidden = manual;
+        $('legacyAddress').classList.toggle('hidden', manual);
+        $('manualFields').hidden = !manual;
+        $('province').disabled = district.disabled = manual;
+        $('manualProvince').disabled = $('manualWard').disabled = !manual;
+        populateWards();
+    }
+
+    district.addEventListener('change', populateWards);
+    $('manualAddress').addEventListener('change', syncAddressMode);
+    syncAddressMode();
+
+    function orderQuantities() {
+        return {mouse: $('orderMouse').valueAsNumber, mosquito: $('orderMosquito').valueAsNumber};
+    }
+
+    function updateOrderSummary() {
+        const q = orderQuantities();
+        $('orderCount').textContent = ((Number.isFinite(q.mouse) ? q.mouse : 0) + (Number.isFinite(q.mosquito) ? q.mosquito : 0)) + ' chai';
+        $('formError').hidden = true;
+    }
+
+    $('orderMouse').addEventListener('input', updateOrderSummary);
+    $('orderMosquito').addEventListener('input', updateOrderSummary);
+
+    function syncOrderScroll() {
+        document.body.classList.toggle('overflow-hidden', orderModal.open || success.open);
+    }
+
+    function openOrder(items, source) {
+        if (sending || orderModal.open) return;
+        orderSource = source;
+        $('orderMouse').value = items.mouse || 0;
+        $('orderMosquito').value = items.mosquito || 0;
+        updateOrderSummary();
+        if ($('modal').open) $('modal').close();
+        orderModal.showModal();
+        orderModal.scrollTop = 0;
+        syncOrderScroll();
+    }
+
+    $('closeOrder').onclick = () => {
+        if (!sending) orderModal.close();
+    };
+    orderModal.addEventListener('cancel', e => {
+        if (sending) e.preventDefault();
+    });
+    orderModal.addEventListener('close', syncOrderScroll);
+    $('closeSuccess').onclick = () => success.close();
+    success.addEventListener('close', syncOrderScroll);
+
+    function showOrderError(message) {
+        $('formError').textContent = message;
+        $('formError').hidden = false;
+        $('formError').scrollIntoView({block: 'nearest'});
+    }
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (sending || !form.reportValidity()) return;
+        const q = orderQuantities();
+        if (!Object.values(q).every(n => Number.isInteger(n) && n >= 0 && n <= 99) || q.mouse + q.mosquito < 1) {
+            return showOrderError('Vui lòng chọn ít nhất 1 chai (tối đa 99 chai mỗi loại).');
+        }
+        const manual = $('manualAddress').checked;
+        if (!manual && !(wardsData[district.value] || []).includes(ward.value)) {
+            return showOrderError('Vui lòng chọn đúng quận / huyện và phường / xã.');
+        }
+        if (!$('fullName').value.trim() || !$('address').value.trim() || (manual && (!$('manualProvince').value.trim() || !$('manualWard').value.trim()))) {
+            return showOrderError('Vui lòng nhập đầy đủ họ tên và địa chỉ giao hàng.');
+        }
+        const formData = new FormData(form);
+        const provinceValue = manual ? $('manualProvince').value.trim() : $('province').value;
+        const wardValue = manual ? $('manualWard').value.trim() : ward.value;
+        formData.set('Ho_Ten', $('fullName').value.trim());
+        formData.set('Dia_Chi', $('address').value.trim());
+        formData.set('Dia_Chi_Day_Du', [$('address').value.trim(), wardValue, manual ? '' : district.value, provinceValue].filter(Boolean).join(', '));
+        formData.set('Nguon_Don_Hang', 'Pnairex & Pranatha');
+        formData.set('San_Pham', Object.keys(q).filter(k => q[k] > 0).map(k => `${products[k].brand} - ${products[k].type} 200 ml x ${q[k]} chai`).join('; '));
+        formData.set('Pnairex_So_Luong', String(q.mouse));
+        formData.set('Pranatha_So_Luong', String(q.mosquito));
+        formData.set('Tong_So_Chai', String(q.mouse + q.mosquito));
+        formData.set('Tien_Hang', 'Chờ báo giá');
+        formData.set('Phi_Van_Chuyen', 'Chờ xác nhận');
+        formData.set('Tong_Thanh_Toan', 'Chờ xác nhận');
+        formData.set('Hinh_Thuc_Dat_Hang', orderSource === 'cart' ? 'Giỏ hàng' : 'Mua ngay');
+        formData.set('_subject', 'Đơn đặt hàng Pnairex & Pranatha');
+        $('formError').hidden = true;
+        sending = true;
+        submitButton.disabled = $('closeOrder').disabled = true;
+        submitButton.textContent = 'Đang gửi đơn hàng...';
+        // Khóa các trường sau khi chụp FormData, tránh thay đổi đơn đang gửi.
+        const controls = [...form.querySelectorAll('input, select, textarea')].filter(el => !el.disabled);
+        controls.forEach(el => el.disabled = true);
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {'Accept': 'application/json'}
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            if (orderSource === 'cart') {
+                cart = {mouse: 0, mosquito: 0};
+                saveCart();
+                countCart();
+            }
+            form.reset();
+            orderModal.close();
+            success.showModal();
+            syncOrderScroll();
+        } catch (error) {
+            console.error('Lỗi gửi đơn hàng:', error);
+            showOrderError('Không thể xác nhận gửi đơn. Vui lòng kiểm tra kết nối và thử lại.');
+        } finally {
+            controls.forEach(el => el.disabled = false);
+            // Không gọi populateWards() ở đây vì sẽ xóa phường đã chọn khi gửi lỗi.
+            const manualMode = $('manualAddress').checked;
+            $('province').disabled = district.disabled = manualMode;
+            ward.disabled = manualMode || !district.value;
+            $('manualProvince').disabled = $('manualWard').disabled = !manualMode;
+            if (success.open) syncAddressMode();
+            sending = false;
+            submitButton.disabled = $('closeOrder').disabled = false;
+            submitButton.textContent = 'Gửi đơn đặt hàng';
+        }
+    });
+
+    document.querySelectorAll('[data-product]').forEach(b => b.onclick = () => selectProduct(b.dataset.product));
+    $('minus').onclick = () => {
+        quantity = Math.max(1, quantity - 1);
+        updateQty();
+    };
+    $('plus').onclick = () => {
+        quantity = Math.min(99, quantity + 1);
+        updateQty();
+    };
+    $('addBtn').onclick = () => {
+        const added = Math.min(quantity, 99 - cart[selected]);
+        if (!added) return notify('Giỏ hàng đã đạt 99 chai cho sản phẩm này.');
+        cart[selected] += added;
+        saveCart();
+        countCart();
+        notify('Đã thêm ' + added + ' chai ' + products[selected].brand + ' vào giỏ hàng.');
+    };
+    $('cartBtn').onclick = showCart;
+    $('buyBtn').onclick = () => openOrder({mouse: 0, mosquito: 0, [selected]: quantity}, 'direct');
+    $('contactBtn').onclick = () => showModal('Liên hệ tư vấn', '<p>Vị trí dành cho số điện thoại, Zalo hoặc kênh tư vấn chính thức. Chưa có thông tin liên hệ.</p>');
+    $('closeModal').onclick = $('modalDone').onclick = () => $('modal').close();
+    $('modal').addEventListener('click', e => {
+        if (e.target === $('modal')) $('modal').close();
+    });
+    $('backToTop').onclick = () => window.scrollTo({top: 0, behavior: 'instant'});
+    selectProduct('mouse');
+    countCart(); // Khôi phục bộ đếm từ giỏ hàng đã lưu khi tải lại trang.
+</script>
+</body>
+</html>

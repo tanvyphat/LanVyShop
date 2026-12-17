@@ -7,12 +7,28 @@
     <meta name="description" content="Nước giặt Mẹ Chọn 3 kg hương hoa anh đào. Mua 5 tặng 1 tại LanVy Shop.">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta http-equiv="Content-Security-Policy"
-          content="form-action 'self' https://formspree.io; connect-src 'self' https://formspree.io;">
+          content="form-action 'self' https://formspree.io; connect-src 'self' https://formspree.io https://www.facebook.com https://connect.facebook.net;">
     <title>LanVy Shop | Mẹ Chọn — Mua 5 tặng 1 | Siêu sale đến 20/12</title>
     <link rel="icon" href="/logo/logo.ico" type="image/webp">
     <link rel="stylesheet" href="/css/output.css">
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1899022961456821');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', {content_name: 'Nuoc giat Me Chon 3kg', content_type: 'product'});
+    </script>
+    <!-- End Meta Pixel Code -->
 </head>
 <body class="m-0 bg-[#fff9f5] text-[#22253a] font-sans leading-[1.6] antialiased pb-[calc(77px_+_env(safe-area-inset-bottom))] min-[761px]:pb-0 [&_h1]:leading-[1.2] [&_h2]:leading-[1.2] [&_h3]:leading-[1.2] [&_h1]:tracking-[-.035em] [&_h2]:tracking-[-.035em] [&_h3]:tracking-[-.035em]">
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1899022961456821&amp;ev=PageView&amp;noscript=1"></noscript>
 <!-- Inline SVG icons: no external icon library needed -->
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
     <symbol id="i-bag" viewBox="0 0 24 24">
@@ -575,6 +591,24 @@
         document.body.classList.toggle('overflow-hidden', modal.open || success.open)
     }
 
+    // Pixel: lỗi tracking không được làm gián đoạn chức năng đặt hàng.
+    function trackMetaEvent(eventName, p) {
+        try {
+            if (typeof window.fbq === 'function') {
+                window.fbq('track', eventName, {
+                    content_name: p.name,
+                    content_ids: ['mechon-' + p.id],
+                    content_type: 'product',
+                    value: p.price,
+                    currency: 'VND',
+                    num_items: p.qty
+                });
+            }
+        } catch (error) {
+            console.warn('Meta Pixel:', error);
+        }
+    }
+
     function openModal(id = 'combo', trigger = null) {
         if (sending || modal.open || (CLOSE_ORDERS_AT_DEADLINE && Date.now() >= END_TIME)) return;
         lastTrigger = trigger || document.activeElement;
@@ -584,6 +618,7 @@
         updateTimer();
         errorBox.hidden = true;
         modal.showModal();
+        trackMetaEvent('InitiateCheckout', selectedPackage());
         syncScroll();
         modal.scrollTop = 0;
         $('closeOrder').focus({preventScroll: true})
@@ -670,6 +705,8 @@
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }
+
+            trackMetaEvent('Lead', p);
 
             // Reset form sau khi gửi thành công
             form.reset();

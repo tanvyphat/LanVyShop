@@ -30,8 +30,15 @@
         {
             name: 'Nước giặt Mẹ Chọn',
             description: 'Hương hoa anh đào | 3000gr',
-            image: '/nuocgiatmechon/nuocgiatmechon.jpg',
+            image: '/nuocgiatmechon/hinhdaidien.jpg',
             url: '/nuocgiatmechon',
+            active: true
+        },
+        {
+            name: 'Tinh dầu đuổi chuột, muỗi',
+            description: 'Hương sả chanh | Hương quế, bạc hà',
+            image: '/tinhdauduoichuotmuoi/anhdaidien.jpg',
+            url: '/tinhdauduoichuotmuoi',
             active: true
         },
         {
@@ -39,7 +46,7 @@
             description: 'Sắp ra mắt',
             image: '',
             url: '',
-            active: false
+            active: false,
         }
     ];
     const list = document.getElementById('productList');
@@ -48,7 +55,7 @@
         if (product.active) card.href = product.url;
         card.className = 'flex items-center gap-3 sm:gap-5 bg-white border border-[#eadfe0] rounded-2xl overflow-hidden shadow-sm min-h-24 pr-4 ' + (product.active ? 'hover:border-[#c81936] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[#c81936] transition' : 'opacity-75');
         const imageBox = document.createElement('div');
-        imageBox.className = 'relative shrink-0 w-24 sm:w-28 self-stretch min-h-24 bg-[#f5eff0] border-r border-[#eadfe0] grid place-items-center';
+        imageBox.className = 'relative shrink-0 w-24 sm:w-28 aspect-square bg-[#f5eff0] border-r border-[#eadfe0] grid place-items-center';
         const fallback = document.createElement('span');
         fallback.className = 'text-xs text-[#686a7b] text-center px-2';
         fallback.textContent = 'Ảnh sản phẩm';
