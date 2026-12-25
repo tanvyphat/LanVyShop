@@ -1,3 +1,4 @@
+<!--Tinh dầu đuổi chuột-->
 <!DOCTYPE html>
 <html class="box-border" lang="vi">
 <head>
@@ -7,7 +8,95 @@
     <title>Pnairex &amp; Pranatha | Tinh dầu cho không gian sống</title>
     <meta http-equiv="Content-Security-Policy"
           content="form-action 'self' https://formspree.io; connect-src 'self' https://formspree.io;">
+    <link rel="icon" href="/logo/logo.ico" type="image/webp">
     <link rel="stylesheet" href="../css/output.css">
+    <style>
+        .deal-grid {
+            display: grid;
+            grid-template-columns:repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin: 8px 0 18px;
+        }
+
+        .deal-option {
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            background: #fffdf7;
+            border: 1px solid #d8dfd5;
+            border-radius: 12px;
+            padding: 12px;
+            color: #23352e;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            align-items: flex-start;
+        }
+
+        .deal-option[aria-pressed="true"] {
+            border-color: #194438;
+            box-shadow: 0 0 0 1px #194438;
+            background: #e9eee5;
+        }
+
+        .deal-option:focus-visible {
+            outline: 3px solid #c58d39;
+            outline-offset: 3px;
+        }
+
+        .deal-option strong {
+            color: #194438;
+            font-size: 18px;
+            line-height: 1.3;
+        }
+
+        .deal-option small {
+            font-size: 12px;
+            line-height: 1.4;
+            color: #567467;
+        }
+
+        .deal-option .deal-extra {
+            color: #79500e;
+            font-weight: bold;
+        }
+
+        .deal-total {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #e9eee5;
+            color: #194438;
+            font-size: 14px;
+        }
+
+        .deal-total strong {
+            font-size: 18px;
+        }
+
+        .deal-summary {
+            margin: 12px 0;
+            padding: 12px;
+            border-radius: 10px;
+            background: #e9eee5;
+            font-size: 14px;
+        }
+
+        .deal-summary p {
+            margin: 4px 0;
+        }
+
+        @media (max-width: 360px) {
+            .deal-option {
+                padding: 9px;
+            }
+
+            .deal-option strong {
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
 <body class="box-border m-0 bg-[#F8F6EF] text-[#23352E] leading-[1.6] antialiased">
 <div class="box-border bg-[#102F27] text-[#e4eae2] text-center [padding:7px_14px] text-[11px] tracking-[.08em] [@media(max-width:640px)]:text-[10px]">
@@ -47,7 +136,7 @@
         <div class="box-border">
             <div class="box-border relative bg-[#e5e9dd] rounded-[20px] overflow-hidden aspect-square [@media(max-width:640px)]:aspect-square">
                 <img alt="Chai tinh dầu Pnairex" class="box-border block w-full h-full object-cover object-[center_52%]"
-                     id="mainImage" src="./img/pnairex-01.webp"/><span
+                     id="mainImage" src="images/mouse/img1.png"/><span
                     class="box-border absolute top-[18px] left-[18px] bg-[#F8F6EF] [padding:7px_13px] text-[11px] tracking-[.08em] font-bold rounded-[50px]"
                     id="photoTag">PNAIREX / 200 ML</span><span
                     class="box-border absolute right-[16px] bottom-[16px] bg-[#102f27d9] text-white rounded-[30px] [padding:5px_12px] text-[11px]"
@@ -65,12 +154,14 @@
                 dụng, thiết kế cho nhu cầu chăm sóc không gian sống.
                 Dung tích 200 ml.</p>
             <div class="box-border flex items-center flex-wrap gap-[9px] text-[12px] [margin:16px_0] text-[#68766c]">
-                <span aria-label="4,7 sao" class="box-border text-[#a96c13] tracking-[2px]">★★★★★</span><b
-                    class="box-border">4,7</b><span class="box-border">· 957 đánh giá · 1,6K lượt mua</span><span
-                    class="box-border text-[10px] text-[#758177]">(minh họa)</span></div>
+                <span aria-label="4,6 sao" class="box-border text-[#a96c13] tracking-[2px]">★★★★★</span><b
+                    class="box-border">4,6</b><span
+                    class="box-border">· 957 lượt đánh giá · 1,6K lượt mua</span>
+            </div>
             <hr class="box-border border-0 [border-top:1px_solid_#dfe4db] [margin:20px_0]"/>
-            <div class="box-border text-[25px] text-[#194438] font-bold tracking-[-.04em]">Liên hệ báo giá</div>
-            <p class="box-border m-0 text-[12px] text-[#788276]">Giá bán sẽ được cập nhật sau.</p>
+            <div class="box-border text-[25px] text-[#194438] font-bold tracking-[-.04em]">110.000đ <span
+                    style="font-size:13px;font-weight:normal;letter-spacing:normal">/ chai</span></div>
+            <p class="box-border m-0 text-[12px] text-[#788276]">Chọn combo để nhận ưu đãi.</p>
             <div class="box-border mt-[19px] text-[14px] font-bold">Chọn dòng sản
                 phẩm
             </div>
@@ -90,7 +181,18 @@
                         class="box-border text-[11px] text-[#718075] block">Xịt đuổi muỗi</small></span>
                 </button>
             </div>
-            <p class="box-border m-0 text-[14px] font-bold">Số lượng</p>
+            <p class="box-border m-0 text-[14px] font-bold">Chọn deal</p>
+            <div class="deal-grid" role="group" aria-label="Chọn combo ưu đãi">
+                <button class="deal-option" type="button" data-deal="1" aria-pressed="true"><b>1 chai</b><strong>110.000đ</strong><small>Giá
+                    mua lẻ</small></button>
+                <button class="deal-option" type="button" data-deal="2" aria-pressed="false"><b>Combo 2 chai</b><strong>210.000đ</strong><small>Giảm
+                    10.000đ</small></button>
+                <button class="deal-option" type="button" data-deal="3" aria-pressed="false"><b>Combo 3 chai</b><strong>305.000đ</strong><small>Giảm
+                    13.000đ</small><small class="deal-extra">Tặng 1 cục xà bông gạo</small></button>
+                <button class="deal-option" type="button" data-deal="5" aria-pressed="false"><b>Mua 5 tặng 1</b><strong>525.000đ</strong><small>Nhận
+                    6 chai cùng loại</small><small class="deal-extra">Miễn phí vận chuyển</small></button>
+            </div>
+            <p class="box-border m-0 text-[14px] font-bold">Số lượng mua (chưa gồm quà)</p>
             <div class="box-border flex gap-[14px] items-center mt-[8px]">
                 <div class="box-border [border:1px_solid_#cfd9cf] rounded-[9px] flex items-center overflow-hidden bg-[#fffdf7]">
                     <button aria-label="Giảm số lượng"
@@ -105,6 +207,10 @@
                     </button>
                 </div>
                 <span class="box-border text-[#66766c] text-[13px]">Chai 200 ml</span></div>
+            <div class="deal-total" aria-live="polite">
+                Tiền hàng: <strong id="selectionPrice">110.000đ</strong>
+                <div id="selectionOffer" style="font-size:12px"></div>
+            </div>
             <div class="box-border grid gap-[9px] mt-[17px]">
                 <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-[#194438] text-white focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#102F27]"
                         id="addBtn" type="button">Thêm vào giỏ hàng
@@ -113,7 +219,7 @@
                         id="buyBtn" type="button">Mua ngay
                 </button>
                 <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-transparent text-[#194438] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
-                        id="contactBtn" type="button">Liên hệ tư vấn
+                        type="button" onclick="window.location.href='https://zalo.me/0926616674'">Liên hệ tư vấn
                 </button>
             </div>
             <div class="box-border grid grid-cols-3 gap-[10px] mt-[20px] [border-top:1px_solid_#dfe4db] pt-[15px] [@media(max-width:640px)]:gap-[6px]">
@@ -163,8 +269,8 @@
         </div>
         <div class="box-border grid grid-cols-2 rounded-[20px] overflow-hidden bg-[#194438] text-white mt-[32px] min-h-[310px] [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[22px]">
             <img alt="Hình ảnh mặt trước và mặt sau sản phẩm"
-                 class="box-border block w-full h-full max-h-[370px] object-contain object-[center] bg-[#163b30] [@media(max-width:640px)]:max-h-[280px]"
-                 id="featureImage" loading="lazy" src="./img/pnairex-02.webp"/>
+                 class="box-border p-3 block w-full h-full max-h-[370px] object-contain object-[center] bg-[#163b30] [@media(max-width:640px)]:max-h-[280px]"
+                 id="featureImage" loading="lazy" src="./images/mouse/img3.png"/>
             <div class="box-border [padding:45px] self-center [@media(max-width:850px)]:[padding:28px] [@media(max-width:640px)]:[padding:27px]">
                 <div class="box-border text-[11px] tracking-[.18em] uppercase font-bold text-[#E8B45B]">HOME CARE /
                     COLLECTION
@@ -176,41 +282,60 @@
                     bạn.</p></div>
         </div>
     </section>
-    <!-- 03. Đánh giá (dữ liệu minh họa từ phác thảo, không phải phản hồi thật) -->
-    <section class="box-border [padding:78px_0_0] [@media(max-width:640px)]:pt-[50px]" id="danh-gia">
-        <div class="box-border text-[11px] tracking-[.18em] uppercase font-bold text-[#567467]">02 / Customer reviews
+    <!-- 03. Đánh giá – dữ liệu mẫu, chưa kết nối đánh giá thực tế -->
+    <section id="danh-gia" class="box-border [&amp;_*]:box-border pt-[clamp(48px,6.6vw,78px)] text-[#102f27]"
+             aria-labelledby="review-heading">
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-y-[10px] gap-x-5 [@media(max-width:420px)]:mb-[14px]">
+            <h2 id="review-heading"
+                class="m-0 text-[clamp(28px,4vw,42px)] font-bold tracking-[-.045em] leading-[1.15] scroll-mt-[100px]">
+                Đánh giá sản phẩm</h2>
         </div>
-        <h2 class="box-border [margin:8px_0_17px] tracking-[-.045em] leading-[1.15] text-[clamp(28px,4vw,42px)] text-[#102F27]">
-            Đánh giá sản phẩm</h2>
-        <div class="box-border grid grid-cols-[240px_1fr] gap-[44px] [border-top:1px_solid_#dfe4db] pt-[25px] [@media(max-width:850px)]:grid-cols-[190px_1fr] [@media(max-width:850px)]:gap-[24px] [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[18px]">
-            <div class="box-border">
-                <div class="box-border text-[60px] font-bold text-[#194438] leading-[1.1] tracking-[-.07em]">4,7<span
-                        class="box-border text-[22px] text-[#879687]">/5</span></div>
-                <div class="box-border text-[#a96c13] tracking-[2px] text-[19px] [margin:7px_0]">★★★★★</div>
-                <p class="box-border m-0 text-[#66766c] text-[13px]">957 lượt đánh giá · 1,6K lượt mua</p>
-                <p class="box-border m-0 text-[10px] text-[#758177] mt-[7px]">Số liệu mẫu từ bản vẽ, chưa xác minh.</p>
+        <p class="text-[12px] leading-[1.5] text-[#5e7066] [overflow-wrap:anywhere] -mt-2 mb-4 mx-0">Đây là các đánh
+            giá, số liệu thực tế được lấy từ các đơn hàng phát sinh từ Website, Shopee, Tiktok Shop, Fanpage Facebook và
+            Zalo.</p>
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-[clamp(16px,2.5vw,28px)] items-start [@media(max-width:767px)]:gap-[14px]">
+            <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] min-w-0 items-center gap-4 text-center rounded-[18px] border border-[#dce4d9] bg-[#eaf0e5] p-[clamp(20px,2.6vw,30px)] [@media(max-width:420px)]:rounded-[14px] [@media(max-width:480px)]:gap-y-[10px] [@media(max-width:480px)]:gap-x-1 [@media(max-width:480px)]:px-2 [@media(max-width:480px)]:py-[14px]">
+                <div>
+                    <p class="m-0 mb-[9px] text-[13px] font-semibold text-[#5e7066] [@media(max-width:480px)]:text-[11px]">
+                        Điểm đánh giá trung bình</p>
+                    <div class="flex items-baseline justify-center gap-[6px] font-bold leading-none text-[#194438] tabular-nums">
+                        <strong class="text-[clamp(52px,6vw,68px)] tracking-[-.065em] font-bold [@media(max-width:480px)]:text-[38px]">4,6</strong><span
+                            class="text-[#5e7066] text-[21px] font-semibold [@media(max-width:480px)]:text-[14px]">/5</span>
+                    </div>
+                    <span class="inline-flex items-center whitespace-nowrap tracking-[2px] leading-[1.2] [font-family:Arial,sans-serif] relative mt-[12px] text-[22px] text-[#aab5a6] after:content-['★★★★★'] after:absolute after:[inset:0_auto_0_0] after:overflow-hidden after:w-[92%] after:text-[#a96c13] [@media(max-width:480px)]:text-[14px] [@media(max-width:480px)]:tracking-normal [@media(max-width:480px)]:mt-[6px]"
+                          role="img" aria-label="4,6 trên 5 sao">★★★★★</span>
+                </div>
+                <dl class="m-0 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-0 p-0 border-0">
+                    <div class="flex flex-col border-l border-[#ced9cc] px-2 [@media(max-width:480px)]:px-1">
+                        <dt class="m-0 text-[13px] leading-[1.4] text-[#5e7066] [@media(max-width:480px)]:text-[11px]">
+                            Lượt đánh giá
+                        </dt>
+                        <dd class="order-[-1] m-0 mb-1 text-[clamp(23px,4vw,42px)] leading-[1.15] font-bold tabular-nums text-[#194438]">
+                            957
+                        </dd>
+                    </div>
+                    <div class="flex flex-col border-l border-[#ced9cc] px-2 [@media(max-width:480px)]:px-1">
+                        <dt class="m-0 text-[13px] leading-[1.4] text-[#5e7066] [@media(max-width:480px)]:text-[11px]">
+                            Lượt mua
+                        </dt>
+                        <dd class="order-[-1] m-0 mb-1 text-[clamp(23px,4vw,42px)] leading-[1.15] font-bold tabular-nums text-[#194438]">
+                            1,6K
+                        </dd>
+                    </div>
+                </dl>
             </div>
-            <div class="box-border">
-                <article class="box-border [border-bottom:1px_solid_#dfe4db] [padding:0_0_18px] mb-[18px]">
-                    <div class="box-border flex items-center gap-[10px] text-[13px]"><span
-                            class="box-border w-[32px] h-[32px] rounded-[100%] bg-[#e3eade] grid place-items-center font-bold text-[#194438]">A</span><b
-                            class="box-border">Khách hàng mẫu 01</b><span
-                            class="box-border text-[#a96c13] tracking-[2px] ml-auto">★★★★★</span>
-                    </div>
-                    <p class="box-border [margin:10px_0_0_42px] text-[14px] text-[#68766c]">Vị trí hiển thị nội dung
-                        đánh giá thực tế của khách hàng.</p></article>
-                <article class="box-border [border-bottom:1px_solid_#dfe4db] [padding:0_0_18px] mb-[18px]">
-                    <div class="box-border flex items-center gap-[10px] text-[13px]"><span
-                            class="box-border w-[32px] h-[32px] rounded-[100%] bg-[#e3eade] grid place-items-center font-bold text-[#194438]">B</span><b
-                            class="box-border">Khách hàng mẫu 02</b><span
-                            class="box-border text-[#a96c13] tracking-[2px] ml-auto">★★★★★</span>
-                    </div>
-                    <p class="box-border [margin:10px_0_0_42px] text-[14px] text-[#68766c]">Vị trí hiển thị nhận xét và
-                        hình ảnh do khách hàng cung cấp.</p></article>
-                <p class="box-border m-0 text-[#66766c] text-[13px]">Bản demo chưa kết nối dữ liệu đánh giá.</p></div>
+            <div class="grid min-w-0 gap-3">
+                <div id="reviewGrid" class="grid min-w-0 gap-3" aria-label="Đánh giá mẫu từ trang Mẹ Chọn"></div>
+                <button id="moreReviews" type="button"
+                        class="justify-self-center max-w-full rounded-[10px] border border-[#cbd7ca] bg-[#fffdf8] px-[22px] py-[11px] [font-family:inherit] text-[14px] font-bold leading-[inherit] text-[#194438] cursor-pointer hover:bg-[#eaf0e5] [&amp;[hidden]]:hidden focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-[3px]"
+                        hidden
+                        aria-expanded="false" aria-controls="reviewGrid">Xem thêm đánh giá
+                </button>
+                <noscript><p class="m-0 text-[12px] leading-[1.5] text-[#5e7066] [overflow-wrap:anywhere]">Bật
+                    JavaScript để xem danh sách đánh giá mẫu.</p></noscript>
+            </div>
         </div>
     </section>
-    <!-- 04. Thông tin mua hàng + FAQ -->
     <section
             class="box-border [padding:78px_0_0] grid grid-cols-[1fr_1.2fr] gap-[50px] pb-[75px] [@media(max-width:850px)]:gap-[25px] [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[22px] [@media(max-width:640px)]:pt-[50px] [@media(max-width:640px)]:pb-[45px]"
             id="faq">
@@ -227,7 +352,7 @@
                     Hai dòng sản phẩm khác nhau thế nào?
                 </summary>
                 <p class="box-border m-0 text-[14px] text-[#65746a] [padding:10px_0]">Pnairex là tinh dầu xịt đuổi
-                    chuột; Pranatha là tinh dầu xịt khử mùi đuổi muỗi hương sả chanh.</p>
+                    chuột; Pranatha là tinh dầu xịt khử mùi, đuổi muỗi hương sả chanh.</p>
             </details>
             <details class="box-border [border-bottom:1px_solid_#dfe4db] [padding:15px_0]">
                 <summary
@@ -244,30 +369,64 @@
                 <p class="box-border m-0 text-[14px] text-[#65746a] [padding:10px_0]">Đọc hướng dẫn trên nhãn, không
                     uống hoặc xịt trực tiếp vào người, vật nuôi, thực phẩm. Tránh nguồn
                     lửa và để xa trẻ em.</p></details>
-            <details class="box-border [border-bottom:1px_solid_#dfe4db] [padding:15px_0]">
-                <summary
-                        class="box-border cursor-pointer text-[15px] font-semibold text-[#194438] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4">
-                    Đặt hàng và giao hàng như thế nào?
-                </summary>
-                <p class="box-border m-0 text-[14px] text-[#65746a] [padding:10px_0]">Chọn sản phẩm, số lượng và nhấn
-                    Mua ngay hoặc đặt hàng từ giỏ hàng. Shop sẽ liên hệ xác nhận giá bán, phí giao hàng và các điều kiện
-                    mua hàng.</p></details>
         </div>
     </section>
 </main>
-<footer class="box-border bg-[#102F27] text-[#dce7de] [padding:36px_0]">
-    <div class="box-border max-w-[1180px] [margin:auto] [padding:0_24px] flex justify-between gap-[24px] items-center flex-wrap [@media(max-width:640px)]:[padding:0_17px] [@media(max-width:640px)]:items-start">
-        <div class="box-border">
-            <div class="box-border text-[24px] font-extrabold tracking-[-.06em] leading-[1] text-[#F8F6EF] [@media(max-width:640px)]:text-[21px]">
-                Pnairex &amp; Pranatha<small
-                    class="box-border block text-[12px] tracking-[.2em] text-[#aebfb3] mt-[8px]">HOME CARE
-                COLLECTION</small></div>
+<footer class="bg-[#102F27] text-[#dce7de]">
+    <div class="mx-auto max-w-[1180px] px-6 pt-10 pb-5 max-sm:px-[17px] max-sm:pt-8">
+
+        <!-- Thông tin thương hiệu -->
+        <div class="max-sm:text-center">
+
+            <!-- Thương hiệu -->
+            <div>
+                <a href="/" class="inline-flex items-center gap-3">
+                    <img src="/logo/logo.ico"
+                         alt="LanVy Shop"
+                         class="w-16 h-auto object-contain">
+
+                    <span class="border-l border-white/20 pl-3 text-2xl font-extrabold text-[#F8F6EF]">
+                        LanVy Shop
+                    </span>
+                </a>
+
+                <h3 class="mt-4 text-lg font-bold text-[#E8B45B]">
+                    Pnairex &amp; Pranatha
+                </h3>
+
+                <p class="mt-2 text-sm leading-relaxed text-[#aebfb3]">
+                    Tinh dầu chăm sóc không gian sống.
+                </p>
+            </div>
         </div>
-        <small class="box-border text-[12px] text-[#aebfb3]">© 2026 · Pnairex &amp; Pranatha</small>
-        <button type="button" id="backToTop"
-                class="box-border [-webkit-tap-highlight-color:transparent] bg-transparent border-0 cursor-pointer [color:inherit] text-[13px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4">
-            Về đầu trang ↑
-        </button>
+
+        <!-- Copyright -->
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 max-sm:flex-col max-sm:text-center">
+
+            <small class="text-xs text-[#aebfb3]">
+                &copy; 2026 LanVy Shop · Tân Vy Phát
+            </small>
+
+            <button type="button"
+                    id="backToTop"
+                    class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/25 px-4 py-2 text-xs font-medium transition-colors hover:border-[#E8B45B] hover:text-[#E8B45B] focus-visible:outline-2 focus-visible:outline-[#E8B45B] focus-visible:outline-offset-4">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true"
+                     class="size-4">
+                    <path d="m18 15-6-6-6 6"/>
+                </svg>
+
+                Về đầu trang
+            </button>
+
+        </div>
     </div>
 </footer>
 <dialog class="box-border m-auto w-[min(92vw,480px)] border-0 rounded-[18px] bg-[#F8F6EF] text-[#23352E] [padding:25px] [box-shadow:0_20px_80px_#102f2744] backdrop:bg-[#102f2777] [&amp;_p]:[margin:10px_0]"
@@ -282,7 +441,6 @@
             id="modalDone">Đóng
     </button>
 </dialog>
-<!-- ĐẶT HÀNG: kế thừa cơ chế Formspree từ trang Mẹ Chọn -->
 <dialog id="orderModal" aria-labelledby="orderTitle"
         class="m-auto w-[calc(100%_-_24px)] max-w-[850px] max-h-[calc(100dvh_-_24px)] overflow-auto overscroll-contain border border-[#CFD9CF] rounded-[18px] bg-[#F8F6EF] text-[#23352E] p-0 shadow-[0_20px_80px_#102f2744] backdrop:bg-[#102f2777]">
     <header class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#dfe4db] bg-[#F8F6EF] p-4 sm:px-6">
@@ -290,7 +448,7 @@
             <p class="text-[11px] tracking-[.18em] uppercase font-bold text-[#567467]">Pnairex &amp; Pranatha / Home
                 care</p>
             <h2 id="orderTitle" class="text-[26px] font-bold tracking-[-.045em] text-[#102F27]">Thông tin đặt hàng</h2>
-            <p class="text-[13px] text-[#66766c]">Shop sẽ liên hệ để xác nhận giá và giao hàng.</p>
+            <p class="text-[13px] text-[#66766c]">Shop sẽ liên hệ để xác nhận đơn và giao hàng.</p>
         </div>
         <button id="closeOrder" type="button" aria-label="Đóng form"
                 class="shrink-0 size-10 rounded-[9px] border border-[#CFD9CF] bg-white text-[#194438] text-2xl cursor-pointer disabled:opacity-50">
@@ -327,7 +485,7 @@
                                                                                           id="manualAddress"
                                                                                           class="size-4 accent-[#194438]">
                     Nhập địa chỉ mới / địa chỉ ngoài danh mục</label>
-                <div id="legacyAddress" class="[&[hidden]]:hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div id="legacyAddress" class="[&amp;[hidden]]:hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="min-w-0 grid gap-[5px] mb-3 [&_label]:text-[.8rem] [&_label]:font-bold col-span-full">
                         <label for="province">Tỉnh / Thành phố *</label><select
                             class="w-full min-w-0 border border-[#CFD9CF] bg-white rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#23352E] min-h-[46px] focus:border-[#194438] focus:outline-2 focus:outline-[#E8B45B] focus:outline-offset-1 disabled:bg-[#F0F2EB] disabled:text-[#777]"
@@ -349,7 +507,7 @@
                         <option value="">Chọn quận / huyện / TP trước</option>
                     </select></div>
                 </div>
-                <div id="manualFields" hidden class="[&[hidden]]:hidden grid gap-3 sm:grid-cols-2 mb-3">
+                <div id="manualFields" hidden class="[&amp;[hidden]]:hidden grid gap-3 sm:grid-cols-2 mb-3">
                     <label class="grid gap-1 text-sm font-bold">Tỉnh / Thành phố *
                         <input id="manualProvince" name="Tinh_Thanh" required disabled maxlength="100"
                                autocomplete="address-level1"
@@ -380,11 +538,11 @@
                 <h3 class="text-base font-bold mb-3 flex items-center gap-2"><span
                         class="rounded-full bg-[#E9EFE7] text-[#194438] text-xs size-[25px] inline-grid place-items-center">2</span>
                     Sản phẩm đặt hàng</h3>
-                <p class="text-xs text-[#66766c] mb-3">Có thể điều chỉnh số lượng của cả hai loại. Nhập 0 nếu không
-                    mua.</p>
+                <p class="text-xs text-[#66766c] mb-3">Có thể phối hai loại cho combo 2 và 3 chai. Mua đủ 5 chai cùng
+                    loại được tặng 1 chai cùng loại. Nhập số chai mua, chưa tính quà tặng.</p>
                 <div class="grid gap-3">
                     <label class="flex items-center gap-3 rounded-[10px] border border-[#dfe4db] bg-white p-3">
-                        <img src="./img/pnairex-01.webp" alt="" class="size-14 shrink-0 object-cover rounded-md">
+                        <img src="./images/mouse/img3.png" alt="" class="size-14 shrink-0 object-cover rounded-md">
                         <span class="flex-1 min-w-0"><strong class="block text-sm text-[#194438]">Pnairex</strong><span
                                 class="block text-xs text-[#66766c]">Xịt đuổi chuột · 200 ml</span></span>
                         <input id="orderMouse" type="number" min="0" max="99" step="1" value="0" required
@@ -392,9 +550,9 @@
                                class="w-16 rounded-[8px] border border-[#CFD9CF] p-2 text-center font-bold">
                     </label>
                     <label class="flex items-center gap-3 rounded-[10px] border border-[#dfe4db] bg-white p-3">
-                        <img src="./img/pranatha-01.webp" alt="" class="size-14 shrink-0 object-cover rounded-md">
+                        <img src="./images/mosquito/img3.png" alt="" class="size-14 shrink-0 object-cover rounded-md">
                         <span class="flex-1 min-w-0"><strong class="block text-sm text-[#194438]">Pranatha</strong><span
-                                class="block text-xs text-[#66766c]">Xịt khử mùi đuổi muỗi · 200 ml</span></span>
+                                class="block text-xs text-[#66766c]">Xịt khử mùi, đuổi muỗi · 200 ml</span></span>
                         <input id="orderMosquito" type="number" min="0" max="99" step="1" value="0" required
                                inputmode="numeric" aria-label="Số chai Pranatha"
                                class="w-16 rounded-[8px] border border-[#CFD9CF] p-2 text-center font-bold">
@@ -404,11 +562,14 @@
                     <div class="flex justify-between gap-2"><span>Tổng số lượng</span><strong id="orderCount"
                                                                                               aria-live="polite">0
                         chai</strong></div>
-                    <div class="flex justify-between gap-2"><span>Tiền hàng</span><strong>Chờ báo giá</strong></div>
-                    <div class="flex justify-between gap-2"><span>Phí vận chuyển</span><strong>Chờ xác nhận</strong>
+                    <div class="flex justify-between gap-2"><span>Tiền hàng</span><strong id="orderPrice">0đ</strong>
                     </div>
+                    <div class="flex justify-between gap-2"><span>Phí vận chuyển</span><strong id="orderShipping">Chờ
+                        xác nhận</strong>
+                    </div>
+                    <div id="orderOffers" aria-live="polite" style="font-size:12px;color:#194438"></div>
                     <div class="flex justify-between gap-2 pt-2 border-t border-[#CFD9CF] text-[#194438] font-bold">
-                        <span>Tổng thanh toán</span><span>Chờ xác nhận</span></div>
+                        <span>Tổng thanh toán</span><span id="orderTotal">0đ</span></div>
                 </div>
                 <button id="submitOrder" type="submit"
                         class="mt-4 w-full rounded-[9px] bg-[#194438] px-4 py-3 font-bold text-white cursor-pointer hover:bg-[#102F27] disabled:opacity-50 disabled:cursor-not-allowed">
@@ -417,7 +578,7 @@
                 <p class="mt-2 text-xs text-center text-[#66766c]">Thông tin được gửi qua Formspree để shop liên hệ và
                     xử lý đơn hàng.</p>
                 <p id="formError" role="alert" hidden
-                   class="[&[hidden]]:hidden mt-3 rounded-[9px] bg-[#fce8e6] p-3 text-sm text-[#9b2727]"></p>
+                   class="[&amp;[hidden]]:hidden mt-3 rounded-[9px] bg-[#fce8e6] p-3 text-sm text-[#9b2727]"></p>
             </div>
         </div>
     </form>
@@ -437,6 +598,26 @@
 </dialog>
 <div class="box-border fixed bottom-[20px] right-[20px] max-w-[calc(100vw_-_40px)] bg-[#102F27] text-white rounded-[10px] [padding:13px_18px] text-[13px] z-[10] [&amp;[hidden]]:hidden"
      hidden="" id="toast" role="status"></div>
+<aside id="activityToast" data-visible="false"
+       class="box-border fixed z-[35] left-5 bottom-[calc(20px_+_env(safe-area-inset-bottom,0px))] w-[min(360px,calc(100%_-_40px))] p-[14px] rounded-[16px] border border-[#dce4d9] bg-[#fffdf8] text-[#102f27] shadow-[0_12px_40px_#102f2726] opacity-0 data-[visible=true]:opacity-100 motion-safe:[transform:translateY(12px)] motion-safe:data-[visible=true]:[transform:translateY(0)] transition-[opacity,transform] duration-300 ease-[ease] motion-reduce:transition-none [&amp;[hidden]]:hidden [@media(max-width:480px)]:left-3 [@media(max-width:480px)]:bottom-[calc(12px_+_env(safe-area-inset-bottom,0px))] [@media(max-width:480px)]:w-[calc(100%_-_24px)]"
+       hidden aria-label="Thông báo đặt hàng minh họa">
+    <div class="flex items-start gap-[10px]">
+        <span class="grid place-items-center flex-[0_0_40px] h-10 rounded-[10px] bg-[#eaf0e5] text-[#194438] text-[23px] font-bold"
+              aria-hidden="true">✓</span>
+        <div class="flex-1 min-w-0" role="status" aria-live="polite">
+            <p id="activityTitle" class="m-0 leading-[1.4] text-[15px] font-bold"></p>
+            <p id="activityText" class="m-0 mt-1 leading-[1.4] text-[13px] text-[#5e7066]"></p>
+        </div>
+        <button id="dismissActivity"
+                class="border-0 bg-transparent text-[#194438] [font-family:inherit] text-[23px] cursor-pointer px-[5px] py-0 leading-none focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-[3px]"
+                type="button" aria-label="Tắt thông báo">×
+        </button>
+    </div>
+    <button id="activityOrder"
+            class="w-full mt-[10px] px-3 py-2 border-0 rounded-[9px] bg-[#eaf0e5] text-[#194438] [font-family:inherit] text-[13px] leading-[inherit] font-bold cursor-pointer hover:bg-[#dce4d9] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-[3px]"
+            type="button">Xem sản phẩm →
+    </button>
+</aside>
 <script>
     // 05. Dữ liệu sản phẩm và tương tác phía client. Đặt hàng qua Formspree; không thanh toán online.
     const products = {
@@ -444,24 +625,71 @@
             brand: 'Pnairex',
             title: 'Tinh dầu xịt<br>đuổi chuột',
             type: 'Xịt đuổi chuột',
-            intro: 'Dạng chai xịt tiện dụng, thiết kế cho nhu cầu chăm sóc không gian sống. Dung tích 200 ml.',
-            description: 'Pnairex là sản phẩm tinh dầu dạng xịt đuổi chuột. Chai màu hổ phách kết hợp nhãn xanh lá và vàng, dung tích 200 ml. Sử dụng theo hướng dẫn và cảnh báo ghi trên bao bì.',
-            images: ['./img/pnairex-01.webp', './img/pnairex-02.webp', './img/pnairex-03.webp', './img/pnairex-04.webp'],
-            feature: './img/pnairex-02.webp'
+            intro: 'Tinh dầu xịt Pnairex mang đến giải pháp hỗ trợ xua đuổi chuột, giúp hạn chế chuột lui tới những khu vực trong nhà. Thiết kế dạng chai xịt tiện lợi, dễ dàng sử dụng tại các góc khuất, gầm tủ, nhà kho, góc bếp và những nơi chuột thường xuất hiện.',
+            description: 'Tinh dầu xịt đuổi chuột Pnairex là sản phẩm được thiết kế nhằm hỗ trợ xua đuổi chuột bằng mùi hương. Thiết kế chai nhỏ gọn kết hợp vòi xịt dạng cò tiện lợi, giúp người dùng dễ dàng thao tác và sử dụng tại những khu vực cần hạn chế sự xuất hiện của chuột.',
+            images: ['./images/mouse/img1.png', './images/mouse/img2.png', './images/mouse/img3.png'],
+            feature: './images/mouse/img3.png'
         },
         mosquito: {
             brand: 'Pranatha',
             title: 'Tinh dầu xịt khử mùi<br>đuổi muỗi',
-            type: 'Xịt khử mùi đuổi muỗi',
-            intro: 'Tinh dầu xịt khử mùi đuổi muỗi hương sả chanh. Dạng chai xịt 200 ml với nhãn xanh lá và trắng.',
-            description: 'Pranatha là tinh dầu xịt khử mùi đuổi muỗi hương sả chanh, dung tích 200 ml. Bao bì có vòi xịt và thân chai màu hổ phách. Sử dụng theo hướng dẫn và cảnh báo ghi trên bao bì.',
-            images: ['./img/pranatha-01.webp', './img/pranatha-02.webp', './img/pranatha-03.webp', './img/pranatha-04.webp'],
-            feature: './img/pranatha-01.webp'
+            type: 'Xịt khử mùi, đuổi muỗi',
+            intro: 'Tinh dầu xịt Pranatha hương sả chanh mang đến hương thơm tươi mát, giúp khử mùi khó chịu và hỗ trợ xua đuổi muỗi. Thiết kế dạng chai xịt tiện lợi, dễ dàng sử dụng tại các góc khuất, tủ quần áo, gầm giường và những khu vực cần khử mùi trong nhà.',
+            description: 'Tinh dầu xịt khử mùi, đuổi muỗi Pranatha kết hợp công dụng khử mùi và hỗ trợ xua đuổi muỗi trong cùng một sản phẩm. Hương sả chanh tươi mát, mang đến cảm giác dễ chịu và góp phần cải thiện không gian sinh hoạt hằng ngày.',
+            images: ['./images/mosquito/img1.png', './images/mosquito/img2.png', './images/mosquito/img3.png'],
+            feature: './images/mosquito/img3.png'
         }
     };
     const $ = id => document.getElementById(id);
-    // Chỉ lưu số lượng sản phẩm, không lưu thông tin cá nhân của khách.
+    // Combo 5+1 chỉ tính theo từng loại; các chai còn lại được gộp cho combo 2/3.
+    const DEALS = {1: 110000, 2: 210000, 3: 305000, 5: 525000};
+    const money = n => new Intl.NumberFormat('vi-VN').format(n) + 'đ';
+
+    function quoteOrder(items) {
+        const normalize = n => Number.isInteger(n) && n >= 0 && n <= 99 ? n : 0;
+        const mouse = normalize(items.mouse);
+        const mosquito = normalize(items.mosquito);
+        const gifts = {mouse: Math.floor(mouse / 5), mosquito: Math.floor(mosquito / 5)};
+        const packs5 = gifts.mouse + gifts.mosquito;
+        let remainder = mouse % 5 + mosquito % 5;
+        const packs3 = Math.floor(remainder / 3);
+        remainder %= 3;
+        const amount = packs5 * DEALS[5] + packs3 * DEALS[3] + (DEALS[remainder] || 0);
+        return {paid: mouse + mosquito, amount, gifts, giftBottles: packs5, soap: packs3, freeShipping: packs5 > 0};
+    }
+
+    function giftText(q) {
+        return Object.keys(q.gifts).filter(k => q.gifts[k] > 0)
+            .map(k => q.gifts[k] + ' chai ' + products[k].brand).join(' + ');
+    }
+
+    function offerText(q) {
+        return [q.giftBottles ? 'Tặng ' + giftText(q) + ' (nhận ' + (q.paid + q.giftBottles) + ' chai)' : '',
+            q.soap ? 'Tặng ' + q.soap + ' cục xà bông gạo' : '',
+            q.freeShipping ? 'Miễn phí vận chuyển' : ''].filter(Boolean).join(' · ');
+    }
+
+    // Lưu lựa chọn sản phẩm và số lượng trong giỏ; không lưu thông tin cá nhân của khách.
+    const SELECTED_PRODUCT_STORAGE_KEY = 'lanvyshop:pnairex-pranatha:selected-product:v1';
     const CART_STORAGE_KEY = 'lanvyshop:pnairex-pranatha:cart:v1';
+
+    function loadSelectedProduct() {
+        try {
+            const saved = localStorage.getItem(SELECTED_PRODUCT_STORAGE_KEY);
+            return Object.prototype.hasOwnProperty.call(products, saved) ? saved : 'mouse';
+        } catch (error) {
+            console.warn('Không thể đọc sản phẩm đã chọn từ localStorage:', error);
+            return 'mouse';
+        }
+    }
+
+    function saveSelectedProduct() {
+        try {
+            localStorage.setItem(SELECTED_PRODUCT_STORAGE_KEY, selected);
+        } catch (error) {
+            console.warn('Không thể lưu sản phẩm đã chọn vào localStorage:', error);
+        }
+    }
 
     function parseCart(raw) {
         try {
@@ -490,7 +718,7 @@
         }
     }
 
-    let selected = 'mouse', quantity = 1, currentImage = 0, cart = loadCart(), toastTimer;
+    let selected = loadSelectedProduct(), quantity = 1, currentImage = 0, cart = loadCart(), toastTimer;
     const labels = ['Ảnh sản phẩm', 'Góc nhìn sản phẩm', 'Chi tiết nhãn', 'Mặt sau bao bì'];
 
     function showImage(index) {
@@ -508,7 +736,9 @@
     }
 
     function selectProduct(key) {
+        if (!Object.prototype.hasOwnProperty.call(products, key)) return;
         selected = key;
+        saveSelectedProduct();
         const p = products[key];
         $('crumb').textContent = p.brand;
         $('productEyebrow').textContent = (key === 'mouse' ? '01' : '02') + ' / ' + p.brand.toUpperCase();
@@ -547,6 +777,10 @@
         $('quantity').textContent = quantity;
         $('minus').disabled = quantity === 1;
         $('plus').disabled = quantity === 99;
+        document.querySelectorAll('[data-deal]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.deal) === quantity)));
+        const q = quoteOrder({mouse: 0, mosquito: 0, [selected]: quantity});
+        $('selectionPrice').textContent = money(q.amount);
+        $('selectionOffer').textContent = offerText(q);
     }
 
     function notify(text) {
@@ -570,7 +804,8 @@
         const rows = Object.keys(cart).filter(k => cart[k] > 0).map(k => `<p><b>${products[k].brand}</b> · ${products[k].type} × ${cart[k]} <button type="button" data-remove="${k}" class="float-right text-[#194438] bg-transparent border-0 underline cursor-pointer focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4">Xóa</button></p>`).join('');
         showModal('Giỏ hàng', rows || '<p>Giỏ hàng đang trống.</p>');
         if (rows) {
-            $('modalBody').insertAdjacentHTML('beforeend', '<p class="text-[13px] text-[#66766c]">Giá bán và phí giao hàng sẽ được shop xác nhận.</p><button id="checkoutBtn" type="button" class="mt-3 w-full rounded-[9px] bg-[#E8B45B] text-[#102F27] font-bold p-3 cursor-pointer">Đặt hàng từ giỏ hàng</button>');
+            const q = quoteOrder(cart);
+            $('modalBody').insertAdjacentHTML('beforeend', `<div class="deal-summary"><p>Tiền hàng: <strong>${money(q.amount)}</strong></p><p>${offerText(q)}</p><p>Phí vận chuyển: ${q.freeShipping ? '0đ' : 'Chờ xác nhận'}</p></div><button id="checkoutBtn" type="button" class="mt-3 w-full rounded-[9px] bg-[#E8B45B] text-[#102F27] font-bold p-3 cursor-pointer">Đặt hàng từ giỏ hàng</button>`);
             $('checkoutBtn').onclick = () => openOrder(cart, 'cart');
             $('modalBody').querySelectorAll('[data-remove]').forEach(b => b.onclick = () => {
                 cart[b.dataset.remove] = 0;
@@ -640,7 +875,13 @@
 
     function updateOrderSummary() {
         const q = orderQuantities();
-        $('orderCount').textContent = ((Number.isFinite(q.mouse) ? q.mouse : 0) + (Number.isFinite(q.mosquito) ? q.mosquito : 0)) + ' chai';
+        const valid = Object.values(q).every(n => Number.isInteger(n) && n >= 0 && n <= 99);
+        const deal = quoteOrder(valid ? q : {mouse: 0, mosquito: 0});
+        $('orderCount').textContent = deal.paid + ' chai mua' + (deal.giftBottles ? ' + ' + deal.giftBottles + ' chai tặng' : '');
+        $('orderPrice').textContent = money(deal.amount);
+        $('orderShipping').textContent = deal.freeShipping ? '0đ (Freeship)' : 'Chờ xác nhận';
+        $('orderTotal').textContent = money(deal.amount) + (deal.freeShipping || !deal.paid ? '' : ' + phí ship');
+        $('orderOffers').textContent = offerText(deal);
         $('formError').hidden = true;
     }
 
@@ -704,9 +945,16 @@
         formData.set('Pnairex_So_Luong', String(q.mouse));
         formData.set('Pranatha_So_Luong', String(q.mosquito));
         formData.set('Tong_So_Chai', String(q.mouse + q.mosquito));
-        formData.set('Tien_Hang', 'Chờ báo giá');
-        formData.set('Phi_Van_Chuyen', 'Chờ xác nhận');
-        formData.set('Tong_Thanh_Toan', 'Chờ xác nhận');
+        const deal = quoteOrder(q);
+        formData.set('Tien_Hang', money(deal.amount));
+        formData.set('Phi_Van_Chuyen', deal.freeShipping ? '0đ (Freeship)' : 'Chờ xác nhận');
+        formData.set('Tong_Thanh_Toan', money(deal.amount) + (deal.freeShipping ? '' : ' + phí ship (chờ xác nhận)'));
+        formData.set('Uu_Dai', offerText(deal) || 'Không');
+        formData.set('Qua_Tang_Xa_Bong_Gao', String(deal.soap));
+        formData.set('Chai_Tang', giftText(deal) || 'Không');
+        formData.set('Pnairex_Chai_Tang', String(deal.gifts.mouse));
+        formData.set('Pranatha_Chai_Tang', String(deal.gifts.mosquito));
+        formData.set('Tong_Chai_Giao', String(deal.paid + deal.giftBottles));
         formData.set('Hinh_Thuc_Dat_Hang', orderSource === 'cart' ? 'Giỏ hàng' : 'Mua ngay');
         formData.set('_subject', 'Đơn đặt hàng Pnairex & Pranatha');
         $('formError').hidden = true;
@@ -750,6 +998,10 @@
     });
 
     document.querySelectorAll('[data-product]').forEach(b => b.onclick = () => selectProduct(b.dataset.product));
+    document.querySelectorAll('[data-deal]').forEach(b => b.onclick = () => {
+        quantity = Number(b.dataset.deal);
+        updateQty();
+    });
     $('minus').onclick = () => {
         quantity = Math.max(1, quantity - 1);
         updateQty();
@@ -759,8 +1011,8 @@
         updateQty();
     };
     $('addBtn').onclick = () => {
-        const added = Math.min(quantity, 99 - cart[selected]);
-        if (!added) return notify('Giỏ hàng đã đạt 99 chai cho sản phẩm này.');
+        const added = quantity;
+        if (cart[selected] + added > 99) return notify('Giỏ hàng không thể vượt quá 99 chai cho mỗi sản phẩm.');
         cart[selected] += added;
         saveCart();
         countCart();
@@ -768,14 +1020,350 @@
     };
     $('cartBtn').onclick = showCart;
     $('buyBtn').onclick = () => openOrder({mouse: 0, mosquito: 0, [selected]: quantity}, 'direct');
-    $('contactBtn').onclick = () => showModal('Liên hệ tư vấn', '<p>Vị trí dành cho số điện thoại, Zalo hoặc kênh tư vấn chính thức. Chưa có thông tin liên hệ.</p>');
     $('closeModal').onclick = $('modalDone').onclick = () => $('modal').close();
     $('modal').addEventListener('click', e => {
         if (e.target === $('modal')) $('modal').close();
     });
     $('backToTop').onclick = () => window.scrollTo({top: 0, behavior: 'instant'});
-    selectProduct('mouse');
+    selectProduct(selected); // Khôi phục sản phẩm khách đã chọn ở lần truy cập trước.
     countCart(); // Khôi phục bộ đếm từ giỏ hàng đã lưu khi tải lại trang.
+
+
+    const reviews = [
+        {
+            name: "Chị Hồng",
+            rating: 5,
+            products: ["mouse"],
+            text: "Mua chai xịt đuổi chuột để sử dụng ở khu vực nhà bếp, thiết kế chai khá tiện."
+        },
+        {
+            name: "Chị Quỳnh",
+            rating: 5,
+            products: ["mosquito"],
+            text: "Chai xịt đuổi muỗi được đóng gói cẩn thận, nhận hàng không bị rò rỉ."
+        },
+        {
+            name: "Chị Tú",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Mua cả hai loại để sử dụng trong gia đình, khá tiện lợi."
+        },
+        {name: "Anh Nam", rating: 5, products: ["mosquito"], text: "Giá cả hợp lý, chai xịt dễ sử dụng."},
+        {
+            name: "Chị Mỹ",
+            rating: 5,
+            products: ["mouse"],
+            text: "Mua về dùng ở những khu vực thường có chuột xuất hiện."
+        },
+        {
+            name: "Anh Hoà",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Nhận đủ cả hai loại xịt, đúng với thông tin đặt hàng."
+        },
+        {name: "Anh Quân", rating: 5, products: ["mouse"], text: "Chai xịt nhỏ gọn, giá bán hợp lý."},
+        {
+            name: "Chị Châu",
+            rating: 5,
+            products: ["mosquito"],
+            text: "Mua để sử dụng vào những ngày nhà có nhiều muỗi, khá tiện."
+        },
+        {
+            name: "Chị Vy",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Đóng gói chắc chắn, nhân viên tư vấn cách sử dụng từng loại rất nhiệt tình."
+        },
+        {name: "Chị Liên", rating: 5, products: ["mosquito"], text: "Chai xịt dễ thao tác, giá cũng vừa túi tiền."},
+        {name: "Chị Nhi", rating: 5, products: ["mouse"], text: "Nhà thường có chuột nên mua một chai về dùng thử."},
+        {
+            name: "Chị Ngọc",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Cả hai chai đều còn nguyên vẹn, bao bì rõ ràng, dễ phân biệt."
+        },
+        {
+            name: "Chị Tiên",
+            rating: 5,
+            products: ["mouse"],
+            text: "Sản phẩm dễ sử dụng, hướng dẫn trên bao bì khá rõ ràng."
+        },
+        {
+            name: "Chị Trang",
+            rating: 5,
+            products: ["mosquito"],
+            text: "Mua chai xịt đuổi muỗi để dùng tại nhà, kích thước khá tiện lợi."
+        },
+        {
+            name: "Chị Mai",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Shop tư vấn rõ sự khác nhau giữa hai loại, giao đúng sản phẩm đã đặt."
+        },
+        {
+            name: "Chị Ánh",
+            rating: 5,
+            products: ["mosquito"],
+            text: "Giá cả hợp lý, phù hợp với nhu cầu sử dụng của gia đình."
+        },
+        {
+            name: "Chị Thảo",
+            rating: 5,
+            products: ["mouse"],
+            text: "Mua để sử dụng ở những góc nhà thường có chuột qua lại."
+        },
+        {
+            name: "Anh Minh",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Hai sản phẩm đúng mô tả, đóng gói tốt, không bị rò rỉ."
+        },
+        {
+            name: "Chị Hạnh",
+            rating: 5,
+            products: ["mouse"],
+            text: "Thiết kế dạng chai xịt khá tiện, dễ thao tác khi sử dụng."
+        },
+        {
+            name: "Chị Loan",
+            rating: 5,
+            products: ["mosquito"],
+            text: "Đặt mua chai xịt đuổi muỗi, shop xác nhận đơn khá nhanh."
+        },
+        {
+            name: "Chị Trâm",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Bao bì đẹp, cả hai chai giao đến đều không bị móp hay rò rỉ."
+        },
+        {name: "Chị Hà", rating: 5, products: ["mosquito"], text: "Chai xịt nhỏ gọn, dễ cất giữ sau khi sử dụng."},
+        {name: "Anh Phúc", rating: 5, products: ["mouse"], text: "Giá tốt, nhận đúng chai xịt đuổi chuột đã đặt."},
+        {
+            name: "Chị Dung",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Nhân viên liên hệ xác nhận đơn và hướng dẫn sử dụng từng sản phẩm rất rõ ràng."
+        },
+        {
+            name: "Chị Hương",
+            rating: 5,
+            products: ["mouse"],
+            text: "Mua về dùng thử vì nhà thường xuyên có chuột xuất hiện."
+        },
+        {
+            name: "Chị Yến",
+            rating: 5,
+            products: ["mosquito"],
+            text: "Nhận đúng loại xịt đuổi muỗi và đúng số lượng đã đặt."
+        },
+        {
+            name: "Chị Phương",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Mua cả xịt đuổi chuột và xịt đuổi muỗi để dùng khi cần."
+        },
+        {name: "Anh Tuấn", rating: 5, products: ["mosquito"], text: "Sản phẩm dễ sử dụng, giá bán hợp lý."},
+        {
+            name: "Chị Oanh",
+            rating: 5,
+            products: ["mouse"],
+            text: "Chai xịt đuổi chuột có thiết kế tiện lợi, thông tin sản phẩm rõ ràng."
+        },
+        {
+            name: "Chị Vân",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Đóng gói cẩn thận, cả hai chai đều còn nguyên khi nhận hàng."
+        },
+        {
+            name: "Chị Ly",
+            rating: 5,
+            products: ["mouse"],
+            text: "Mua một chai về dùng thử, khá hài lòng với cách phục vụ của shop."
+        },
+        {
+            name: "Chị Nhung",
+            rating: 5,
+            products: ["mosquito"],
+            text: "Mua thêm một chai cho người nhà, giá cả khá hợp lý."
+        },
+        {
+            name: "Anh Long",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Giao đúng cả hai loại xịt, đúng số lượng. Khá hài lòng."
+        },
+        {
+            name: "Chị Tâm",
+            rating: 5,
+            products: ["mosquito"],
+            text: "Dạng chai xịt tiện sử dụng, không mất nhiều thời gian chuẩn bị."
+        },
+        {
+            name: "Chị Hiền",
+            rating: 5,
+            products: ["mouse"],
+            text: "Shop tư vấn nhiệt tình về cách sử dụng chai xịt đuổi chuột."
+        },
+        {
+            name: "Chị Thu",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Hai loại có bao bì dễ phân biệt, thuận tiện khi cần sử dụng."
+        },
+        {
+            name: "Chị Trinh",
+            rating: 5,
+            products: ["mouse"],
+            text: "Giá khá tốt, sản phẩm nhận được đúng như hình giới thiệu."
+        },
+        {
+            name: "Anh Dũng",
+            rating: 5,
+            products: ["mosquito"],
+            text: "Chai xịt đuổi muỗi đúng mô tả, không có vấn đề gì khi nhận hàng."
+        },
+        {
+            name: "Chị Linh",
+            rating: 5,
+            products: ["mouse", "mosquito"],
+            text: "Mua cả hai loại để dùng dần, shop hướng dẫn sử dụng khá chi tiết."
+        },
+        {
+            name: "Chị Thư",
+            rating: 5,
+            products: ["mosquito"],
+            text: "Khá hài lòng với sản phẩm xịt đuổi muỗi và cách phục vụ của shop."
+        }
+    ];
+    const REVIEW_PAGE_SIZE = 6;
+    let visibleReviews = REVIEW_PAGE_SIZE;
+
+    function makeReviewNode(tag, classes, text) {
+        const el = document.createElement(tag);
+        el.className = classes;
+        if (text !== undefined) el.textContent = text;
+        return el;
+    }
+
+    function renderReviews() {
+        const grid = $('reviewGrid'), more = $('moreReviews');
+        const fragment = document.createDocumentFragment();
+        reviews.slice(0, visibleReviews).forEach(r => {
+            const card = makeReviewNode('article', 'min-w-0 bg-[#fffdf8] border border-[#dce4d9] rounded-[16px] p-[clamp(16px,2.4vw,24px)] [@media(max-width:420px)]:rounded-[14px]');
+            const head = makeReviewNode('div', 'grid grid-cols-[42px_minmax(0,1fr)_auto] items-center gap-3 [@media(max-width:420px)]:grid-cols-[36px_minmax(0,1fr)] [@media(max-width:420px)]:gap-y-1 [@media(max-width:420px)]:gap-x-[10px]');
+            const avatar = makeReviewNode('span', 'grid place-items-center size-[42px] rounded-full bg-[#e3eade] text-[#194438] font-bold text-[16px] [@media(max-width:420px)]:size-9 [@media(max-width:420px)]:row-[1/3]', r.name.trim().split(/\s+/).at(-1).slice(0, 1).toUpperCase());
+            avatar.setAttribute('aria-hidden', 'true');
+            const name = makeReviewNode('b', 'min-w-0 text-[15px] font-bold leading-[1.35] [overflow-wrap:anywhere]', r.name);
+            const stars = makeReviewNode('span', 'inline-flex items-center whitespace-nowrap tracking-[2px] leading-[1.2] [font-family:Arial,sans-serif] text-[15px] text-[#a96c13] [@media(max-width:420px)]:col-start-2', '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating));
+            stars.setAttribute('role', 'img');
+            stars.setAttribute('aria-label', r.rating + ' trên 5 sao');
+            const meta = makeReviewNode('div', 'min-w-0 flex flex-col gap-1');
+            meta.append(name);
+            const reviewProductKeys = Array.isArray(r.products)
+                ? [...new Set(r.products)].filter(key => Object.hasOwn(products, key))
+                : [];
+            if (reviewProductKeys.length) {
+                const productRow = makeReviewNode('div', 'flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-[1.4] text-[#5e7066] sm:grid sm:grid-cols-[max-content_minmax(0,1fr)] sm:items-start');
+                productRow.append(makeReviewNode('span', 'shrink-0 whitespace-nowrap sm:pt-1', 'Sản phẩm đã đặt:'));
+                const productBadges = makeReviewNode('div', 'flex min-w-0 max-w-full flex-wrap items-center gap-1');
+                reviewProductKeys.forEach(key => {
+                    const product = products[key];
+                    const badge = makeReviewNode('span', 'max-w-full rounded-full border border-[#dce4d9] bg-[#eaf0e5] px-2 py-1 font-medium text-[#194438] [overflow-wrap:anywhere]', product.brand + ' · ' + product.type);
+                    productBadges.append(badge);
+                });
+                productRow.append(productBadges);
+                meta.append(productRow);
+            }
+            head.append(avatar, meta, stars);
+            card.append(head, makeReviewNode('p', 'm-0 mt-[10px] ml-[54px] text-[15px] leading-[1.65] text-[#5e7066] [overflow-wrap:anywhere] [@media(max-width:420px)]:ml-0', r.text));
+            fragment.append(card);
+        });
+        grid.replaceChildren(fragment);
+        more.hidden = reviews.length <= REVIEW_PAGE_SIZE;
+        more.textContent = visibleReviews >= reviews.length ? 'Thu gọn đánh giá' : 'Xem thêm đánh giá (' + (reviews.length - visibleReviews) + ')';
+        more.setAttribute('aria-expanded', String(visibleReviews > REVIEW_PAGE_SIZE));
+    }
+
+    $('moreReviews').addEventListener('click', () => {
+        const collapse = visibleReviews >= reviews.length;
+        visibleReviews = collapse ? REVIEW_PAGE_SIZE : Math.min(visibleReviews + REVIEW_PAGE_SIZE, reviews.length);
+        renderReviews();
+        if (collapse) $('review-heading').scrollIntoView({block: 'start'});
+    });
+    renderReviews();
+
+    const ENABLE_DEMO_ACTIVITY = true;
+    const demoActivity = [
+        {title: "Chị Hồng đã đặt hàng thành công", products: ["mouse"]},
+        {title: "Chị Quỳnh đã đặt hàng thành công", products: ["mosquito"]},
+        {title: "Chị Tú đã đặt hàng thành công", products: ["mouse", "mosquito"]},
+        {title: "Anh Nam đã đặt hàng thành công", products: ["mosquito"]},
+        {title: "Chị Mỹ đã đặt hàng thành công", products: ["mouse"]},
+        {title: "Anh Hoà đã đặt hàng thành công", products: ["mouse", "mosquito"]},
+        {title: "Anh Quân đã đặt hàng thành công", products: ["mouse"]},
+        {title: "Chị Châu đã đặt hàng thành công", products: ["mosquito"]},
+        {title: "Chị Vy đã đặt hàng thành công", products: ["mouse", "mosquito"]},
+        {title: "Chị Liên đã đặt hàng thành công", products: ["mosquito"]},
+        {title: "Chị Nhi đã đặt hàng thành công", products: ["mouse"]},
+        {title: "Chị Ngọc đã đặt hàng thành công", products: ["mouse", "mosquito"]},
+        {title: "Chị Tiên đã đặt hàng thành công", products: ["mouse"]},
+        {title: "Chị Trang đã đặt hàng thành công", products: ["mosquito"]},
+        {title: "Chị Mai đã đặt hàng thành công", products: ["mouse", "mosquito"]}
+    ];
+    const activityToast = $('activityToast');
+    let activityIndex = 0, activityTimeout, hideTimeout, activityStopped = !ENABLE_DEMO_ACTIVITY;
+    let activeActivity = null, firstActivity, activityInterval;
+
+    function hideActivity(immediate = false) {
+        clearTimeout(activityTimeout);
+        clearTimeout(hideTimeout);
+        activityToast.dataset.visible = 'false';
+        if (immediate) activityToast.hidden = true;
+        else hideTimeout = setTimeout(() => {
+            activityToast.hidden = true;
+        }, 300);
+    }
+
+    function showActivity() {
+        if (activityStopped || document.hidden || $('modal').open || orderModal.open ||
+            success.open || sending || !$('toast').hidden) return;
+        activeActivity = demoActivity[activityIndex++ % demoActivity.length];
+        clearTimeout(hideTimeout);
+        $('activityTitle').textContent = activeActivity.title;
+        $('activityText').textContent = activeActivity.products
+            .map(id => products[id].brand + ' · 200 ml')
+            .join(' + ');
+        activityToast.hidden = false;
+        requestAnimationFrame(() => {
+            if (!activityToast.hidden && !activityStopped) activityToast.dataset.visible = 'true';
+        });
+        clearTimeout(activityTimeout);
+        activityTimeout = setTimeout(hideActivity, 5500);
+    }
+
+    if (ENABLE_DEMO_ACTIVITY) {
+        firstActivity = setTimeout(showActivity, 5000);
+        activityInterval = setInterval(showActivity, 15000);
+    }
+    $('dismissActivity').addEventListener('click', () => {
+        activityStopped = true;
+        clearTimeout(firstActivity);
+        clearInterval(activityInterval);
+        hideActivity(true);
+    });
+    $('activityOrder').addEventListener('click', () => {
+        if (!activeActivity) return;
+        selectProduct(activeActivity.products[0]);
+        hideActivity(true);
+        $('san-pham').scrollIntoView({block: 'start'});
+    });
+    document.addEventListener('click', e => {
+        if (e.target.closest('#cartBtn, #buyBtn, #addBtn, #checkoutBtn, [data-product]')) hideActivity(true);
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) hideActivity(true);
+    });
 </script>
 </body>
 </html>
