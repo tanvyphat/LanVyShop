@@ -9,7 +9,7 @@
     <meta http-equiv="Content-Security-Policy"
           content="form-action 'self' https://formspree.io; connect-src 'self' https://formspree.io;">
     <link rel="icon" href="/logo/logo.ico" type="image/webp">
-    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="/css/output.css">
     <style>
         .deal-grid {
             display: grid;
@@ -136,7 +136,7 @@
         <div class="box-border">
             <div class="box-border relative bg-[#e5e9dd] rounded-[20px] overflow-hidden aspect-square [@media(max-width:640px)]:aspect-square">
                 <img alt="Chai tinh dầu Pnairex" class="box-border block w-full h-full object-cover object-[center_52%]"
-                     id="mainImage" src="images/mouse/img1.png"/><span
+                     id="mainImage" src="/tinhdauduoichuotmuoi/images/mouse/img1.png"/><span
                     class="box-border absolute top-[18px] left-[18px] bg-[#F8F6EF] [padding:7px_13px] text-[11px] tracking-[.08em] font-bold rounded-[50px]"
                     id="photoTag">PNAIREX / 200 ML</span><span
                     class="box-border absolute right-[16px] bottom-[16px] bg-[#102f27d9] text-white rounded-[30px] [padding:5px_12px] text-[11px]"
@@ -270,7 +270,7 @@
         <div class="box-border grid grid-cols-2 rounded-[20px] overflow-hidden bg-[#194438] text-white mt-[32px] min-h-[310px] [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[22px]">
             <img alt="Hình ảnh mặt trước và mặt sau sản phẩm"
                  class="box-border p-3 block w-full h-full max-h-[370px] object-contain object-[center] bg-[#163b30] [@media(max-width:640px)]:max-h-[280px]"
-                 id="featureImage" loading="lazy" src="./images/mouse/img3.png"/>
+                 id="featureImage" loading="lazy" src="/tinhdauduoichuotmuoi/images/mouse/img3.png"/>
             <div class="box-border [padding:45px] self-center [@media(max-width:850px)]:[padding:28px] [@media(max-width:640px)]:[padding:27px]">
                 <div class="box-border text-[11px] tracking-[.18em] uppercase font-bold text-[#E8B45B]">HOME CARE /
                     COLLECTION
@@ -542,7 +542,8 @@
                     loại được tặng 1 chai cùng loại. Nhập số chai mua, chưa tính quà tặng.</p>
                 <div class="grid gap-3">
                     <label class="flex items-center gap-3 rounded-[10px] border border-[#dfe4db] bg-white p-3">
-                        <img src="./images/mouse/img3.png" alt="" class="size-14 shrink-0 object-cover rounded-md">
+                        <img src="/tinhdauduoichuotmuoi/images/mouse/img3.png" alt=""
+                             class="size-14 shrink-0 object-cover rounded-md">
                         <span class="flex-1 min-w-0"><strong class="block text-sm text-[#194438]">Pnairex</strong><span
                                 class="block text-xs text-[#66766c]">Xịt đuổi chuột · 200 ml</span></span>
                         <input id="orderMouse" type="number" min="0" max="99" step="1" value="0" required
@@ -550,7 +551,8 @@
                                class="w-16 rounded-[8px] border border-[#CFD9CF] p-2 text-center font-bold">
                     </label>
                     <label class="flex items-center gap-3 rounded-[10px] border border-[#dfe4db] bg-white p-3">
-                        <img src="./images/mosquito/img3.png" alt="" class="size-14 shrink-0 object-cover rounded-md">
+                        <img src="/tinhdauduoichuotmuoi/images/mosquito/img3.png" alt=""
+                             class="size-14 shrink-0 object-cover rounded-md">
                         <span class="flex-1 min-w-0"><strong class="block text-sm text-[#194438]">Pranatha</strong><span
                                 class="block text-xs text-[#66766c]">Xịt khử mùi, đuổi muỗi · 200 ml</span></span>
                         <input id="orderMosquito" type="number" min="0" max="99" step="1" value="0" required
@@ -627,8 +629,8 @@
             type: 'Xịt đuổi chuột',
             intro: 'Tinh dầu xịt Pnairex mang đến giải pháp hỗ trợ xua đuổi chuột, giúp hạn chế chuột lui tới những khu vực trong nhà. Thiết kế dạng chai xịt tiện lợi, dễ dàng sử dụng tại các góc khuất, gầm tủ, nhà kho, góc bếp và những nơi chuột thường xuất hiện.',
             description: 'Tinh dầu xịt đuổi chuột Pnairex là sản phẩm được thiết kế nhằm hỗ trợ xua đuổi chuột bằng mùi hương. Thiết kế chai nhỏ gọn kết hợp vòi xịt dạng cò tiện lợi, giúp người dùng dễ dàng thao tác và sử dụng tại những khu vực cần hạn chế sự xuất hiện của chuột.',
-            images: ['./images/mouse/img1.png', './images/mouse/img2.png', './images/mouse/img3.png'],
-            feature: './images/mouse/img3.png'
+            images: ['/tinhdauduoichuotmuoi/images/mouse/img1.png', '/tinhdauduoichuotmuoi/images/mouse/img2.png', '/tinhdauduoichuotmuoi/images/mouse/img3.png'],
+            feature: '/tinhdauduoichuotmuoi/images/mouse/img3.png'
         },
         mosquito: {
             brand: 'Pranatha',
@@ -636,8 +638,8 @@
             type: 'Xịt khử mùi, đuổi muỗi',
             intro: 'Tinh dầu xịt Pranatha hương sả chanh mang đến hương thơm tươi mát, giúp khử mùi khó chịu và hỗ trợ xua đuổi muỗi. Thiết kế dạng chai xịt tiện lợi, dễ dàng sử dụng tại các góc khuất, tủ quần áo, gầm giường và những khu vực cần khử mùi trong nhà.',
             description: 'Tinh dầu xịt khử mùi, đuổi muỗi Pranatha kết hợp công dụng khử mùi và hỗ trợ xua đuổi muỗi trong cùng một sản phẩm. Hương sả chanh tươi mát, mang đến cảm giác dễ chịu và góp phần cải thiện không gian sinh hoạt hằng ngày.',
-            images: ['./images/mosquito/img1.png', './images/mosquito/img2.png', './images/mosquito/img3.png'],
-            feature: './images/mosquito/img3.png'
+            images: ['/tinhdauduoichuotmuoi/images/mosquito/img1.png', '/tinhdauduoichuotmuoi/images/mosquito/img2.png', '/tinhdauduoichuotmuoi/images/mosquito/img3.png'],
+            feature: '/tinhdauduoichuotmuoi/images/mosquito/img3.png'
         }
     };
     const $ = id => document.getElementById(id);
