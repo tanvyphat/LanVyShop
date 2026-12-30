@@ -14,7 +14,7 @@ async function getProducts() {
 }
 
 function notFound() {
-  return new Response(\`<!doctype html>
+  return new Response(`<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8">
@@ -61,7 +61,7 @@ function notFound() {
     <footer>© LanVy Shop · Chuyên phân phối hàng Thái Lan</footer>
   </main>
 </body>
-</html>\`, {
+</html>`, {
     status: 404,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
   });
