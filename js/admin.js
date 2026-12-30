@@ -60,6 +60,7 @@ function renderProducts() {
               <span class="text-xs font-medium text-[#6c8298]">${item.active ? "ON" : "OFF"}</span>
               <input type="checkbox" data-toggle="${escapeHtml(item.id)}" class="admin-switch" ${item.active ? "checked" : ""} ${isReady ? "" : "disabled"} aria-label="${item.active ? "Tắt" : "Bật"} trang ${escapeHtml(item.name)}">
             </label>
+            ${isReady ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-[#0065b7] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#004f91]" aria-label="Mở trang ${escapeHtml(item.name)}">Mở trang <span aria-hidden="true">↗</span></a>` : ""}
             <button type="button" data-edit="${escapeHtml(item.id)}" class="rounded-lg border border-[#dce7f2] px-3 py-2 text-xs font-semibold text-[#4e6d88] transition hover:border-[#0065b7] hover:text-[#0065b7]">Chỉnh sửa</button>
           </div>
         </div>
