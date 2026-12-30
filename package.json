@@ -1,8 +1,9 @@
 {
   "name": "lanvyshop",
   "version": "1.0.0",
-  "description": "",
+  "description": "LanVy Shop static product pages with a private admin dashboard",
   "main": "index.js",
+  "type": "module",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "concurrently": "^10.1.0",
@@ -13,7 +14,8 @@
     "dev": "concurrently -k \"npm run watch:css\" \"npm start\"",
     "watch:css": "tailwindcss -i ./css/input.css -o ./css/output.css --watch",
     "start": "http-server . -a 127.0.0.1 -p 3000 -c-1",
-    "build": "tailwindcss -i ./css/input.css -o ./css/output.css --minify"
+    "build": "tailwindcss -i ./css/input.css -o ./css/output.css --minify",
+    "hash:password": "node scripts/hash-password.mjs"
   },
   "repository": {
     "type": "git",
@@ -22,7 +24,6 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/tanvyphat/LanVyShop/issues"
   },

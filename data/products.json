@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "products": [
+    {
+      "id": "nuoc-giat-me-chon",
+      "name": "Nước giặt Mẹ Chọn",
+      "description": "Hương hoa anh đào | 3000gr",
+      "image": "/nuocgiatmechon/avatar.jpg",
+      "url": "/nuocgiatmechon",
+      "active": true
+    },
+    {
+      "id": "tinh-dau-duoi-chuot-muoi",
+      "name": "Tinh dầu đuổi chuột, muỗi",
+      "description": "Hương sả chanh | Hương quế, bạc hà",
+      "image": "/tinhdauduoichuotmuoi/avatar.jpg",
+      "url": "/tinhdauduoichuotmuoi",
+      "active": true
+    },
+    {
+      "id": "san-pham-khac",
+      "name": "Các sản phẩm khác",
+      "description": "Sắp ra mắt",
+      "image": "",
+      "url": "",
+      "active": false
+    }
+  ]
+}

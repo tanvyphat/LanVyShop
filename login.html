@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#102f27">
+  <title>Đăng nhập quản trị | LanVy Shop</title>
+  <link rel="icon" href="/logo/logo.ico" type="image/webp">
+  <link rel="stylesheet" href="/css/output.css">
+</head>
+<body class="min-h-screen bg-[#f7f6f1] text-[#1d302a] antialiased">
+  <main class="min-h-screen grid lg:grid-cols-[1.05fr_.95fr]">
+    <section class="relative hidden overflow-hidden bg-[#102f27] px-12 py-14 text-white lg:flex lg:flex-col lg:justify-between xl:px-20">
+      <div class="absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full border border-white/10"></div>
+      <div class="absolute -right-8 -top-8 h-[270px] w-[270px] rounded-full border border-white/10"></div>
+      <div class="absolute -bottom-48 -left-24 h-[480px] w-[480px] rounded-full bg-[#194438] opacity-70 blur-3xl"></div>
+      <div class="relative flex items-center gap-3">
+        <div class="grid size-12 place-items-center rounded-2xl border border-white/15 bg-white/10 text-lg font-semibold">LV</div>
+        <div><p class="text-sm font-semibold tracking-[.22em]">LANVY SHOP</p><p class="mt-1 text-xs text-white/55">CONTROL ROOM</p></div>
+      </div>
+      <div class="relative max-w-xl py-12">
+        <p class="mb-5 text-xs uppercase tracking-[.28em] text-[#d5bb82]">Private workspace</p>
+        <h1 class="max-w-lg text-5xl font-semibold leading-[1.12] tracking-tight xl:text-6xl">Quản trị cửa hàng, theo cách của bạn.</h1>
+        <p class="mt-7 max-w-md text-base leading-8 text-white/65">Một không gian riêng để kiểm soát các trang bán hàng, cập nhật trạng thái hiển thị và quản lý nội dung trên LanVy Shop.</p>
+        <div class="mt-12 flex items-center gap-3 text-sm text-white/70"><span class="h-px w-10 bg-[#d5bb82]"></span> Một tài khoản quản trị · Toàn bộ nhánh sản phẩm</div>
+      </div>
+      <p class="relative text-xs tracking-wide text-white/40">© 2026 LanVy Shop · Tân Vy Phát</p>
+    </section>
+
+    <section class="flex items-center justify-center px-5 py-12 sm:px-10">
+      <div class="w-full max-w-md">
+        <div class="mb-10 flex items-center gap-3 lg:hidden">
+          <div class="grid size-11 place-items-center rounded-2xl bg-[#194438] text-white">LV</div>
+          <div><p class="font-semibold tracking-[.18em]">LANVY SHOP</p><p class="text-xs text-[#78857e]">CONTROL ROOM</p></div>
+        </div>
+        <div class="mb-9">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-[#8b977f]">Chào mừng trở lại</p>
+          <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Đăng nhập Admin</h2>
+          <p class="mt-3 text-sm leading-6 text-[#788078]">Nhập Gmail quản trị và mật khẩu để tiếp tục.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-5" novalidate>
+          <div>
+            <label for="email" class="mb-2 block text-sm font-semibold">Gmail quản trị</label>
+            <input id="email" name="email" type="email" autocomplete="username" required
+              placeholder="admin@gmail.com"
+              class="h-13 w-full rounded-xl border border-[#dce2d9] bg-white px-4 text-sm outline-none transition placeholder:text-[#adb5ac] focus:border-[#194438] focus:ring-4 focus:ring-[#194438]/10">
+          </div>
+          <div>
+            <div class="mb-2 flex items-center justify-between"><label for="password" class="text-sm font-semibold">Mật khẩu</label><span class="text-xs text-[#9aa399]">Tài khoản được cấp quyền</span></div>
+            <div class="relative">
+              <input id="password" name="password" type="password" autocomplete="current-password" required
+                placeholder="Nhập mật khẩu của bạn"
+                class="h-13 w-full rounded-xl border border-[#dce2d9] bg-white px-4 pr-14 text-sm outline-none transition placeholder:text-[#adb5ac] focus:border-[#194438] focus:ring-4 focus:ring-[#194438]/10">
+              <button id="togglePassword" type="button" class="absolute inset-y-0 right-0 px-4 text-xs font-semibold text-[#718078] hover:text-[#194438]">Hiện</button>
+            </div>
+          </div>
+          <p id="loginError" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700" role="alert"></p>
+          <button id="loginButton" type="submit" class="flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-[#194438] px-5 text-sm font-semibold text-white shadow-lg shadow-[#194438]/15 transition hover:-translate-y-0.5 hover:bg-[#102f27] disabled:cursor-wait disabled:opacity-60">
+            <span>Đăng nhập hệ thống</span><span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <div class="mt-8 flex items-start gap-3 rounded-xl border border-[#e2e7df] bg-white/70 p-4">
+          <span class="mt-0.5 text-[#194438]">✦</span>
+          <p class="text-xs leading-6 text-[#7b877e]">Khu vực này chỉ dành cho quản trị viên. Phiên đăng nhập được bảo vệ bằng cookie bảo mật và sẽ tự hết hạn sau 8 giờ.</p>
+        </div>
+        <p class="mt-8 text-center text-xs text-[#a1aaa0]">LanVy Shop · Secure Admin Access</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const errorBox = document.getElementById("loginError");
+    const button = document.getElementById("loginButton");
+    const password = document.getElementById("password");
+
+    document.getElementById("togglePassword").addEventListener("click", event => {
+      const visible = password.type === "password";
+      password.type = visible ? "text" : "password";
+      event.currentTarget.textContent = visible ? "Ẩn" : "Hiện";
+    });
+
+    fetch("/api/admin?action=me", { credentials: "same-origin", cache: "no-store" })
+      .then(response => { if (response.ok) location.replace("/"); })
+      .catch(() => {});
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      errorBox.classList.add("hidden");
+      button.disabled = true;
+      button.querySelector("span").textContent = "Đang xác thực...";
+      try {
+        const response = await fetch("/api/admin?action=login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            email: form.elements.email.value.trim(),
+            password: form.elements.password.value
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Không thể đăng nhập.");
+        location.replace("/");
+      } catch (error) {
+        errorBox.textContent = error.message || "Đã có lỗi xảy ra. Vui lòng thử lại.";
+        errorBox.classList.remove("hidden");
+        button.disabled = false;
+        button.querySelector("span").textContent = "Đăng nhập hệ thống";
+      }
+    });
+  </script>
+</body>
+</html>

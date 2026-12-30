@@ -1,86 +1,130 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#20365e">
-    <meta name="description" content="Danh sách sản phẩm tại LanVy Shop.">
-    <title>LanVy Shop | Danh sách sản phẩm</title>
-    <link rel="icon" href="/logo/logo.ico" type="image/webp">
-    <link rel="stylesheet" href="/css/output.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#102f27">
+  <title>Quản trị LanVy Shop</title>
+  <link rel="icon" href="/logo/logo.ico" type="image/webp">
+  <link rel="stylesheet" href="/css/output.css">
+  <script src="/js/admin.js" defer></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#fff9f5] text-[#22253a] font-sans antialiased">
-<header class="bg-white border-b border-[#eadfe0]">
-    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center gap-3">
-        <img src="/logo/logo.ico" alt="Logo Tân Vy Phát" class="w-16 h-auto" onerror="this.hidden=true">
-        <div class="border-l border-[#eadfe0] pl-3">
-            <a href="/" class="text-xl font-bold">LanVy Shop</a>
+<body class="min-h-screen bg-[#f6f7f3] text-[#24352e] antialiased">
+  <div class="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
+    <aside class="hidden flex-col bg-[#102f27] px-5 py-7 text-white lg:flex">
+      <a href="/" class="flex items-center gap-3 px-2">
+        <span class="grid size-11 place-items-center rounded-2xl border border-white/15 bg-white/10 text-lg font-semibold">LV</span>
+        <span><span class="block text-sm font-semibold tracking-[.2em]">LANVY SHOP</span><span class="mt-1 block text-[10px] tracking-[.18em] text-white/45">CONTROL ROOM</span></span>
+      </a>
+      <div class="mt-12 px-3 text-[10px] font-semibold uppercase tracking-[.2em] text-white/35">Workspace</div>
+      <nav class="mt-3 space-y-1">
+        <a href="#overview" class="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-3 text-sm font-medium text-white"><span>◈</span> Tổng quan</a>
+        <a href="#products" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-white/65 transition hover:bg-white/8 hover:text-white"><span>▤</span> Trang bán hàng</a>
+      </nav>
+      <div class="mt-auto rounded-2xl border border-white/10 bg-white/5 p-4">
+        <div class="flex items-center gap-2 text-xs font-semibold text-[#d9c28e]"><span class="size-2 rounded-full bg-emerald-400"></span> Private workspace</div>
+        <p class="mt-2 text-xs leading-5 text-white/50">Chỉ Admin được quyền thay đổi trạng thái hiển thị.</p>
+      </div>
+      <p class="mt-6 px-2 text-[10px] text-white/30">© 2026 LanVy Shop</p>
+    </aside>
+
+    <main class="min-w-0">
+      <header class="sticky top-0 z-20 border-b border-[#e6e9e1] bg-white/90 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 sm:px-8 xl:px-10">
+          <div class="flex items-center gap-3 lg:hidden">
+            <span class="grid size-10 place-items-center rounded-xl bg-[#194438] font-semibold text-white">LV</span>
+            <span class="text-sm font-semibold tracking-[.14em]">LANVY SHOP</span>
+          </div>
+          <div class="hidden lg:block"><p class="text-xs text-[#829087]">LanVy Shop <span class="px-1 text-[#c3cbc2]">/</span> Admin</p><p class="mt-1 text-sm font-semibold">Bảng điều khiển</p></div>
+          <div class="flex items-center gap-3">
+            <span class="hidden rounded-full border border-[#dce8dd] bg-[#eff5ef] px-3 py-1.5 text-xs font-medium text-[#32624b] sm:inline-flex"><span class="mr-2 mt-1 size-1.5 rounded-full bg-emerald-500"></span> Đã xác thực Admin</span>
+            <button id="logoutButton" class="rounded-xl border border-[#e1e6df] bg-white px-3.5 py-2 text-xs font-semibold text-[#58685e] transition hover:border-[#194438] hover:text-[#194438]">Đăng xuất ↗</button>
+          </div>
         </div>
-    </div>
-</header>
-<main class="flex-1 w-full max-w-3xl mx-auto px-4 py-8 sm:py-12">
-    <h1 class="text-3xl font-bold text-center mb-2">Danh sách sản phẩm</h1>
-    <p class="text-center text-[#686a7b] mb-7">Chọn sản phẩm để xem chi tiết và đặt hàng.</p>
-    <div class="grid gap-3" id="productList"></div>
-</main>
-<footer class="bg-[#20365e] text-white text-center px-4 py-5 text-sm">© 2026 LanVy Shop</footer>
-<script>
-    // Thêm sản phẩm mới tại đây. Đặt active: true khi trang con đã sẵn sàng.
-    const products = [
-        {
-            name: 'Nước giặt Mẹ Chọn',
-            description: 'Hương hoa anh đào | 3000gr',
-            image: '/nuocgiatmechon/avatar.jpg',
-            url: '/nuocgiatmechon',
-            active: true
-        },
-        {
-            name: 'Tinh dầu đuổi chuột, muỗi',
-            description: 'Hương sả chanh | Hương quế, bạc hà',
-            image: '/tinhdauduoichuotmuoi/avatar.jpg',
-            url: '/tinhdauduoichuotmuoi',
-            active: true
-        },
-        {
-            name: 'Các sản phẩm khác',
-            description: 'Sắp ra mắt',
-            image: '',
-            url: '',
-            active: false,
-        }
-    ];
-    const list = document.getElementById('productList');
-    for (const product of products) {
-        const card = document.createElement(product.active ? 'a' : 'div');
-        if (product.active) card.href = product.url;
-        card.className = 'flex items-center gap-3 sm:gap-5 bg-white border border-[#eadfe0] rounded-2xl overflow-hidden shadow-sm min-h-24 pr-4 ' + (product.active ? 'hover:border-[#c81936] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[#c81936] transition' : 'opacity-75');
-        const imageBox = document.createElement('div');
-        imageBox.className = 'relative shrink-0 w-24 sm:w-28 aspect-square bg-[#f5eff0] border-r border-[#eadfe0] grid place-items-center';
-        const fallback = document.createElement('span');
-        fallback.className = 'text-xs text-[#686a7b] text-center px-2';
-        fallback.textContent = 'Ảnh sản phẩm';
-        const img = document.createElement('img');
-        img.className = 'absolute inset-0 w-full h-full object-contain bg-white';
-        img.alt = product.name;
-        img.addEventListener('error', () => img.remove());
-        img.src = product.image;
-        imageBox.append(fallback, img);
-        const info = document.createElement('div');
-        info.className = 'flex-1 min-w-0 py-4';
-        const title = document.createElement('h2');
-        title.className = 'font-bold text-lg sm:text-xl leading-tight';
-        title.textContent = product.name;
-        const desc = document.createElement('p');
-        desc.className = 'text-sm text-[#686a7b] mt-1';
-        desc.textContent = product.description;
-        info.append(title, desc);
-        const arrow = document.createElement('span');
-        arrow.className = 'shrink-0 text-2xl text-[#20365e]';
-        arrow.setAttribute('aria-hidden', 'true');
-        arrow.textContent = product.active ? '›' : '–';
-        card.append(imageBox, info, arrow);
-        list.append(card);
-    }
-</script>
+      </header>
+
+      <div class="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 sm:py-10 xl:px-10">
+        <section id="overview" class="mb-9">
+          <div class="flex flex-col justify-between gap-5 xl:flex-row xl:items-end">
+            <div>
+              <p class="mb-3 text-[11px] font-semibold uppercase tracking-[.23em] text-[#829087]">Store management</p>
+              <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Quản trị LanVy Shop<span class="text-[#b3bdaf]">.</span></h1>
+              <p class="mt-3 max-w-2xl text-sm leading-6 text-[#7a877e]">Quản lý các nhánh website bán hàng. Thay đổi trạng thái ngay tại đây, không cần mở và sửa mã nguồn.</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-[#859087]"><span class="size-2 rounded-full bg-emerald-500"></span><span id="syncLabel">Đang kết nối GitHub...</span></div>
+          </div>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <article class="rounded-2xl border border-[#e4e9e1] bg-white p-5 shadow-sm shadow-[#24352e]/[.025]">
+              <div class="flex items-center justify-between"><p class="text-xs font-medium text-[#819087]">Tổng số trang</p><span class="grid size-9 place-items-center rounded-xl bg-[#f0f3ed] text-[#526b5b]">▤</span></div>
+              <p id="totalCount" class="mt-4 text-3xl font-semibold tracking-tight">—</p><p class="mt-1 text-xs text-[#a0aaa0]">Nhánh sản phẩm trong hệ thống</p>
+            </article>
+            <article class="rounded-2xl border border-[#dce9dd] bg-[#f3f7f1] p-5 shadow-sm shadow-[#24352e]/[.025]">
+              <div class="flex items-center justify-between"><p class="text-xs font-medium text-[#66816e]">Đang hiển thị</p><span class="grid size-9 place-items-center rounded-xl bg-white text-[#39734f]">✓</span></div>
+              <p id="activeCount" class="mt-4 text-3xl font-semibold tracking-tight text-[#285c3d]">—</p><p class="mt-1 text-xs text-[#819487]">Khách hàng có thể truy cập</p>
+            </article>
+            <article class="rounded-2xl border border-[#e7e5de] bg-white p-5 shadow-sm shadow-[#24352e]/[.025]">
+              <div class="flex items-center justify-between"><p class="text-xs font-medium text-[#819087]">Đang ẩn</p><span class="grid size-9 place-items-center rounded-xl bg-[#f5f1e9] text-[#9b8154]">◌</span></div>
+              <p id="hiddenCount" class="mt-4 text-3xl font-semibold tracking-tight">—</p><p class="mt-1 text-xs text-[#a0aaa0]">Đã chặn truy cập trực tiếp</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="products" class="overflow-hidden rounded-[22px] border border-[#e4e9e1] bg-white shadow-sm shadow-[#24352e]/[.035]">
+          <div class="flex flex-col gap-4 border-b border-[#edf0eb] px-5 py-5 sm:px-7 sm:py-6 xl:flex-row xl:items-center xl:justify-between">
+            <div><h2 class="text-lg font-semibold">Các trang bán hàng</h2><p class="mt-1 text-xs text-[#8c978e]">Bật để công khai trang, tắt để chặn cả đường dẫn trực tiếp.</p></div>
+            <button id="addProductButton" class="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#194438] px-5 text-sm font-semibold text-white shadow-md shadow-[#194438]/10 transition hover:-translate-y-0.5 hover:bg-[#102f27]"><span class="text-lg leading-none">＋</span> Thêm trang</button>
+          </div>
+          <div class="flex flex-col gap-3 border-b border-[#edf0eb] bg-[#fbfcfa] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+            <label class="relative block w-full sm:max-w-sm">
+              <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#9ba69c]">⌕</span>
+              <input id="searchInput" type="search" placeholder="Tìm tên trang bán hàng..." class="h-10 w-full rounded-xl border border-[#e3e8e1] bg-white pl-10 pr-3 text-sm outline-none transition placeholder:text-[#aab2a9] focus:border-[#789382] focus:ring-4 focus:ring-[#194438]/[.06]">
+            </label>
+            <div class="flex flex-wrap gap-1 rounded-xl border border-[#e5e9e3] bg-white p-1" role="group" aria-label="Lọc trạng thái">
+              <button class="filterButton rounded-lg bg-[#194438] px-3 py-2 text-xs font-semibold text-white" data-filter="all" aria-pressed="true">Tất cả</button>
+              <button class="filterButton rounded-lg px-3 py-2 text-xs font-medium text-[#77847a] hover:bg-[#f3f6f1]" data-filter="active" aria-pressed="false">Đang bật</button>
+              <button class="filterButton rounded-lg px-3 py-2 text-xs font-medium text-[#77847a] hover:bg-[#f3f6f1]" data-filter="hidden" aria-pressed="false">Đang tắt</button>
+            </div>
+          </div>
+          <div id="productList" class="space-y-3 p-5 sm:p-7">
+            <div class="rounded-xl border border-dashed border-[#dce4da] px-5 py-12 text-center text-sm text-[#879389]">Đang tải danh sách trang...</div>
+          </div>
+          <div class="flex flex-col gap-2 border-t border-[#edf0eb] bg-[#fbfcfa] px-5 py-4 text-xs text-[#89958b] sm:flex-row sm:items-center sm:justify-between sm:px-7">
+            <span>Trạng thái được lưu trực tiếp vào GitHub.</span><span id="updatedAt">Chưa có dữ liệu cập nhật</span>
+          </div>
+        </section>
+
+        <footer class="mt-7 flex flex-col gap-1 text-xs text-[#9aa49a] sm:flex-row sm:items-center sm:justify-between"><span>LanVy Shop · Tân Vy Phát</span><span>Admin workspace · Không công khai với khách hàng</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="productDialog" class="m-auto w-[min(94vw,560px)] rounded-[24px] border border-[#e1e7df] bg-[#fff] p-0 text-[#24352e] shadow-2xl backdrop:bg-[#102f27]/55 backdrop:backdrop-blur-sm">
+    <form id="productForm" class="p-6 sm:p-8">
+      <div class="mb-7 flex items-start justify-between gap-4">
+        <div><p class="text-[10px] font-semibold uppercase tracking-[.22em] text-[#8b9a8d]">Product page settings</p><h3 id="dialogTitle" class="mt-2 text-2xl font-semibold">Thêm trang bán hàng</h3><p class="mt-2 text-xs leading-5 text-[#859187]">Thông tin này dùng để quản lý liên kết và trạng thái hiển thị.</p></div>
+        <button id="closeDialogButton" type="button" class="grid size-9 shrink-0 place-items-center rounded-xl border border-[#e7ebe5] text-[#829087] transition hover:bg-[#f3f6f1]" aria-label="Đóng">×</button>
+      </div>
+      <input type="hidden" name="id">
+      <div class="space-y-4">
+        <div><label for="productName" class="mb-1.5 block text-xs font-semibold">Tên trang / sản phẩm *</label><input id="productName" name="name" required maxlength="100" placeholder="Ví dụ: Nước giặt Mẹ Chọn" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#194438] focus:ring-4 focus:ring-[#194438]/[.07]"></div>
+        <div><label for="productDescription" class="mb-1.5 block text-xs font-semibold">Mô tả ngắn</label><input id="productDescription" name="description" maxlength="240" placeholder="Hương hoa anh đào | 3000gr" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#194438] focus:ring-4 focus:ring-[#194438]/[.07]"></div>
+        <div><label for="productUrl" class="mb-1.5 block text-xs font-semibold">Đường dẫn trang *</label><input id="productUrl" name="url" required placeholder="/ten-trang" pattern="/[a-z0-9]+(-[a-z0-9]+)*" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#194438] focus:ring-4 focus:ring-[#194438]/[.07]"><p class="mt-1.5 text-[11px] text-[#96a198]">Ví dụ: /nuocgiatmechon · Trang HTML tương ứng cần tồn tại trong GitHub.</p></div>
+        <div><label for="productImage" class="mb-1.5 block text-xs font-semibold">Đường dẫn ảnh đại diện</label><input id="productImage" name="image" placeholder="/nuocgiatmechon/avatar.jpg" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#194438] focus:ring-4 focus:ring-[#194438]/[.07]"></div>
+        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#e1e8df] bg-[#f7faf6] p-4">
+          <span><span class="block text-sm font-semibold">Công khai trang ngay</span><span class="mt-1 block text-xs text-[#87948a]">Tắt mặc định an toàn. Có thể bật sau.</span></span>
+          <span class="relative inline-flex items-center"><input name="active" type="checkbox" class="peer sr-only"><span class="h-7 w-12 rounded-full bg-[#d8dfd7] transition peer-checked:bg-[#28714b]"></span><span class="absolute left-1 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5"></span></span>
+        </label>
+      </div>
+      <p id="formError" class="mt-4 hidden rounded-xl bg-red-50 px-3.5 py-3 text-xs text-red-700" role="alert"></p>
+      <div class="mt-7 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <button id="cancelDialogButton" type="button" class="h-11 rounded-xl border border-[#e1e7df] px-5 text-sm font-semibold text-[#67766b] hover:bg-[#f7f9f6]">Hủy</button>
+        <button id="saveProductButton" type="submit" class="h-11 rounded-xl bg-[#194438] px-6 text-sm font-semibold text-white transition hover:bg-[#102f27] disabled:opacity-60">Lưu thay đổi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-[calc(100vw-40px)] rounded-xl bg-[#102f27] px-5 py-3.5 text-sm text-white shadow-xl" role="status" aria-live="polite"></div>
 </body>
 </html>
