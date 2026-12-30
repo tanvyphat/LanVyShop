@@ -58,7 +58,7 @@ function renderProducts() {
           <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#edf0eb] pt-3 sm:min-w-[175px] sm:flex-col sm:items-end sm:justify-center sm:border-0 sm:pt-0">
             <label class="inline-flex items-center gap-3 ${isReady ? "cursor-pointer" : "cursor-not-allowed opacity-50"}" title="${isReady ? "Bật hoặc tắt trang" : "Cần thêm đường dẫn trước khi bật"}">
               <span class="text-xs font-medium text-[#6c8298]">${item.active ? "ON" : "OFF"}</span>
-              <span class="relative inline-flex items-center"><input type="checkbox" data-toggle="${escapeHtml(item.id)}" class="peer sr-only" ${item.active ? "checked" : ""} ${isReady ? "" : "disabled"}><span class="h-7 w-12 rounded-full bg-[#d6e0eb] transition peer-checked:bg-[#0065b7] peer-disabled:cursor-not-allowed"></span><span class="absolute left-1 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5"></span></span>
+              <input type="checkbox" data-toggle="${escapeHtml(item.id)}" class="admin-switch" ${item.active ? "checked" : ""} ${isReady ? "" : "disabled"} aria-label="${item.active ? "Tắt" : "Bật"} trang ${escapeHtml(item.name)}">
             </label>
             <button type="button" data-edit="${escapeHtml(item.id)}" class="rounded-lg border border-[#dce7f2] px-3 py-2 text-xs font-semibold text-[#4e6d88] transition hover:border-[#0065b7] hover:text-[#0065b7]">Chỉnh sửa</button>
           </div>
