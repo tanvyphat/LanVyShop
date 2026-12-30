@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": null,
+  "updatedAt": "2026-12-30T06:37:59.823Z",
   "products": [
     {
       "id": "nuoc-giat-me-chon",
@@ -8,7 +8,7 @@
       "description": "Hương hoa anh đào | 3000gr",
       "image": "/nuocgiatmechon/avatar.jpg",
       "url": "/nuocgiatmechon",
-      "active": true
+      "active": false
     },
     {
       "id": "tinh-dau-duoi-chuot-muoi",
