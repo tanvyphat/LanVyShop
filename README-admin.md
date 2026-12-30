@@ -38,7 +38,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 
 ## 4. Thêm Environment Variables trên Vercel
 
-Trong Vercel Project → Settings → Environment Variables, thêm các biến sau cho Production (và Preview nếu bạn muốn đăng nhập trên Preview):
+Trong Vercel Project → Settings → Environment Variables, thêm các biến sau cho Production. Không cần cấp các biến này cho Preview; nếu bật đăng nhập Preview thì API vẫn khóa thao tác ghi để tránh sửa dữ liệu Production:
 
 | Key | Value |
 |---|---|

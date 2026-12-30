@@ -160,6 +160,9 @@ export default async function handler(req, res) {
   if (action === "products" && req.method === "PUT") {
     if (!sameOrigin(req)) return send(res, 403, { message: "Yêu cầu không hợp lệ." });
     if (!sessionOf(req)) return send(res, 401, { message: "Phiên đăng nhập đã hết hạn." });
+    if (process.env.VERCEL_ENV === "preview") {
+      return send(res, 403, { message: "Bản Preview chỉ để kiểm tra giao diện; hãy dùng website Production để thay đổi trạng thái thật." });
+    }
     try {
       const products = validateProducts(bodyOf(req).products);
       const { sha, config } = await readProductsDocument();
