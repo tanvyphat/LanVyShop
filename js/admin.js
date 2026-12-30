@@ -14,7 +14,7 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 
 function showToast(message, isError = false) {
   toastElement.textContent = message;
-  toastElement.className = `pointer-events-none fixed bottom-5 right-5 z-50 max-w-[calc(100vw-40px)] rounded-xl px-5 py-3.5 text-sm text-white shadow-xl ${isError ? "bg-[#9d3434]" : "bg-[#102f27]"}`;
+  toastElement.className = `pointer-events-none fixed bottom-5 right-5 z-50 max-w-[calc(100vw-40px)] rounded-xl px-5 py-3.5 text-sm text-white shadow-xl ${isError ? "bg-[#9d3434]" : "bg-[#071e35]"}`;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastElement.classList.add("hidden"), 3200);
 }
@@ -44,23 +44,23 @@ function renderProducts() {
     const isReady = Boolean(item.url);
     const image = item.image
       ? `<img src="${escapeHtml(item.image)}" alt="" class="h-full w-full object-contain p-1" loading="lazy" onerror="this.remove()">`
-      : `<span class="text-[10px] font-medium text-[#9ba79b]">NO IMAGE</span>`;
+      : `<span class="text-[10px] font-medium text-[#91a8bf]">NO IMAGE</span>`;
     const route = isReady ? escapeHtml(item.url) : "Chưa gắn đường dẫn";
     return `
-      <article class="rounded-2xl border border-[#e7ebe5] bg-white p-4 transition hover:border-[#cbd9ca] hover:shadow-md hover:shadow-[#24352e]/[.035] sm:p-5" data-id="${escapeHtml(item.id)}">
+      <article class="rounded-2xl border border-[#e3eaf1] bg-white p-4 transition hover:border-[#cbd9ca] hover:shadow-md hover:shadow-[#203a53]/[.035] sm:p-5" data-id="${escapeHtml(item.id)}">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div class="grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-xl border border-[#edf0eb] bg-[#f6f8f4]">${image}</div>
+          <div class="grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-xl border border-[#edf0eb] bg-[#f1f6fb]">${image}</div>
           <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2"><h3 class="text-base font-semibold text-[#273b31]">${escapeHtml(item.name)}</h3><span class="rounded-full px-2.5 py-1 text-[10px] font-semibold ${item.active ? "bg-[#edf6ee] text-[#34724b]" : "bg-[#f3f1eb] text-[#8d826a]"}">${item.active ? "ĐANG HIỂN THỊ" : "ĐANG ẨN"}</span></div>
-            <p class="mt-1.5 truncate text-xs text-[#849087]">${escapeHtml(item.description || "Chưa có mô tả")}</p>
-            <p class="mt-2 inline-flex max-w-full items-center gap-1.5 truncate rounded-md bg-[#f5f7f3] px-2 py-1 text-[11px] text-[#758278]"><span class="text-[#9ba79b]">↗</span>${route}</p>
+            <div class="flex flex-wrap items-center gap-2"><h3 class="text-base font-semibold text-[#203a53]">${escapeHtml(item.name)}</h3><span class="rounded-full px-2.5 py-1 text-[10px] font-semibold ${item.active ? "bg-[#eaf3fc] text-[#005da8]" : "bg-[#f3f1eb] text-[#8d826a]"}">${item.active ? "ĐANG HIỂN THỊ" : "ĐANG ẨN"}</span></div>
+            <p class="mt-1.5 truncate text-xs text-[#8193a6]">${escapeHtml(item.description || "Chưa có mô tả")}</p>
+            <p class="mt-2 inline-flex max-w-full items-center gap-1.5 truncate rounded-md bg-[#f1f6fb] px-2 py-1 text-[11px] text-[#6c8298]"><span class="text-[#91a8bf]">↗</span>${route}</p>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#edf0eb] pt-3 sm:min-w-[175px] sm:flex-col sm:items-end sm:justify-center sm:border-0 sm:pt-0">
             <label class="inline-flex items-center gap-3 ${isReady ? "cursor-pointer" : "cursor-not-allowed opacity-50"}" title="${isReady ? "Bật hoặc tắt trang" : "Cần thêm đường dẫn trước khi bật"}">
-              <span class="text-xs font-medium text-[#728077]">${item.active ? "ON" : "OFF"}</span>
-              <span class="relative inline-flex items-center"><input type="checkbox" data-toggle="${escapeHtml(item.id)}" class="peer sr-only" ${item.active ? "checked" : ""} ${isReady ? "" : "disabled"}><span class="h-7 w-12 rounded-full bg-[#d9e0d8] transition peer-checked:bg-[#28714b] peer-disabled:cursor-not-allowed"></span><span class="absolute left-1 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5"></span></span>
+              <span class="text-xs font-medium text-[#6c8298]">${item.active ? "ON" : "OFF"}</span>
+              <span class="relative inline-flex items-center"><input type="checkbox" data-toggle="${escapeHtml(item.id)}" class="peer sr-only" ${item.active ? "checked" : ""} ${isReady ? "" : "disabled"}><span class="h-7 w-12 rounded-full bg-[#d6e0eb] transition peer-checked:bg-[#0065b7] peer-disabled:cursor-not-allowed"></span><span class="absolute left-1 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5"></span></span>
             </label>
-            <button type="button" data-edit="${escapeHtml(item.id)}" class="rounded-lg border border-[#e4e9e2] px-3 py-2 text-xs font-semibold text-[#617267] transition hover:border-[#194438] hover:text-[#194438]">Chỉnh sửa</button>
+            <button type="button" data-edit="${escapeHtml(item.id)}" class="rounded-lg border border-[#dce7f2] px-3 py-2 text-xs font-semibold text-[#4e6d88] transition hover:border-[#0065b7] hover:text-[#0065b7]">Chỉnh sửa</button>
           </div>
         </div>
       </article>`;
@@ -144,8 +144,8 @@ document.querySelectorAll(".filterButton").forEach(button => {
       const selected = item === button;
       item.setAttribute("aria-pressed", String(selected));
       item.className = selected
-        ? "filterButton rounded-lg bg-[#194438] px-3 py-2 text-xs font-semibold text-white"
-        : "filterButton rounded-lg px-3 py-2 text-xs font-medium text-[#77847a] hover:bg-[#f3f6f1]";
+        ? "filterButton rounded-lg bg-[#0065b7] px-3 py-2 text-xs font-semibold text-white"
+        : "filterButton rounded-lg px-3 py-2 text-xs font-medium text-[#71869c] hover:bg-[#eef4fa]";
     });
     renderProducts();
   });
