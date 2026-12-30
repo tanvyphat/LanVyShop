@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T07:29:49.288Z",
+  "updatedAt": "2026-12-30T07:29:52.950Z",
   "products": [
     {
       "id": "nuoc-giat-me-chon",
@@ -16,7 +16,7 @@
       "description": "Hương sả chanh | Hương quế, bạc hà",
       "image": "/tinhdauduoichuotmuoi/avatar.jpg",
       "url": "/tinhdauduoichuotmuoi",
-      "active": false
+      "active": true
     }
   ]
 }
