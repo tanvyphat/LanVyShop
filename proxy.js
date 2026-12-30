@@ -52,7 +52,13 @@ export default async function proxy(request) {
       const basePath = item.url.replace(/\/+$/, "");
       return normalizedPath === basePath || normalizedPath.startsWith(`${basePath}/`);
     });
-    if (product && (!product.active)) return notFound();
+    if (product && !product.active) {
+      // Admin dashboard still needs to load product thumbnails while a page is OFF.
+      // Keep those assets private to an authenticated admin; public page requests remain blocked.
+      const isProductImage = /\\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(normalizedPath);
+      const isAdmin = Boolean(readSession(request.headers.get("cookie") || ""));
+      if (!(isProductImage && isAdmin)) return notFound();
+    }
     return;
   } catch (error) {
     console.error("LanVyShop routing configuration error:", error);
