@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta name="theme-color" content="#102f27">
+  <meta name="theme-color" content="#071e35">
   <title>Quản trị LanVy Shop</title>
   <link rel="icon" href="/logo/logo.ico" type="image/webp">
   <link rel="stylesheet" href="/css/output.css">
   <script src="/js/admin.js" defer></script>
   <style>
-    :root{--admin-sidebar:252px;--admin-header:76px;--admin-green:#174638;--admin-ink:#1e3029;--admin-muted:#78877d;--admin-line:#e8ede7;--admin-bg:#f5f7f3}
+    :root{--admin-sidebar:252px;--admin-header:76px;--admin-blue:#0065b7;--admin-ink:#203a53;--admin-muted:#75899e;--admin-line:#e4ebf2;--admin-bg:#f1f6fb}
     *{box-sizing:border-box}
     html,body{height:100%;margin:0;overflow:hidden}
     body{background:var(--admin-bg);color:var(--admin-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -29,58 +29,58 @@
     .admin-topbar{position:fixed;z-index:30;top:0;right:0;left:var(--admin-sidebar);height:var(--admin-header);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--admin-line);background:#ffffffed;padding:0 clamp(22px,3.4vw,54px);backdrop-filter:blur(16px)}
     .admin-top-kicker{color:#87948b;font-size:10px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
     .admin-top-title{margin-top:4px;font-size:14px;font-weight:750;letter-spacing:-.02em}
-    .admin-auth-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #dce9df;border-radius:999px;background:#f2f8f2;padding:8px 12px;color:#35674b;font-size:11px;font-weight:650}
+    .admin-auth-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #d6e7f7;border-radius:999px;background:#f2f8f2;padding:8px 12px;color:#35674b;font-size:11px;font-weight:650}
     .admin-auth-pill:before{width:7px;height:7px;border-radius:50%;background:#25a66a;box-shadow:0 0 0 3px #25a66a18;content:""}
-    .admin-logout{border:1px solid #e3e9e3;border-radius:11px;background:#fff;padding:9px 13px;color:#596a60;font-size:11px;font-weight:700;transition:.2s}
-    .admin-logout:hover{border-color:#9eb6a4;color:var(--admin-green);background:#f8fbf8}
+    .admin-logout{border:1px solid #e3e9e3;border-radius:11px;background:#fff;padding:9px 13px;color:#4d6781;font-size:11px;font-weight:700;transition:.2s}
+    .admin-logout:hover{border-color:#8ab9e2;color:var(--admin-blue);background:#f8fbf8}
     .admin-scroll{position:fixed;inset:var(--admin-header) 0 0 var(--admin-sidebar);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:clamp(25px,3.5vw,50px) clamp(22px,3.4vw,54px) 42px}
     .admin-content{width:min(100%,1460px);margin:0 auto}
     .admin-heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
     .admin-eyebrow{display:flex;align-items:center;gap:9px;color:#849188;font-size:10px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}
-    .admin-eyebrow:before{width:19px;height:1px;background:#b7c6b8;content:""}
-    .admin-title{margin:13px 0 0;color:#1e342a;font-family:Georgia,"Times New Roman",serif;font-size:clamp(29px,3vw,40px);font-weight:600;letter-spacing:-.045em;line-height:1.12}
-    .admin-intro{max-width:650px;margin:12px 0 0;color:#829087;font-size:13px;line-height:1.75}
-    .admin-sync{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#78877d;font-size:11px;font-weight:600}
+    .admin-eyebrow:before{width:19px;height:1px;background:#9cbddc;content:""}
+    .admin-title{margin:13px 0 0;color:#173652;font-family:Georgia,"Times New Roman",serif;font-size:clamp(29px,3vw,40px);font-weight:600;letter-spacing:-.045em;line-height:1.12}
+    .admin-intro{max-width:650px;margin:12px 0 0;color:#8193a6;font-size:13px;line-height:1.75}
+    .admin-sync{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#75899e;font-size:11px;font-weight:600}
     .admin-sync:before{width:7px;height:7px;border-radius:50%;background:#28ae73;content:""}
     .admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:30px}
-    .admin-stat{position:relative;overflow:hidden;border:1px solid var(--admin-line);border-radius:17px;background:#fff;padding:19px 20px;box-shadow:0 3px 12px #20372b05}
+    .admin-stat{position:relative;overflow:hidden;border:1px solid var(--admin-line);border-radius:17px;background:#fff;padding:19px 20px;box-shadow:0 3px 12px #17365205}
     .admin-stat:after{position:absolute;right:-22px;bottom:-35px;width:100px;height:100px;border:1px solid #eaf0e9;border-radius:50%;content:""}
     .admin-stat-label{color:#7c8b81;font-size:11px;font-weight:650}
-    .admin-stat-value{margin-top:15px;color:#20372b;font-size:30px;font-weight:750;letter-spacing:-.05em;line-height:1}
-    .admin-stat-hint{margin-top:8px;color:#9aa69c;font-size:10px}
-    .admin-stat.active{border-color:#dce9df;background:linear-gradient(135deg,#f4f9f3,#fff)}
-    .admin-stat.active .admin-stat-value{color:#26704b}
-    .admin-section{overflow:hidden;margin-top:25px;border:1px solid var(--admin-line);border-radius:19px;background:#fff;box-shadow:0 5px 22px #20372b06}
-    .admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 23px;border-bottom:1px solid #edf1ec}
-    .admin-section-title{margin:0;color:#263a30;font-size:16px;font-weight:750;letter-spacing:-.025em}
-    .admin-section-desc{margin:5px 0 0;color:#8b988f;font-size:11px;line-height:1.5}
-    .admin-add{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;border:0;border-radius:11px;background:var(--admin-green);padding:0 16px;color:white;font-size:11px;font-weight:750;box-shadow:0 5px 12px #1746381c;transition:.2s}
-    .admin-add:hover{transform:translateY(-1px);background:#10372b}
-    .admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #edf1ec;background:#fbfcfa;padding:13px 23px}
-    .admin-search{height:39px;width:min(100%,340px);border:1px solid #e4eae3;border-radius:10px;background:#fff;padding:0 13px;color:#33463a;font:inherit;font-size:11px;outline:none;transition:.2s}
-    .admin-search:focus{border-color:#8da996;box-shadow:0 0 0 3px #17463810}
+    .admin-stat-value{margin-top:15px;color:#173652;font-size:30px;font-weight:750;letter-spacing:-.05em;line-height:1}
+    .admin-stat-hint{margin-top:8px;color:#91a2b4;font-size:10px}
+    .admin-stat.active{border-color:#d6e7f7;background:linear-gradient(135deg,#eef5fc,#fff)}
+    .admin-stat.active .admin-stat-value{color:#005da8}
+    .admin-section{overflow:hidden;margin-top:25px;border:1px solid var(--admin-line);border-radius:19px;background:#fff;box-shadow:0 5px 22px #17365206}
+    .admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 23px;border-bottom:1px solid #e8eef5}
+    .admin-section-title{margin:0;color:#203a53;font-size:16px;font-weight:750;letter-spacing:-.025em}
+    .admin-section-desc{margin:5px 0 0;color:#8799ac;font-size:11px;line-height:1.5}
+    .admin-add{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;border:0;border-radius:11px;background:var(--admin-blue);padding:0 16px;color:white;font-size:11px;font-weight:750;box-shadow:0 5px 12px #0065b71c;transition:.2s}
+    .admin-add:hover{transform:translateY(-1px);background:#004f91}
+    .admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #e8eef5;background:#fbfcfa;padding:13px 23px}
+    .admin-search{height:39px;width:min(100%,340px);border:1px solid #dce7f2;border-radius:10px;background:#fff;padding:0 13px;color:#33463a;font:inherit;font-size:11px;outline:none;transition:.2s}
+    .admin-search:focus{border-color:#77a8d5;box-shadow:0 0 0 3px #0065b710}
     .admin-search::placeholder{color:#a4aea5}
     .admin-filters{display:flex;gap:3px;border:1px solid #e6ebe5;border-radius:10px;background:white;padding:3px}
     .admin-filters .filterButton{border-radius:7px;padding:7px 11px;font-size:10px;font-weight:650;transition:.15s}
-    .admin-filters .filterButton[aria-pressed="true"]{background:#174638;color:#fff}
-    .admin-filters .filterButton[aria-pressed="false"]{color:#78877d}
+    .admin-filters .filterButton[aria-pressed="true"]{background:#0065b7;color:#fff}
+    .admin-filters .filterButton[aria-pressed="false"]{color:#75899e}
     .admin-list{display:grid;gap:10px;padding:17px 22px 20px}
     .admin-list article{border-color:#e9eee8;border-radius:14px;padding:14px 16px;box-shadow:none;transition:border-color .18s,background .18s,transform .18s}
-    .admin-list article:hover{transform:translateY(-1px);border-color:#cbdacc;background:#fdfefd;box-shadow:0 6px 16px #20372b08}
-    .admin-list article>div>div:first-child{width:66px;height:66px;border-radius:12px;background:#f6f8f4}
+    .admin-list article:hover{transform:translateY(-1px);border-color:#c5dcef;background:#fdfefd;box-shadow:0 6px 16px #17365208}
+    .admin-list article>div>div:first-child{width:66px;height:66px;border-radius:12px;background:#f1f6fb}
     .admin-list h3{font-size:13px;font-weight:750}
     .admin-list article>div>div:nth-child(2)>p{font-size:10px}
     .admin-list article [data-edit]{border-radius:9px;padding:8px 12px;font-size:10px}
     .admin-list input[data-toggle]+span{width:42px;height:24px}
     .admin-list input[data-toggle]+span+span{width:16px;height:16px}
     .admin-list input[data-toggle]:checked+span+span{transform:translateX(18px)}
-    .admin-section-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #edf1ec;background:#fbfcfa;padding:13px 23px;color:#929e94;font-size:10px}
-    .admin-footer{display:flex;justify-content:space-between;gap:12px;margin-top:20px;color:#a0aaa1;font-size:10px}
+    .admin-section-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e8eef5;background:#fbfcfa;padding:13px 23px;color:#929e94;font-size:10px}
+    .admin-footer{display:flex;justify-content:space-between;gap:12px;margin-top:20px;color:#9aa9b8;font-size:10px}
     #productDialog{max-height:90vh;overflow:auto}
     #productDialog input:not([type=checkbox]){font:inherit;font-size:13px}
     #toast{font-family:inherit}
     @media(max-width:900px){:root{--admin-sidebar:76px;--admin-header:68px}.admin-sidebar{align-items:center;padding:19px 10px}.admin-brand{padding:0}.admin-brand-mark{width:42px;height:42px}.admin-brand-copy,.admin-sidebar-rule,.admin-sidebar-caption,.admin-sidebar-note,.admin-sidebar-foot{display:none}.admin-topbar{padding:0 20px}.admin-scroll{padding:26px 20px 32px}.admin-heading-row{align-items:flex-start;flex-direction:column;gap:14px}}
-    @media(max-width:620px){:root{--admin-sidebar:58px;--admin-header:64px}.admin-sidebar{padding:15px 6px}.admin-brand-mark{width:38px;height:38px}.admin-topbar{padding:0 13px}.admin-auth-pill{display:none}.admin-scroll{padding:23px 13px 28px}.admin-title{font-size:29px}.admin-intro{font-size:12px}.admin-stats{grid-template-columns:1fr;gap:9px;margin-top:21px}.admin-stat{padding:14px 16px}.admin-stat-value{margin-top:9px;font-size:25px}.admin-stat-hint{margin-top:5px}.admin-section{margin-top:17px}.admin-section-head{align-items:flex-start;padding:16px;flex-direction:column}.admin-add{width:100%}.admin-toolbar{align-items:stretch;padding:12px;flex-direction:column}.admin-search{width:100%;max-width:none}.admin-filters{align-self:flex-start}.admin-list{padding:11px}.admin-list article{padding:12px}.admin-list article>div{gap:10px}.admin-list article>div>div:first-child{width:54px;height:54px}.admin-list article>div>div:nth-child(2){min-width:0}.admin-list article>div>div:last-child{min-width:100%;flex-direction:row;align-items:center;justify-content:space-between;border-top:1px solid #edf1ec;padding-top:10px}.admin-section-foot,.admin-footer{align-items:flex-start;flex-direction:column}.admin-section-foot{padding:12px 15px}}
+    @media(max-width:620px){:root{--admin-sidebar:58px;--admin-header:64px}.admin-sidebar{padding:15px 6px}.admin-brand-mark{width:38px;height:38px}.admin-topbar{padding:0 13px}.admin-auth-pill{display:none}.admin-scroll{padding:23px 13px 28px}.admin-title{font-size:29px}.admin-intro{font-size:12px}.admin-stats{grid-template-columns:1fr;gap:9px;margin-top:21px}.admin-stat{padding:14px 16px}.admin-stat-value{margin-top:9px;font-size:25px}.admin-stat-hint{margin-top:5px}.admin-section{margin-top:17px}.admin-section-head{align-items:flex-start;padding:16px;flex-direction:column}.admin-add{width:100%}.admin-toolbar{align-items:stretch;padding:12px;flex-direction:column}.admin-search{width:100%;max-width:none}.admin-filters{align-self:flex-start}.admin-list{padding:11px}.admin-list article{padding:12px}.admin-list article>div{gap:10px}.admin-list article>div>div:first-child{width:54px;height:54px}.admin-list article>div>div:nth-child(2){min-width:0}.admin-list article>div>div:last-child{min-width:100%;flex-direction:row;align-items:center;justify-content:space-between;border-top:1px solid #e8eef5;padding-top:10px}.admin-section-foot,.admin-footer{align-items:flex-start;flex-direction:column}.admin-section-foot{padding:12px 15px}}
   </style>
 </head>
 <body>
@@ -152,7 +152,7 @@
           </div>
         </div>
         <div id="productList" class="admin-list">
-          <div class="rounded-xl border border-dashed border-[#dce4da] px-5 py-12 text-center text-sm text-[#879389]">Đang tải danh sách trang...</div>
+          <div class="rounded-xl border border-dashed border-[#dce4da] px-5 py-12 text-center text-sm text-[#8295a8]">Đang tải danh sách trang...</div>
         </div>
         <div class="admin-section-foot"><span>Trạng thái được lưu trực tiếp vào GitHub.</span><span id="updatedAt">Chưa có dữ liệu cập nhật</span></div>
       </section>
@@ -161,31 +161,31 @@
     </div>
   </main>
 
-  <dialog id="productDialog" class="m-auto w-[min(94vw,560px)] rounded-[24px] border border-[#e1e7df] bg-white p-0 text-[#24352e] shadow-2xl backdrop:bg-[#102f27]/55 backdrop:backdrop-blur-sm">
+  <dialog id="productDialog" class="m-auto w-[min(94vw,560px)] rounded-[24px] border border-[#dce7f2] bg-white p-0 text-[#203a53] shadow-2xl backdrop:bg-[#071e35]/55 backdrop:backdrop-blur-sm">
     <form id="productForm" class="p-6 sm:p-8">
       <div class="mb-7 flex items-start justify-between gap-4">
-        <div><p class="text-[10px] font-semibold uppercase tracking-[.22em] text-[#8b9a8d]">Product page settings</p><h3 id="dialogTitle" class="mt-2 text-2xl font-semibold">Thêm trang bán hàng</h3><p class="mt-2 text-xs leading-5 text-[#859187]">Thông tin này dùng để quản lý liên kết và trạng thái hiển thị.</p></div>
-        <button id="closeDialogButton" type="button" class="grid size-9 shrink-0 place-items-center rounded-xl border border-[#e7ebe5] text-[#829087] transition hover:bg-[#f3f6f1]" aria-label="Đóng">×</button>
+        <div><p class="text-[10px] font-semibold uppercase tracking-[.22em] text-[#8b9a8d]">Product page settings</p><h3 id="dialogTitle" class="mt-2 text-2xl font-semibold">Thêm trang bán hàng</h3><p class="mt-2 text-xs leading-5 text-[#8497aa]">Thông tin này dùng để quản lý liên kết và trạng thái hiển thị.</p></div>
+        <button id="closeDialogButton" type="button" class="grid size-9 shrink-0 place-items-center rounded-xl border border-[#e3eaf1] text-[#8193a6] transition hover:bg-[#eef4fa]" aria-label="Đóng">×</button>
       </div>
       <input type="hidden" name="id">
       <div class="space-y-4">
-        <div><label for="productName" class="mb-1.5 block text-xs font-semibold">Tên trang / sản phẩm *</label><input id="productName" name="name" required maxlength="100" placeholder="Ví dụ: Nước giặt Mẹ Chọn" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#194438] focus:ring-4 focus:ring-[#194438]/[.07]"></div>
-        <div><label for="productDescription" class="mb-1.5 block text-xs font-semibold">Mô tả ngắn</label><input id="productDescription" name="description" maxlength="240" placeholder="Hương hoa anh đào | 3000gr" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#194438] focus:ring-4 focus:ring-[#194438]/[.07]"></div>
-        <div><label for="productUrl" class="mb-1.5 block text-xs font-semibold">Đường dẫn trang *</label><input id="productUrl" name="url" required placeholder="/ten-trang" pattern="/[a-z0-9]+(-[a-z0-9]+)*" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#194438] focus:ring-4 focus:ring-[#194438]/[.07]"><p class="mt-1.5 text-[11px] text-[#96a198]">Ví dụ: /nuocgiatmechon · Trang HTML tương ứng cần tồn tại trong GitHub.</p></div>
-        <div><label for="productImage" class="mb-1.5 block text-xs font-semibold">Đường dẫn ảnh đại diện</label><input id="productImage" name="image" placeholder="/nuocgiatmechon/avatar.jpg" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#194438] focus:ring-4 focus:ring-[#194438]/[.07]"></div>
-        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#e1e8df] bg-[#f7faf6] p-4">
+        <div><label for="productName" class="mb-1.5 block text-xs font-semibold">Tên trang / sản phẩm *</label><input id="productName" name="name" required maxlength="100" placeholder="Ví dụ: Nước giặt Mẹ Chọn" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#0065b7] focus:ring-4 focus:ring-[#0065b7]/[.07]"></div>
+        <div><label for="productDescription" class="mb-1.5 block text-xs font-semibold">Mô tả ngắn</label><input id="productDescription" name="description" maxlength="240" placeholder="Hương hoa anh đào | 3000gr" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#0065b7] focus:ring-4 focus:ring-[#0065b7]/[.07]"></div>
+        <div><label for="productUrl" class="mb-1.5 block text-xs font-semibold">Đường dẫn trang *</label><input id="productUrl" name="url" required placeholder="/ten-trang" pattern="/[a-z0-9]+(-[a-z0-9]+)*" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#0065b7] focus:ring-4 focus:ring-[#0065b7]/[.07]"><p class="mt-1.5 text-[11px] text-[#91a2b4]">Ví dụ: /nuocgiatmechon · Trang HTML tương ứng cần tồn tại trong GitHub.</p></div>
+        <div><label for="productImage" class="mb-1.5 block text-xs font-semibold">Đường dẫn ảnh đại diện</label><input id="productImage" name="image" placeholder="/nuocgiatmechon/avatar.jpg" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#0065b7] focus:ring-4 focus:ring-[#0065b7]/[.07]"></div>
+        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#dce7f2] bg-[#f2f7fc] p-4">
           <span><span class="block text-sm font-semibold">Công khai trang ngay</span><span class="mt-1 block text-xs text-[#87948a]">Tắt mặc định an toàn. Có thể bật sau.</span></span>
-          <span class="relative inline-flex items-center"><input name="active" type="checkbox" class="peer sr-only"><span class="h-7 w-12 rounded-full bg-[#d8dfd7] transition peer-checked:bg-[#28714b]"></span><span class="absolute left-1 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5"></span></span>
+          <span class="relative inline-flex items-center"><input name="active" type="checkbox" class="peer sr-only"><span class="h-7 w-12 rounded-full bg-[#d8dfd7] transition peer-checked:bg-[#0065b7]"></span><span class="absolute left-1 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5"></span></span>
         </label>
       </div>
       <p id="formError" class="mt-4 hidden rounded-xl bg-red-50 px-3.5 py-3 text-xs text-red-700" role="alert"></p>
       <div class="mt-7 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <button id="cancelDialogButton" type="button" class="h-11 rounded-xl border border-[#e1e7df] px-5 text-sm font-semibold text-[#67766b] hover:bg-[#f7f9f6]">Hủy</button>
-        <button id="saveProductButton" type="submit" class="h-11 rounded-xl bg-[#194438] px-6 text-sm font-semibold text-white transition hover:bg-[#102f27] disabled:opacity-60">Lưu thay đổi</button>
+        <button id="cancelDialogButton" type="button" class="h-11 rounded-xl border border-[#dce7f2] px-5 text-sm font-semibold text-[#58738d] hover:bg-[#f7f9f6]">Hủy</button>
+        <button id="saveProductButton" type="submit" class="h-11 rounded-xl bg-[#0065b7] px-6 text-sm font-semibold text-white transition hover:bg-[#071e35] disabled:opacity-60">Lưu thay đổi</button>
       </div>
     </form>
   </dialog>
 
-  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-[calc(100vw-40px)] rounded-xl bg-[#102f27] px-5 py-3.5 text-sm text-white shadow-xl" role="status" aria-live="polite"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-[calc(100vw-40px)] rounded-xl bg-[#071e35] px-5 py-3.5 text-sm text-white shadow-xl" role="status" aria-live="polite"></div>
 </body>
 </html>
