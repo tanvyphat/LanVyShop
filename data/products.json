@@ -17,14 +17,6 @@
       "image": "/tinhdauduoichuotmuoi/avatar.jpg",
       "url": "/tinhdauduoichuotmuoi",
       "active": true
-    },
-    {
-      "id": "san-pham-khac",
-      "name": "Các sản phẩm khác",
-      "description": "Sắp ra mắt",
-      "image": "",
-      "url": "",
-      "active": false
     }
   ]
 }

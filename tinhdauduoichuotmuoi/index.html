@@ -188,8 +188,8 @@
                 <button class="deal-option" type="button" data-deal="2" aria-pressed="false"><b>Combo 2 chai</b><strong>210.000đ</strong><small>Giảm
                     10.000đ</small></button>
                 <button class="deal-option" type="button" data-deal="3" aria-pressed="false"><b>Combo 3 chai</b><strong>305.000đ</strong><small>Giảm
-                    13.000đ</small><small class="deal-extra">Tặng 1 cục xà bông gạo</small></button>
-                <button class="deal-option" type="button" data-deal="5" aria-pressed="false"><b>Mua 5 tặng 1</b><strong>525.000đ</strong><small>Nhận
+                    18.000đ</small><small class="deal-extra">Tặng 1 cục xà bông gạo</small></button>
+                <button class="deal-option" type="button" data-deal="5" aria-pressed="false"><b>Mua 5 tặng 1</b><strong>550.000đ</strong><small>Nhận
                     6 chai cùng loại</small><small class="deal-extra">Miễn phí vận chuyển</small></button>
             </div>
             <p class="box-border m-0 text-[14px] font-bold">Số lượng mua (chưa gồm quà)</p>
@@ -487,11 +487,10 @@
                     Nhập địa chỉ mới / địa chỉ ngoài danh mục</label>
                 <div id="legacyAddress" class="[&amp;[hidden]]:hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="min-w-0 grid gap-[5px] mb-3 [&_label]:text-[.8rem] [&_label]:font-bold col-span-full">
-                        <label for="province">Tỉnh / Thành phố *</label><select
-                            class="w-full min-w-0 border border-[#CFD9CF] bg-white rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#23352E] min-h-[46px] focus:border-[#194438] focus:outline-2 focus:outline-[#E8B45B] focus:outline-offset-1 disabled:bg-[#F0F2EB] disabled:text-[#777]"
-                            id="province" name="Tinh_Thanh" required autocomplete="address-level1">
-                        <option value="TP.Hồ Chí Minh">TP. Hồ Chí Minh</option>
-                    </select></div>
+                        <label for="province">Tỉnh / Thành phố *</label><input
+                            class="w-full min-w-0 border border-[#CFD9CF] bg-[#F0F2EB] rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#777] min-h-[46px] cursor-not-allowed"
+                            id="province" name="Tinh_Thanh" type="text" value="TP. Hồ Chí Minh" readonly required
+                            autocomplete="address-level1"></div>
                     <div class="min-w-0 grid gap-[5px] mb-3 [&_label]:text-[.8rem] [&_label]:font-bold">
                         <label for="district">Quận / Huyện / TP *</label><select
                             class="w-full min-w-0 border border-[#CFD9CF] bg-white rounded-[10px] px-3 py-[11px] text-base leading-[1.4] text-[#23352E] min-h-[46px] focus:border-[#194438] focus:outline-2 focus:outline-[#E8B45B] focus:outline-offset-1 disabled:bg-[#F0F2EB] disabled:text-[#777]"
@@ -509,10 +508,10 @@
                 </div>
                 <div id="manualFields" hidden class="[&amp;[hidden]]:hidden grid gap-3 sm:grid-cols-2 mb-3">
                     <label class="grid gap-1 text-sm font-bold">Tỉnh / Thành phố *
-                        <input id="manualProvince" name="Tinh_Thanh" required disabled maxlength="100"
-                               autocomplete="address-level1"
-                               class="w-full min-w-0 rounded-[10px] border border-[#CFD9CF] bg-white p-3 font-normal focus:outline-[#194438]"
-                               placeholder="Tỉnh / thành phố">
+                        <input id="manualProvince" name="Tinh_Thanh" type="text" value="TP. Hồ Chí Minh"
+                               required disabled readonly autocomplete="address-level1"
+                               class="w-full min-w-0 rounded-[10px] border border-[#CFD9CF] bg-[#F0F2EB] p-3 font-normal text-[#777] cursor-not-allowed"
+                               aria-readonly="true">
                     </label>
                     <label class="grid gap-1 text-sm font-bold">Phường / Xã *
                         <input id="manualWard" name="Phuong_Xa" required disabled maxlength="100"
@@ -643,8 +642,7 @@
         }
     };
     const $ = id => document.getElementById(id);
-    // Combo 5+1 chỉ tính theo từng loại; các chai còn lại được gộp cho combo 2/3.
-    const DEALS = {1: 110000, 2: 210000, 3: 305000, 5: 525000};
+    const DEALS = {1: 110000, 2: 210000, 3: 305000, 5: 550000};
     const money = n => new Intl.NumberFormat('vi-VN').format(n) + 'đ';
 
     function quoteOrder(items) {
@@ -872,8 +870,24 @@
     syncAddressMode();
 
     function orderQuantities() {
-        return {mouse: $('orderMouse').valueAsNumber, mosquito: $('orderMosquito').valueAsNumber};
+        // Ô trống được xem là 0 để phần tổng kết luôn hiển thị số liệu hợp lệ.
+        const readQuantity = id => {
+            const input = $(id);
+            return input.value.trim() === '' ? 0 : input.valueAsNumber;
+        };
+        return {mouse: readQuantity('orderMouse'), mosquito: readQuantity('orderMosquito')};
     }
+
+    // Khi người dùng xóa hết số lượng rồi rời khỏi ô nhập, tự khôi phục giá trị 0.
+    ['orderMouse', 'orderMosquito'].forEach(id => {
+        $(id).addEventListener('blur', () => {
+            const input = $(id);
+            if (input.value.trim() === '') {
+                input.value = '0';
+                updateOrderSummary();
+            }
+        });
+    });
 
     function updateOrderSummary() {
         const q = orderQuantities();
