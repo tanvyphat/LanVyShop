@@ -9,191 +9,75 @@
   <link rel="icon" href="/logo/logo.ico" type="image/webp">
   <link rel="stylesheet" href="/css/output.css">
   <script src="/js/admin.js" defer></script>
-  <style>
-    :root{--admin-sidebar:252px;--admin-header:76px;--admin-blue:#0065b7;--admin-ink:#203a53;--admin-muted:#75899e;--admin-line:#e4ebf2;--admin-bg:#f1f6fb}
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0;overflow:hidden}
-    body{background:var(--admin-bg);color:var(--admin-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .admin-sidebar{position:fixed;z-index:40;inset:0 auto 0 0;width:var(--admin-sidebar);display:flex;flex-direction:column;padding:27px 20px 20px;background:linear-gradient(165deg,#0b2b4b 0%,#071e35 100%);color:#fff}
-    .admin-brand{display:flex;align-items:center;gap:12px;padding:0 7px}
-    .admin-brand-mark{display:grid;place-items:center;width:43px;height:43px;border:1px solid #ffffff25;border-radius:14px;background:#ffffff12;font-family:Georgia,serif;font-size:18px;font-weight:700;letter-spacing:-.06em}
-    .admin-brand-name{font-size:13px;font-weight:750;letter-spacing:.19em}
-    .admin-brand-sub{margin-top:4px;color:#ffffff60;font-size:9px;font-weight:600;letter-spacing:.2em}
-    .admin-sidebar-rule{height:1px;margin:27px 4px;background:#ffffff16}
-    .admin-sidebar-caption{padding:0 9px;color:#ffffff65;font-size:9px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
-    .admin-sidebar-note{margin-top:auto;border:1px solid #ffffff19;border-radius:17px;background:#ffffff0b;padding:15px}
-    .admin-sidebar-note-title{display:flex;align-items:center;gap:8px;color:#e7d5a6;font-size:11px;font-weight:700}
-    .admin-sidebar-note-title:before{width:7px;height:7px;border-radius:50%;background:#50d49a;content:""}
-    .admin-sidebar-note p{margin:9px 0 0;color:#ffffff8a;font-size:11px;line-height:1.65}
-    .admin-sidebar-foot{padding:17px 8px 0;color:#ffffff55;font-size:10px}
-    .admin-topbar{position:fixed;z-index:30;top:0;right:0;left:var(--admin-sidebar);height:var(--admin-header);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--admin-line);background:#ffffffed;padding:0 clamp(22px,3.4vw,54px);backdrop-filter:blur(16px)}
-    .admin-top-kicker{color:#87948b;font-size:10px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
-    .admin-top-title{margin-top:4px;font-size:14px;font-weight:750;letter-spacing:-.02em}
-    .admin-auth-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #d6e7f7;border-radius:999px;background:#f2f8f2;padding:8px 12px;color:#35674b;font-size:11px;font-weight:650}
-    .admin-auth-pill:before{width:7px;height:7px;border-radius:50%;background:#25a66a;box-shadow:0 0 0 3px #25a66a18;content:""}
-    .admin-logout{border:1px solid #e3e9e3;border-radius:11px;background:#fff;padding:9px 13px;color:#4d6781;font-size:11px;font-weight:700;transition:.2s}
-    .admin-logout:hover{border-color:#8ab9e2;color:var(--admin-blue);background:#f8fbf8}
-    .admin-scroll{position:fixed;inset:var(--admin-header) 0 0 var(--admin-sidebar);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:clamp(25px,3.5vw,50px) clamp(22px,3.4vw,54px) 42px}
-    .admin-content{width:min(100%,1460px);margin:0 auto}
-    .admin-heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-    .admin-eyebrow{display:flex;align-items:center;gap:9px;color:#849188;font-size:10px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}
-    .admin-eyebrow:before{width:19px;height:1px;background:#9cbddc;content:""}
-    .admin-title{margin:13px 0 0;color:#173652;font-family:Georgia,"Times New Roman",serif;font-size:clamp(29px,3vw,40px);font-weight:600;letter-spacing:-.045em;line-height:1.12}
-    .admin-intro{max-width:650px;margin:12px 0 0;color:#8193a6;font-size:13px;line-height:1.75}
-    .admin-sync{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#75899e;font-size:11px;font-weight:600}
-    .admin-sync:before{width:7px;height:7px;border-radius:50%;background:#28ae73;content:""}
-    .admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:30px}
-    .admin-stat{position:relative;overflow:hidden;border:1px solid var(--admin-line);border-radius:17px;background:#fff;padding:19px 20px;box-shadow:0 3px 12px #17365205}
-    .admin-stat:after{position:absolute;right:-22px;bottom:-35px;width:100px;height:100px;border:1px solid #eaf0e9;border-radius:50%;content:""}
-    .admin-stat-label{color:#7c8b81;font-size:11px;font-weight:650}
-    .admin-stat-value{margin-top:15px;color:#173652;font-size:30px;font-weight:750;letter-spacing:-.05em;line-height:1}
-    .admin-stat-hint{margin-top:8px;color:#91a2b4;font-size:10px}
-    .admin-stat.active{border-color:#d6e7f7;background:linear-gradient(135deg,#eef5fc,#fff)}
-    .admin-stat.active .admin-stat-value{color:#005da8}
-    .admin-section{overflow:hidden;margin-top:25px;border:1px solid var(--admin-line);border-radius:19px;background:#fff;box-shadow:0 5px 22px #17365206}
-    .admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 23px;border-bottom:1px solid #e8eef5}
-    .admin-section-title{margin:0;color:#203a53;font-size:16px;font-weight:750;letter-spacing:-.025em}
-    .admin-section-desc{margin:5px 0 0;color:#8799ac;font-size:11px;line-height:1.5}
-    .admin-add{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;border:0;border-radius:11px;background:var(--admin-blue);padding:0 16px;color:white;font-size:11px;font-weight:750;box-shadow:0 5px 12px #0065b71c;transition:.2s}
-    .admin-add:hover{transform:translateY(-1px);background:#004f91}
-    .admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #e8eef5;background:#fbfcfa;padding:13px 23px}
-    .admin-search{height:39px;width:min(100%,340px);border:1px solid #dce7f2;border-radius:10px;background:#fff;padding:0 13px;color:#33463a;font:inherit;font-size:11px;outline:none;transition:.2s}
-    .admin-search:focus{border-color:#77a8d5;box-shadow:0 0 0 3px #0065b710}
-    .admin-search::placeholder{color:#a4aea5}
-    .admin-filters{display:flex;gap:3px;border:1px solid #e6ebe5;border-radius:10px;background:white;padding:3px}
-    .admin-filters .filterButton{border-radius:7px;padding:7px 11px;font-size:10px;font-weight:650;transition:.15s}
-    .admin-filters .filterButton[aria-pressed="true"]{background:#0065b7;color:#fff}
-    .admin-filters .filterButton[aria-pressed="false"]{color:#75899e}
-    .admin-list{display:grid;gap:10px;padding:17px 22px 20px}
-    .admin-list article{border-color:#e9eee8;border-radius:14px;padding:14px 16px;box-shadow:none;transition:border-color .18s,background .18s,transform .18s}
-    .admin-list article:hover{transform:translateY(-1px);border-color:#c5dcef;background:#fdfefd;box-shadow:0 6px 16px #17365208}
-    .admin-list article>div>div:first-child{width:66px;height:66px;border-radius:12px;background:#f1f6fb}
-    .admin-list h3{font-size:13px;font-weight:750}
-    .admin-list article>div>div:nth-child(2)>p{font-size:10px}
-    .admin-list article [data-edit]{border-radius:9px;padding:8px 12px;font-size:10px}
-    .admin-list input[data-toggle]+span{width:42px;height:24px}
-    .admin-list input[data-toggle]+span+span{width:16px;height:16px}
-    .admin-list input[data-toggle]:checked+span+span{transform:translateX(18px)}
-    /* Accessible brand-blue switch: visible white thumb in both states. */
-    .admin-switch{appearance:none;-webkit-appearance:none;position:relative;display:inline-block;flex:0 0 42px;width:42px;height:24px;margin:0;border:0;border-radius:999px;background:#cbd8e5;cursor:pointer;vertical-align:middle;transition:background-color .18s ease,box-shadow .18s ease}
-    .admin-switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #071e3540;transform:translateX(0);transition:transform .18s ease}
-    .admin-switch:checked{background:#0065b7}
-    .admin-switch:checked::after{transform:translateX(18px)}
-    .admin-switch:focus-visible{outline:3px solid #0065b755;outline-offset:3px}
-    .admin-switch:disabled{cursor:not-allowed;opacity:.45}
-
-    .admin-section-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e8eef5;background:#fbfcfa;padding:13px 23px;color:#929e94;font-size:10px}
-    .admin-footer{display:flex;justify-content:space-between;gap:12px;margin-top:20px;color:#9aa9b8;font-size:10px}
-    #productDialog{max-height:90vh;overflow:auto}
-    #productDialog input:not([type=checkbox]){font:inherit;font-size:13px}
-    #toast{font-family:inherit}
-    @media(max-width:900px){:root{--admin-sidebar:76px;--admin-header:68px}.admin-sidebar{align-items:center;padding:19px 10px}.admin-brand{padding:0}.admin-brand-mark{width:42px;height:42px}.admin-brand-copy,.admin-sidebar-rule,.admin-sidebar-caption,.admin-sidebar-note,.admin-sidebar-foot{display:none}.admin-topbar{padding:0 20px}.admin-scroll{padding:26px 20px 32px}.admin-heading-row{align-items:flex-start;flex-direction:column;gap:14px}}
-    @media(max-width:620px){:root{--admin-sidebar:58px;--admin-header:64px}.admin-sidebar{padding:15px 6px}.admin-brand-mark{width:38px;height:38px}.admin-topbar{padding:0 13px}.admin-auth-pill{display:none}.admin-scroll{padding:23px 13px 28px}.admin-title{font-size:29px}.admin-intro{font-size:12px}.admin-stats{grid-template-columns:1fr;gap:9px;margin-top:21px}.admin-stat{padding:14px 16px}.admin-stat-value{margin-top:9px;font-size:25px}.admin-stat-hint{margin-top:5px}.admin-section{margin-top:17px}.admin-section-head{align-items:flex-start;padding:16px;flex-direction:column}.admin-add{width:100%}.admin-toolbar{align-items:stretch;padding:12px;flex-direction:column}.admin-search{width:100%;max-width:none}.admin-filters{align-self:flex-start}.admin-list{padding:11px}.admin-list article{padding:12px}.admin-list article>div{gap:10px}.admin-list article>div>div:first-child{width:54px;height:54px}.admin-list article>div>div:nth-child(2){min-width:0}.admin-list article>div>div:last-child{min-width:100%;flex-direction:row;align-items:center;justify-content:space-between;border-top:1px solid #e8eef5;padding-top:10px}.admin-section-foot,.admin-footer{align-items:flex-start;flex-direction:column}.admin-section-foot{padding:12px 15px}}
-  </style>
 </head>
-<body>
-  <aside class="admin-sidebar" aria-label="Thanh thương hiệu quản trị">
-    <a href="/" class="admin-brand" aria-label="LanVy Shop">
-      <span class="admin-brand-mark">LV</span>
-      <span class="admin-brand-copy"><span class="admin-brand-name block">LANVY SHOP</span><span class="admin-brand-sub block">CONTROL ROOM</span></span>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
+  <aside aria-label="Thanh thương hiệu quản trị" class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-slate-950 px-5 py-7 text-white max-[900px]:w-20 max-[620px]:w-14 max-[900px]:items-center max-[900px]:px-2 max-[900px]:py-5">
+    <a href="/" aria-label="LanVy Shop" class="flex items-center gap-3 px-2 max-[900px]:px-0">
+      <span class="grid size-11 shrink-0 place-items-center rounded-2xl border border-white/15 bg-white/10 font-serif text-lg font-bold">LV</span>
+      <span class="max-[900px]:hidden"><span class="block text-xs font-bold tracking-[.19em]">LANVY SHOP</span><span class="mt-1 block text-[9px] font-semibold tracking-[.2em] text-white/50">CONTROL ROOM</span></span>
     </a>
-    <div class="admin-sidebar-rule"></div>
-    <p class="admin-sidebar-caption">Workspace</p>
-    <div class="admin-sidebar-note">
-      <div class="admin-sidebar-note-title">Private workspace</div>
-      <p>Khu vực quản trị riêng. Chỉ Admin được phép thay đổi trạng thái hiển thị của cửa hàng.</p>
+    <div class="my-7 h-px bg-white/10 max-[900px]:hidden"></div>
+    <p class="px-2 text-[9px] font-bold uppercase tracking-[.19em] text-white/50 max-[900px]:hidden">Workspace</p>
+    <div class="mt-auto rounded-2xl border border-white/10 bg-white/5 p-4 max-[900px]:hidden">
+      <div class="flex items-center gap-2 text-[11px] font-bold text-amber-200 before:size-2 before:rounded-full before:bg-emerald-400 before:content-['']">Private workspace</div>
+      <p class="mt-2 text-[11px] leading-relaxed text-white/60">Khu vực quản trị riêng. Chỉ Admin được phép thay đổi trạng thái hiển thị của cửa hàng.</p>
     </div>
-    <p class="admin-sidebar-foot">© 2026 LanVy Shop</p>
+    <p class="pt-4 text-[10px] text-white/40 max-[900px]:hidden">© 2026 LanVy Shop</p>
   </aside>
 
-  <header class="admin-topbar">
-    <div>
-      <p class="admin-top-kicker">LanVy Shop <span class="px-1 text-[#c3cbc2]">/</span> Admin workspace</p>
-      <p class="admin-top-title">Bảng điều khiển</p>
-    </div>
-    <div class="flex items-center gap-3">
-      <span class="admin-auth-pill">Đã xác thực Admin</span>
-      <button id="logoutButton" class="admin-logout" type="button">Đăng xuất <span aria-hidden="true">↗</span></button>
-    </div>
+  <header class="fixed left-64 right-0 top-0 z-30 flex h-[76px] items-center justify-between border-b border-slate-200 bg-white/95 px-[clamp(22px,3.4vw,54px)] backdrop-blur-xl max-[900px]:left-20 max-[900px]:h-[68px] max-[900px]:px-5 max-[620px]:left-14 max-[620px]:h-16 max-[620px]:px-3">
+    <div><p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">LanVy Shop <span class="px-1 text-slate-300">/</span> Admin workspace</p><p class="mt-1 text-sm font-bold">Bảng điều khiển</p></div>
+    <div class="flex items-center gap-3"><span class="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-emerald-800 before:size-2 before:rounded-full before:bg-emerald-500 before:content-[''] max-[620px]:hidden">Đã xác thực Admin</span><button id="logoutButton" type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11px] font-bold text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">Đăng xuất ↗</button></div>
   </header>
 
-  <main class="admin-scroll">
-    <div class="admin-content">
-      <section class="admin-heading-row">
-        <div>
-          <p class="admin-eyebrow">Store management</p>
-          <h1 class="admin-title">Quản trị LanVy Shop<span class="text-[#b3bdaf]">.</span></h1>
-          <p class="admin-intro">Quản lý các trang bán hàng, kiểm soát trạng thái công khai và cập nhật nội dung trực tiếp mà không cần chỉnh sửa mã nguồn.</p>
-        </div>
-        <div class="admin-sync" id="syncLabel">Đang kết nối GitHub...</div>
+  <main class="fixed inset-y-[76px] left-64 right-0 overflow-y-auto overscroll-contain px-[clamp(22px,3.4vw,54px)] py-[clamp(25px,3.5vw,50px)] max-[900px]:inset-y-[68px] max-[900px]:left-20 max-[900px]:px-5 max-[900px]:py-7 max-[620px]:inset-y-16 max-[620px]:left-14 max-[620px]:px-3">
+    <div class="mx-auto w-full max-w-[1460px]">
+      <section class="flex items-end justify-between gap-6 max-[900px]:flex-col max-[900px]:items-start">
+        <div><p class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em] text-slate-400 before:h-px before:w-5 before:bg-blue-300 before:content-['']">Store management</p><h1 class="mt-3 font-serif text-[clamp(29px,3vw,40px)] font-semibold leading-tight tracking-tight text-slate-800">Quản trị LanVy Shop<span class="text-blue-200">.</span></h1><p class="mt-3 max-w-2xl text-[13px] leading-7 text-slate-500">Quản lý các trang bán hàng, kiểm soát trạng thái công khai và cập nhật nội dung trực tiếp mà không cần chỉnh sửa mã nguồn.</p></div>
+        <div id="syncLabel" class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[11px] font-semibold text-slate-500 before:size-2 before:rounded-full before:bg-emerald-500 before:content-['']">Đang kết nối GitHub...</div>
       </section>
 
-      <section class="admin-stats" aria-label="Thống kê cửa hàng">
-        <article class="admin-stat">
-          <p class="admin-stat-label">Tổng số trang</p>
-          <p id="totalCount" class="admin-stat-value">—</p>
-          <p class="admin-stat-hint">Tổng số trang trong hệ thống</p>
-        </article>
-        <article class="admin-stat active">
-          <p class="admin-stat-label">Đang hiển thị</p>
-          <p id="activeCount" class="admin-stat-value">—</p>
-          <p class="admin-stat-hint">Khách hàng có thể truy cập</p>
-        </article>
-        <article class="admin-stat">
-          <p class="admin-stat-label">Đang ẩn</p>
-          <p id="hiddenCount" class="admin-stat-value">—</p>
-          <p class="admin-stat-hint">Đã chặn truy cập trực tiếp</p>
-        </article>
+      <section aria-label="Thống kê cửa hàng" class="mt-8 grid grid-cols-3 gap-4 max-[620px]:mt-5 max-[620px]:grid-cols-1 max-[620px]:gap-2">
+        <article class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-[11px] font-semibold text-slate-500">Tổng số trang</p><p id="totalCount" class="mt-4 text-3xl font-bold tracking-tight text-slate-800">—</p><p class="mt-2 text-[10px] text-slate-400">Tổng số trang trong hệ thống</p></article>
+        <article class="relative overflow-hidden rounded-2xl border border-blue-100 bg-blue-50/60 p-5 shadow-sm"><p class="text-[11px] font-semibold text-slate-500">Đang hiển thị</p><p id="activeCount" class="mt-4 text-3xl font-bold tracking-tight text-blue-700">—</p><p class="mt-2 text-[10px] text-slate-400">Khách hàng có thể truy cập</p></article>
+        <article class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-[11px] font-semibold text-slate-500">Đang ẩn</p><p id="hiddenCount" class="mt-4 text-3xl font-bold tracking-tight text-slate-800">—</p><p class="mt-2 text-[10px] text-slate-400">Đã chặn truy cập trực tiếp</p></article>
       </section>
 
-      <section class="admin-section">
-        <div class="admin-section-head">
-          <div><h2 class="admin-section-title">Trang bán hàng</h2><p class="admin-section-desc">Bật để công khai trang, tắt để chặn cả đường dẫn truy cập trực tiếp.</p></div>
-          <button id="addProductButton" class="admin-add" type="button"><span class="text-base leading-none">＋</span> Thêm trang bán hàng</button>
+      <section class="mt-7 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-5 max-[620px]:flex-col max-[620px]:items-stretch max-[620px]:px-4">
+          <div><h2 class="text-base font-bold tracking-tight">Trang bán hàng</h2><p class="mt-1 text-[11px] leading-relaxed text-slate-500">Bật để công khai trang, tắt để chặn cả đường dẫn truy cập trực tiếp.</p></div>
+          <button id="addProductButton" type="button" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 text-[11px] font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-blue-800">＋ Thêm trang bán hàng</button>
         </div>
-        <div class="admin-toolbar">
-          <input id="searchInput" class="admin-search" type="search" placeholder="⌕  Tìm tên trang bán hàng..." aria-label="Tìm trang bán hàng">
-          <div class="admin-filters" role="group" aria-label="Lọc trạng thái">
-            <button class="filterButton" data-filter="all" aria-pressed="true">Tất cả</button>
-            <button class="filterButton" data-filter="active" aria-pressed="false">Đang bật</button>
-            <button class="filterButton" data-filter="hidden" aria-pressed="false">Đang tắt</button>
+        <div class="flex items-center justify-between gap-4 border-b border-slate-100 bg-slate-50/70 px-6 py-3 max-[620px]:flex-col max-[620px]:items-stretch max-[620px]:px-3">
+          <input id="searchInput" type="search" placeholder="⌕  Tìm tên trang bán hàng..." aria-label="Tìm trang bán hàng" class="h-10 w-full max-w-sm rounded-xl border border-slate-200 bg-white px-3 text-xs outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10">
+          <div class="admin-filters flex gap-1 rounded-xl border border-slate-200 bg-white p-1" role="group" aria-label="Lọc trạng thái">
+            <button class="filterButton rounded-lg bg-blue-700 px-3 py-2 text-[10px] font-semibold text-white" data-filter="all" aria-pressed="true">Tất cả</button>
+            <button class="filterButton rounded-lg px-3 py-2 text-[10px] font-medium text-slate-500 transition hover:bg-slate-100" data-filter="active" aria-pressed="false">Đang bật</button>
+            <button class="filterButton rounded-lg px-3 py-2 text-[10px] font-medium text-slate-500 transition hover:bg-slate-100" data-filter="hidden" aria-pressed="false">Đang tắt</button>
           </div>
         </div>
-        <div id="productList" class="admin-list">
-          <div class="rounded-xl border border-dashed border-[#dce4da] px-5 py-12 text-center text-sm text-[#8295a8]">Đang tải danh sách trang...</div>
-        </div>
-        <div class="admin-section-foot"><span>Trạng thái được lưu trực tiếp vào GitHub.</span><span id="updatedAt">Chưa có dữ liệu cập nhật</span></div>
+        <div id="productList" class="grid gap-3 p-5 max-[620px]:p-3"><div class="rounded-xl border border-dashed border-slate-200 px-5 py-12 text-center text-sm text-slate-500">Đang tải danh sách trang...</div></div>
+        <div class="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 px-6 py-3 text-[10px] text-slate-400 max-[620px]:flex-col max-[620px]:items-start max-[620px]:px-4"><span>Trạng thái được lưu trực tiếp vào GitHub.</span><span id="updatedAt">Chưa có dữ liệu cập nhật</span></div>
       </section>
-
-      <footer class="admin-footer"><span>LanVy Shop · Tân Vy Phát</span><span>Admin workspace · Không công khai với khách hàng</span></footer>
+      <footer class="mt-5 flex justify-between gap-3 text-[10px] text-slate-400 max-[620px]:flex-col"><span>LanVy Shop · Tân Vy Phát</span><span>Admin workspace · Không công khai với khách hàng</span></footer>
     </div>
   </main>
 
-  <dialog id="productDialog" class="m-auto w-[min(94vw,560px)] rounded-[24px] border border-[#dce7f2] bg-white p-0 text-[#203a53] shadow-2xl backdrop:bg-[#071e35]/55 backdrop:backdrop-blur-sm">
+  <dialog id="productDialog" class="m-auto max-h-[90vh] w-[min(94vw,560px)] overflow-auto rounded-3xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm">
     <form id="productForm" class="p-6 sm:p-8">
-      <div class="mb-7 flex items-start justify-between gap-4">
-        <div><p class="text-[10px] font-semibold uppercase tracking-[.22em] text-[#8b9a8d]">Product page settings</p><h3 id="dialogTitle" class="mt-2 text-2xl font-semibold">Thêm trang bán hàng</h3><p class="mt-2 text-xs leading-5 text-[#8497aa]">Thông tin này dùng để quản lý liên kết và trạng thái hiển thị.</p></div>
-        <button id="closeDialogButton" type="button" class="grid size-9 shrink-0 place-items-center rounded-xl border border-[#e3eaf1] text-[#8193a6] transition hover:bg-[#eef4fa]" aria-label="Đóng">×</button>
-      </div>
+      <div class="mb-7 flex items-start justify-between gap-4"><div><p class="text-[10px] font-semibold uppercase tracking-[.22em] text-slate-400">Product page settings</p><h3 id="dialogTitle" class="mt-2 text-2xl font-semibold">Thêm trang bán hàng</h3><p class="mt-2 text-xs leading-5 text-slate-500">Thông tin này dùng để quản lý liên kết và trạng thái hiển thị.</p></div><button id="closeDialogButton" type="button" class="grid size-9 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-100" aria-label="Đóng">×</button></div>
       <input type="hidden" name="id">
       <div class="space-y-4">
-        <div><label for="productName" class="mb-1.5 block text-xs font-semibold">Tên trang / sản phẩm *</label><input id="productName" name="name" required maxlength="100" placeholder="Ví dụ: Nước giặt Mẹ Chọn" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#0065b7] focus:ring-4 focus:ring-[#0065b7]/[.07]"></div>
-        <div><label for="productDescription" class="mb-1.5 block text-xs font-semibold">Mô tả ngắn</label><input id="productDescription" name="description" maxlength="240" placeholder="Hương hoa anh đào | 3000gr" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#0065b7] focus:ring-4 focus:ring-[#0065b7]/[.07]"></div>
-        <div><label for="productUrl" class="mb-1.5 block text-xs font-semibold">Đường dẫn trang *</label><input id="productUrl" name="url" required placeholder="/ten-trang" pattern="/[a-z0-9]+(-[a-z0-9]+)*" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#0065b7] focus:ring-4 focus:ring-[#0065b7]/[.07]"><p class="mt-1.5 text-[11px] text-[#91a2b4]">Ví dụ: /nuocgiatmechon · Trang HTML tương ứng cần tồn tại trong GitHub.</p></div>
-        <div><label for="productImage" class="mb-1.5 block text-xs font-semibold">Đường dẫn ảnh đại diện</label><input id="productImage" name="image" placeholder="/nuocgiatmechon/avatar.jpg" class="h-11 w-full rounded-xl border border-[#dfe6dd] px-3.5 text-sm outline-none focus:border-[#0065b7] focus:ring-4 focus:ring-[#0065b7]/[.07]"></div>
-        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#dce7f2] bg-[#f2f7fc] p-4">
-          <span><span class="block text-sm font-semibold">Công khai trang ngay</span><span class="mt-1 block text-xs text-[#87948a]">Tắt mặc định an toàn. Có thể bật sau.</span></span>
-          <span class="relative inline-flex items-center"><input name="active" type="checkbox" class="peer sr-only"><span class="h-7 w-12 rounded-full bg-[#d8dfd7] transition peer-checked:bg-[#0065b7]"></span><span class="absolute left-1 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5"></span></span>
-        </label>
+        <div><label for="productName" class="mb-1.5 block text-xs font-semibold">Tên trang / sản phẩm *</label><input id="productName" name="name" required maxlength="100" placeholder="Ví dụ: Nước giặt Mẹ Chọn" class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"></div>
+        <div><label for="productDescription" class="mb-1.5 block text-xs font-semibold">Mô tả ngắn</label><input id="productDescription" name="description" maxlength="240" placeholder="Hương hoa anh đào | 3000gr" class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"></div>
+        <div><label for="productUrl" class="mb-1.5 block text-xs font-semibold">Đường dẫn trang *</label><input id="productUrl" name="url" required placeholder="/ten-trang" pattern="/[a-z0-9]+(-[a-z0-9]+)*" class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"><p class="mt-1.5 text-[11px] text-slate-400">Ví dụ: /nuocgiatmechon · Trang HTML tương ứng cần tồn tại trong GitHub.</p></div>
+        <div><label for="productImage" class="mb-1.5 block text-xs font-semibold">Đường dẫn ảnh đại diện</label><input id="productImage" name="image" placeholder="/nuocgiatmechon/avatar.jpg" class="h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"></div>
+        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-blue-100 bg-blue-50/60 p-4"><span><span class="block text-sm font-semibold">Công khai trang ngay</span><span class="mt-1 block text-xs text-slate-500">Tắt mặc định an toàn. Có thể bật sau.</span></span><span class="relative inline-flex items-center"><input name="active" type="checkbox" class="peer sr-only"><span class="h-7 w-12 rounded-full bg-slate-300 transition peer-checked:bg-blue-700"></span><span class="absolute left-1 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5"></span></span></label>
       </div>
       <p id="formError" class="mt-4 hidden rounded-xl bg-red-50 px-3.5 py-3 text-xs text-red-700" role="alert"></p>
-      <div class="mt-7 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <button id="cancelDialogButton" type="button" class="h-11 rounded-xl border border-[#dce7f2] px-5 text-sm font-semibold text-[#58738d] hover:bg-[#f7f9f6]">Hủy</button>
-        <button id="saveProductButton" type="submit" class="h-11 rounded-xl bg-[#0065b7] px-6 text-sm font-semibold text-white transition hover:bg-[#071e35] disabled:opacity-60">Lưu thay đổi</button>
-      </div>
+      <div class="mt-7 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button id="cancelDialogButton" type="button" class="h-11 rounded-xl border border-slate-200 px-5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">Hủy</button><button id="saveProductButton" type="submit" class="h-11 rounded-xl bg-blue-700 px-6 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60">Lưu thay đổi</button></div>
     </form>
   </dialog>
-
-  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-[calc(100vw-40px)] rounded-xl bg-[#071e35] px-5 py-3.5 text-sm text-white shadow-xl" role="status" aria-live="polite"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-[calc(100vw-40px)] rounded-xl bg-slate-950 px-5 py-3.5 text-sm text-white shadow-xl" role="status" aria-live="polite"></div>
 </body>
 </html>
