@@ -14,7 +14,7 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 
 function showToast(message, isError = false) {
   toastElement.textContent = message;
-  toastElement.className = `pointer-events-none fixed bottom-5 right-5 z-50 max-w-[calc(100vw-40px)] rounded-xl px-5 py-3.5 text-sm text-white shadow-xl ${isError ? "bg-[#9d3434]" : "bg-[#071e35]"}`;
+  toastElement.className = `pointer-events-none fixed bottom-5 right-5 z-50 max-w-[calc(100vw-40px)] rounded-xl px-5 py-3.5 text-sm text-white shadow-xl ${isError ? "bg-red-700" : "bg-slate-950"}`;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastElement.classList.add("hidden"), 3200);
 }
@@ -36,7 +36,7 @@ function renderProducts() {
   });
 
   if (!filtered.length) {
-    listElement.innerHTML = `<div class="rounded-2xl border border-dashed border-[#dce4da] px-5 py-12 text-center"><p class="text-sm font-semibold text-[#66766b]">Không tìm thấy trang phù hợp</p><p class="mt-1 text-xs text-[#9aa49a]">Thử thay đổi từ khóa hoặc bộ lọc.</p></div>`;
+    listElement.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-200 px-5 py-12 text-center"><p class="text-sm font-semibold text-slate-600">Không tìm thấy trang phù hợp</p><p class="mt-1 text-xs text-slate-400">Thử thay đổi từ khóa hoặc bộ lọc.</p></div>`;
     return;
   }
 
@@ -44,24 +44,24 @@ function renderProducts() {
     const isReady = Boolean(item.url);
     const image = item.image
       ? `<img src="${escapeHtml(item.image)}" alt="" class="h-full w-full object-contain p-1" loading="lazy" onerror="this.remove()">`
-      : `<span class="text-[10px] font-medium text-[#91a8bf]">NO IMAGE</span>`;
+      : `<span class="text-[10px] font-medium text-slate-400">NO IMAGE</span>`;
     const route = isReady ? escapeHtml(item.url) : "Chưa gắn đường dẫn";
     return `
-      <article class="rounded-2xl border border-[#e3eaf1] bg-white p-4 transition hover:border-[#cbd9ca] hover:shadow-md hover:shadow-[#203a53]/[.035] sm:p-5" data-id="${escapeHtml(item.id)}">
+      <article class="rounded-2xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md sm:p-5" data-id="${escapeHtml(item.id)}">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div class="grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-xl border border-[#edf0eb] bg-[#f1f6fb]">${image}</div>
+          <div class="grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-xl border border-slate-100 bg-slate-50">${image}</div>
           <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2"><h3 class="text-base font-semibold text-[#203a53]">${escapeHtml(item.name)}</h3><span class="rounded-full px-2.5 py-1 text-[10px] font-semibold ${item.active ? "bg-[#eaf3fc] text-[#005da8]" : "bg-[#f3f1eb] text-[#8d826a]"}">${item.active ? "ĐANG HIỂN THỊ" : "ĐANG ẨN"}</span></div>
-            <p class="mt-1.5 truncate text-xs text-[#8193a6]">${escapeHtml(item.description || "Chưa có mô tả")}</p>
-            <p class="mt-2 inline-flex max-w-full items-center gap-1.5 truncate rounded-md bg-[#f1f6fb] px-2 py-1 text-[11px] text-[#6c8298]"><span class="text-[#91a8bf]">↗</span>${route}</p>
+            <div class="flex flex-wrap items-center gap-2"><h3 class="text-base font-semibold text-slate-800">${escapeHtml(item.name)}</h3><span class="rounded-full px-2.5 py-1 text-[10px] font-semibold ${item.active ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-500"}">${item.active ? "ĐANG HIỂN THỊ" : "ĐANG ẨN"}</span></div>
+            <p class="mt-1.5 truncate text-xs text-slate-500">${escapeHtml(item.description || "Chưa có mô tả")}</p>
+            <p class="mt-2 inline-flex max-w-full items-center gap-1.5 truncate rounded-md bg-slate-50 px-2 py-1 text-[11px] text-slate-500"><span class="text-blue-400">↗</span>${route}</p>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#edf0eb] pt-3 sm:min-w-[175px] sm:flex-col sm:items-end sm:justify-center sm:border-0 sm:pt-0">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 sm:min-w-[175px] sm:flex-col sm:items-end sm:justify-center sm:border-0 sm:pt-0">
             <label class="inline-flex items-center gap-3 ${isReady ? "cursor-pointer" : "cursor-not-allowed opacity-50"}" title="${isReady ? "Bật hoặc tắt trang" : "Cần thêm đường dẫn trước khi bật"}">
-              <span class="text-xs font-medium text-[#6c8298]">${item.active ? "ON" : "OFF"}</span>
-              <input type="checkbox" data-toggle="${escapeHtml(item.id)}" class="admin-switch" ${item.active ? "checked" : ""} ${isReady ? "" : "disabled"} aria-label="${item.active ? "Tắt" : "Bật"} trang ${escapeHtml(item.name)}">
+              <span class="text-xs font-medium text-slate-500">${item.active ? "ON" : "OFF"}</span>
+              <span class="relative inline-flex items-center"><input type="checkbox" data-toggle="${escapeHtml(item.id)}" class="peer sr-only" ${item.active ? "checked" : ""} ${isReady ? "" : "disabled"} aria-label="${item.active ? "Tắt" : "Bật"} trang ${escapeHtml(item.name)}"><span class="h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-blue-700 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-600"></span><span class="pointer-events-none absolute left-1 size-4 rounded-full bg-white shadow-sm transition peer-checked:translate-x-5"></span></span>
             </label>
-            ${isReady ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-[#0065b7] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#004f91]" aria-label="Mở trang ${escapeHtml(item.name)}">Mở trang <span aria-hidden="true">↗</span></a>` : ""}
-            <button type="button" data-edit="${escapeHtml(item.id)}" class="rounded-lg border border-[#dce7f2] px-3 py-2 text-xs font-semibold text-[#4e6d88] transition hover:border-[#0065b7] hover:text-[#0065b7]">Chỉnh sửa</button>
+            ${isReady ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-800" aria-label="Mở trang ${escapeHtml(item.name)}">Mở trang <span aria-hidden="true">↗</span></a>` : ""}
+            <button type="button" data-edit="${escapeHtml(item.id)}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-blue-500 hover:text-blue-700">Chỉnh sửa</button>
           </div>
         </div>
       </article>`;
@@ -123,7 +123,7 @@ function openDialog(product = null) {
   form.elements.description.value = product?.description || "";
   form.elements.url.value = product?.url || "";
   form.elements.url.readOnly = Boolean(product);
-  form.elements.url.classList.toggle("bg-[#f4f6f2]", Boolean(product));
+  form.elements.url.classList.toggle("bg-slate-100", Boolean(product));
   form.elements.image.value = product?.image || "";
   form.elements.active.checked = Boolean(product?.active);
   dialog.showModal();
@@ -145,8 +145,8 @@ document.querySelectorAll(".filterButton").forEach(button => {
       const selected = item === button;
       item.setAttribute("aria-pressed", String(selected));
       item.className = selected
-        ? "filterButton rounded-lg bg-[#0065b7] px-3 py-2 text-xs font-semibold text-white"
-        : "filterButton rounded-lg px-3 py-2 text-xs font-medium text-[#71869c] hover:bg-[#eef4fa]";
+        ? "filterButton rounded-lg bg-blue-700 px-3 py-2 text-[10px] font-semibold text-white"
+        : "filterButton rounded-lg px-3 py-2 text-[10px] font-medium text-slate-500 transition hover:bg-slate-100";
     });
     renderProducts();
   });
