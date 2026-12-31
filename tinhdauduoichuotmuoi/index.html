@@ -19,6 +19,7 @@
         }
 
         .deal-option {
+            position: relative;
             font: inherit;
             text-align: left;
             cursor: pointer;
@@ -32,12 +33,64 @@
             flex-direction: column;
             gap: 3px;
             align-items: flex-start;
+            transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease, transform .22s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .deal-option::after {
+            content: "✓";
+            position: absolute;
+            top: 9px;
+            right: 9px;
+            width: 20px;
+            height: 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 999px;
+            color: #fffdf7;
+            background: #194438;
+            font-size: 12px;
+            font-weight: 800;
+            opacity: 0;
+            transform: scale(.65) rotate(-18deg);
+            transition: opacity .2s ease, transform .2s ease;
         }
 
         .deal-option[aria-pressed="true"] {
-            border-color: #194438;
-            box-shadow: 0 0 0 1px #194438;
+            border: 1.5px solid #194438;
+            box-shadow: 0 0 0 3px rgb(25 68 56 / 12%), 0 8px 18px rgb(25 68 56 / 8%);
             background: #e9eee5;
+            transform: translateY(-2px);
+        }
+
+        .deal-option[aria-pressed="true"]::after {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+        }
+
+        .deal-option:hover:not([aria-pressed="true"]) {
+            border-color: #9eae9f;
+            background: #fbfcf7;
+            transform: translateY(-1px);
+        }
+
+        .deal-option:active {
+            transform: scale(.985);
+        }
+
+        [data-product] {
+            transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease, transform .22s ease;
+        }
+
+        [data-product][aria-pressed="true"] {
+            border-color: #194438;
+            box-shadow: 0 0 0 2px rgb(25 68 56 / 14%);
+            background: #e9eee5;
+            transform: translateY(-1px);
+        }
+
+        [data-product]:active {
+            transform: scale(.985);
         }
 
         .deal-option:focus-visible {
@@ -65,14 +118,49 @@
         .deal-total {
             margin-top: 12px;
             padding: 10px 12px;
+            border: 1px solid rgb(25 68 56 / 7%);
             border-radius: 10px;
             background: #e9eee5;
             color: #194438;
             font-size: 14px;
+            transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
+        }
+
+        .deal-total.is-updating {
+            border-color: rgb(25 68 56 / 25%);
+            box-shadow: 0 0 0 3px rgb(25 68 56 / 8%);
         }
 
         .deal-total strong {
+            display: inline-block;
             font-size: 18px;
+        }
+
+        #selectionPrice.price-pop {
+            animation: price-pop .34s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        @keyframes price-pop {
+            0% {
+                opacity: .55;
+                transform: translateY(4px) scale(.96);
+            }
+            65% {
+                opacity: 1;
+                transform: translateY(-1px) scale(1.055);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .deal-option, .deal-option::after, [data-product], .deal-total,
+            #selectionPrice.price-pop {
+                animation: none !important;
+                transition: none !important;
+            }
         }
 
         .deal-summary {
@@ -161,7 +249,8 @@
             <hr class="box-border border-0 [border-top:1px_solid_#dfe4db] [margin:20px_0]"/>
             <div class="box-border text-[25px] text-[#194438] font-bold tracking-[-.04em]">110.000đ <span
                     style="font-size:13px;font-weight:normal;letter-spacing:normal">/ chai</span></div>
-            <p class="box-border m-0 text-[12px] text-[#788276]">Chọn combo để nhận ưu đãi.</p>
+            <p class="box-border m-0 text-[12px] text-[#788276]">Chỉ bán theo các combo có sẵn. Chọn một combo để áp
+                dụng giá ưu đãi.</p>
             <div class="box-border mt-[19px] text-[14px] font-bold">Chọn dòng sản
                 phẩm
             </div>
@@ -192,21 +281,10 @@
                 <button class="deal-option" type="button" data-deal="5" aria-pressed="false"><b>Mua 5 tặng 1</b><strong>550.000đ</strong><small>Nhận
                     6 chai cùng loại</small><small class="deal-extra">Miễn phí vận chuyển</small></button>
             </div>
-            <p class="box-border m-0 text-[14px] font-bold">Số lượng mua (chưa gồm quà)</p>
-            <div class="box-border flex gap-[14px] items-center mt-[8px]">
-                <div class="box-border [border:1px_solid_#cfd9cf] rounded-[9px] flex items-center overflow-hidden bg-[#fffdf7]">
-                    <button aria-label="Giảm số lượng"
-                            class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] border-0 bg-transparent w-[40px] h-[43px] text-[#194438] text-[20px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
-                            id="minus" type="button">−
-                    </button>
-                    <span aria-live="polite" class="box-border min-w-[38px] text-center font-bold text-[14px]"
-                          id="quantity">1</span>
-                    <button aria-label="Tăng số lượng"
-                            class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] border-0 bg-transparent w-[40px] h-[43px] text-[#194438] text-[20px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
-                            id="plus" type="button">+
-                    </button>
-                </div>
-                <span class="box-border text-[#66766c] text-[13px]">Chai 200 ml</span></div>
+            <div class="box-border flex items-center justify-between gap-3 mt-2 text-[13px] text-[#66766c]">
+                <span>Quy cách được áp dụng theo combo đã chọn</span>
+                <strong id="quantity" class="text-[#194438] whitespace-nowrap">1 chai</strong>
+            </div>
             <div class="deal-total" aria-live="polite">
                 Tiền hàng: <strong id="selectionPrice">110.000đ</strong>
                 <div id="selectionOffer" style="font-size:12px"></div>
@@ -537,31 +615,15 @@
                 <h3 class="text-base font-bold mb-3 flex items-center gap-2"><span
                         class="rounded-full bg-[#E9EFE7] text-[#194438] text-xs size-[25px] inline-grid place-items-center">2</span>
                     Sản phẩm đặt hàng</h3>
-                <p class="text-xs text-[#66766c] mb-3">Có thể phối hai loại cho combo 2 và 3 chai. Mua đủ 5 chai cùng
-                    loại được tặng 1 chai cùng loại. Nhập số chai mua, chưa tính quà tặng.</p>
-                <div class="grid gap-3">
-                    <label class="flex items-center gap-3 rounded-[10px] border border-[#dfe4db] bg-white p-3">
-                        <img src="/tinhdauduoichuotmuoi/images/mouse/img3.png" alt=""
-                             class="size-14 shrink-0 object-cover rounded-md">
-                        <span class="flex-1 min-w-0"><strong class="block text-sm text-[#194438]">Pnairex</strong><span
-                                class="block text-xs text-[#66766c]">Xịt đuổi chuột · 200 ml</span></span>
-                        <input id="orderMouse" type="number" min="0" max="99" step="1" value="0" required
-                               inputmode="numeric" aria-label="Số chai Pnairex"
-                               class="w-16 rounded-[8px] border border-[#CFD9CF] p-2 text-center font-bold">
-                    </label>
-                    <label class="flex items-center gap-3 rounded-[10px] border border-[#dfe4db] bg-white p-3">
-                        <img src="/tinhdauduoichuotmuoi/images/mosquito/img3.png" alt=""
-                             class="size-14 shrink-0 object-cover rounded-md">
-                        <span class="flex-1 min-w-0"><strong class="block text-sm text-[#194438]">Pranatha</strong><span
-                                class="block text-xs text-[#66766c]">Xịt khử mùi, đuổi muỗi · 200 ml</span></span>
-                        <input id="orderMosquito" type="number" min="0" max="99" step="1" value="0" required
-                               inputmode="numeric" aria-label="Số chai Pranatha"
-                               class="w-16 rounded-[8px] border border-[#CFD9CF] p-2 text-center font-bold">
-                    </label>
+                <p class="text-xs text-[#66766c] mb-3">Sản phẩm được tự động lấy theo combo đã chọn. Số chai hiển thị
+                    là tổng số chai shop giao, đã bao gồm quà tặng (nếu có).</p>
+                <div id="orderProducts" class="grid gap-3" aria-live="polite">
+                    <p class="m-0 rounded-[10px] border border-dashed border-[#dfe4db] bg-white p-4 text-sm text-[#788276]">
+                        Chưa có sản phẩm trong đơn.</p>
                 </div>
                 <div class="mt-4 rounded-[10px] bg-[#E9EFE7] p-3 text-sm grid gap-2">
-                    <div class="flex justify-between gap-2"><span>Tổng số lượng</span><strong id="orderCount"
-                                                                                              aria-live="polite">0
+                    <div class="flex justify-between gap-2"><span>Tổng số chai nhận</span><strong id="orderCount"
+                                                                                                  aria-live="polite">0
                         chai</strong></div>
                     <div class="flex justify-between gap-2"><span>Tiền hàng</span><strong id="orderPrice">0đ</strong>
                     </div>
@@ -773,14 +835,35 @@
         updateQty();
     }
 
-    function updateQty() {
-        $('quantity').textContent = quantity;
-        $('minus').disabled = quantity === 1;
-        $('plus').disabled = quantity === 99;
-        document.querySelectorAll('[data-deal]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.deal) === quantity)));
+    function updateQty(animate = true) {
+        // quantity luôn là một trong các combo được khai báo sẵn: 1, 2, 3 hoặc 5 chai.
+        const allowedDeals = Object.keys(DEALS).map(Number);
+        if (!allowedDeals.includes(quantity)) quantity = 1;
+
+        $('quantity').textContent = quantity + ' chai';
+        document.querySelectorAll('[data-deal]').forEach(button => {
+            const active = Number(button.dataset.deal) === quantity;
+            button.setAttribute('aria-pressed', String(active));
+        });
+
         const q = quoteOrder({mouse: 0, mosquito: 0, [selected]: quantity});
-        $('selectionPrice').textContent = money(q.amount);
-        $('selectionOffer').textContent = offerText(q);
+        const price = $('selectionPrice');
+        const total = price.closest('.deal-total');
+        price.textContent = money(q.amount);
+        $('selectionOffer').textContent = offerText(q) || 'Giá bán áp dụng theo combo đã chọn.';
+
+        // Hiệu ứng chỉ chạy khi khách đổi lựa chọn, không nhấp nháy lúc vừa tải trang.
+        if (animate) {
+            price.classList.remove('price-pop');
+            total.classList.remove('is-updating');
+            void price.offsetWidth;
+            price.classList.add('price-pop');
+            total.classList.add('is-updating');
+            window.setTimeout(() => total.classList.remove('is-updating'), 420);
+        } else {
+            price.classList.remove('price-pop');
+            total.classList.remove('is-updating');
+        }
     }
 
     function notify(text) {
@@ -869,40 +952,76 @@
     $('manualAddress').addEventListener('change', syncAddressMode);
     syncAddressMode();
 
+    // Đơn hàng lấy số lượng từ combo đã chọn hoặc giỏ hàng; khách không nhập/chỉnh số chai tại form.
+    let orderItems = {mouse: 0, mosquito: 0};
+
     function orderQuantities() {
-        // Ô trống được xem là 0 để phần tổng kết luôn hiển thị số liệu hợp lệ.
-        const readQuantity = id => {
-            const input = $(id);
-            return input.value.trim() === '' ? 0 : input.valueAsNumber;
-        };
-        return {mouse: readQuantity('orderMouse'), mosquito: readQuantity('orderMosquito')};
+        return {...orderItems};
     }
 
-    // Khi người dùng xóa hết số lượng rồi rời khỏi ô nhập, tự khôi phục giá trị 0.
-    ['orderMouse', 'orderMosquito'].forEach(id => {
-        $(id).addEventListener('blur', () => {
-            const input = $(id);
-            if (input.value.trim() === '') {
-                input.value = '0';
-                updateOrderSummary();
-            }
+    function renderOrderProducts(q, deal) {
+        const container = $('orderProducts');
+        const fragment = document.createDocumentFragment();
+        const received = {
+            mouse: q.mouse + deal.gifts.mouse,
+            mosquito: q.mosquito + deal.gifts.mosquito
+        };
+
+        Object.keys(products).forEach(key => {
+            if (q[key] <= 0) return;
+
+            const product = products[key];
+            const card = document.createElement('div');
+            card.className = 'flex items-center gap-3 rounded-[10px] border border-[#dfe4db] bg-white p-3';
+
+            const image = document.createElement('img');
+            image.src = product.feature || product.images[2];
+            image.alt = product.brand + ' · ' + product.type;
+            image.loading = 'eager';
+            image.className = 'size-14 shrink-0 rounded-md bg-[#f7f8f3] object-contain';
+
+            const info = document.createElement('div');
+            info.className = 'min-w-0 flex-1';
+            const name = document.createElement('strong');
+            name.className = 'block text-sm font-bold text-[#194438]';
+            name.textContent = product.brand;
+            const detail = document.createElement('span');
+            detail.className = 'block text-xs text-[#66766c]';
+            detail.textContent = product.type + ' · 200 ml';
+            info.append(name, detail);
+
+            const count = document.createElement('strong');
+            count.className = 'shrink-0 whitespace-nowrap rounded-lg bg-[#e9efe7] px-3 py-2 text-sm font-bold text-[#194438]';
+            count.textContent = received[key] + ' chai';
+            count.setAttribute('aria-label', received[key] + ' chai ' + product.brand + ' được giao');
+
+            card.append(image, info, count);
+            fragment.append(card);
         });
-    });
+
+        if (!fragment.childNodes.length) {
+            const empty = document.createElement('p');
+            empty.className = 'm-0 rounded-[10px] border border-dashed border-[#dfe4db] bg-white p-4 text-sm text-[#788276]';
+            empty.textContent = 'Chưa có sản phẩm trong đơn.';
+            fragment.append(empty);
+        }
+        container.replaceChildren(fragment);
+        return received;
+    }
 
     function updateOrderSummary() {
         const q = orderQuantities();
         const valid = Object.values(q).every(n => Number.isInteger(n) && n >= 0 && n <= 99);
         const deal = quoteOrder(valid ? q : {mouse: 0, mosquito: 0});
-        $('orderCount').textContent = deal.paid + ' chai mua' + (deal.giftBottles ? ' + ' + deal.giftBottles + ' chai tặng' : '');
+        const received = renderOrderProducts(valid ? q : {mouse: 0, mosquito: 0}, deal);
+        const totalReceived = received.mouse + received.mosquito;
+        $('orderCount').textContent = totalReceived + ' chai';
         $('orderPrice').textContent = money(deal.amount);
         $('orderShipping').textContent = deal.freeShipping ? '0đ (Freeship)' : 'Chờ xác nhận';
         $('orderTotal').textContent = money(deal.amount) + (deal.freeShipping || !deal.paid ? '' : ' + phí ship');
         $('orderOffers').textContent = offerText(deal);
         $('formError').hidden = true;
     }
-
-    $('orderMouse').addEventListener('input', updateOrderSummary);
-    $('orderMosquito').addEventListener('input', updateOrderSummary);
 
     function syncOrderScroll() {
         document.body.classList.toggle('overflow-hidden', orderModal.open || success.open);
@@ -911,8 +1030,11 @@
     function openOrder(items, source) {
         if (sending || orderModal.open) return;
         orderSource = source;
-        $('orderMouse').value = items.mouse || 0;
-        $('orderMosquito').value = items.mosquito || 0;
+        const normalizeOrderCount = value => Number.isInteger(value) ? Math.max(0, Math.min(99, value)) : 0;
+        orderItems = {
+            mouse: normalizeOrderCount(items?.mouse ?? 0),
+            mosquito: normalizeOrderCount(items?.mosquito ?? 0)
+        };
         updateOrderSummary();
         if ($('modal').open) $('modal').close();
         orderModal.showModal();
@@ -957,11 +1079,18 @@
         formData.set('Dia_Chi', $('address').value.trim());
         formData.set('Dia_Chi_Day_Du', [$('address').value.trim(), wardValue, manual ? '' : district.value, provinceValue].filter(Boolean).join(', '));
         formData.set('Nguon_Don_Hang', 'Pnairex & Pranatha');
-        formData.set('San_Pham', Object.keys(q).filter(k => q[k] > 0).map(k => `${products[k].brand} - ${products[k].type} 200 ml x ${q[k]} chai`).join('; '));
+        const deal = quoteOrder(q);
+        const receivedCounts = {
+            mouse: q.mouse + deal.gifts.mouse,
+            mosquito: q.mosquito + deal.gifts.mosquito
+        };
+        formData.set('San_Pham', Object.keys(q).filter(k => q[k] > 0).map(k => {
+            const giftCount = receivedCounts[k] - q[k];
+            return `${products[k].brand} - ${products[k].type} 200 ml: ${q[k]} chai mua${giftCount ? ` + ${giftCount} chai tặng` : ''} = ${receivedCounts[k]} chai giao`;
+        }).join('; '));
         formData.set('Pnairex_So_Luong', String(q.mouse));
         formData.set('Pranatha_So_Luong', String(q.mosquito));
         formData.set('Tong_So_Chai', String(q.mouse + q.mosquito));
-        const deal = quoteOrder(q);
         formData.set('Tien_Hang', money(deal.amount));
         formData.set('Phi_Van_Chuyen', deal.freeShipping ? '0đ (Freeship)' : 'Chờ xác nhận');
         formData.set('Tong_Thanh_Toan', money(deal.amount) + (deal.freeShipping ? '' : ' + phí ship (chờ xác nhận)'));
@@ -1018,14 +1147,6 @@
         quantity = Number(b.dataset.deal);
         updateQty();
     });
-    $('minus').onclick = () => {
-        quantity = Math.max(1, quantity - 1);
-        updateQty();
-    };
-    $('plus').onclick = () => {
-        quantity = Math.min(99, quantity + 1);
-        updateQty();
-    };
     $('addBtn').onclick = () => {
         const added = quantity;
         if (cart[selected] + added > 99) return notify('Giỏ hàng không thể vượt quá 99 chai cho mỗi sản phẩm.');
