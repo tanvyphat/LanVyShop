@@ -10,181 +10,7 @@
           content="form-action 'self' https://formspree.io; connect-src 'self' https://formspree.io;">
     <link rel="icon" href="/logo/logo.ico" type="image/webp">
     <link rel="stylesheet" href="/css/output.css">
-    <style>
-        .deal-grid {
-            display: grid;
-            grid-template-columns:repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            margin: 8px 0 18px;
-        }
 
-        .deal-option {
-            position: relative;
-            font: inherit;
-            text-align: left;
-            cursor: pointer;
-            background: #fffdf7;
-            border: 1px solid #d8dfd5;
-            border-radius: 12px;
-            padding: 12px;
-            color: #23352e;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            align-items: flex-start;
-            transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease, transform .22s ease;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .deal-option::after {
-            content: "✓";
-            position: absolute;
-            top: 9px;
-            right: 9px;
-            width: 20px;
-            height: 20px;
-            display: grid;
-            place-items: center;
-            border-radius: 999px;
-            color: #fffdf7;
-            background: #194438;
-            font-size: 12px;
-            font-weight: 800;
-            opacity: 0;
-            transform: scale(.65) rotate(-18deg);
-            transition: opacity .2s ease, transform .2s ease;
-        }
-
-        .deal-option[aria-pressed="true"] {
-            border: 1.5px solid #194438;
-            box-shadow: 0 0 0 3px rgb(25 68 56 / 12%), 0 8px 18px rgb(25 68 56 / 8%);
-            background: #e9eee5;
-            transform: translateY(-2px);
-        }
-
-        .deal-option[aria-pressed="true"]::after {
-            opacity: 1;
-            transform: scale(1) rotate(0);
-        }
-
-        .deal-option:hover:not([aria-pressed="true"]) {
-            border-color: #9eae9f;
-            background: #fbfcf7;
-            transform: translateY(-1px);
-        }
-
-        .deal-option:active {
-            transform: scale(.985);
-        }
-
-        [data-product] {
-            transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease, transform .22s ease;
-        }
-
-        [data-product][aria-pressed="true"] {
-            border-color: #194438;
-            box-shadow: 0 0 0 2px rgb(25 68 56 / 14%);
-            background: #e9eee5;
-            transform: translateY(-1px);
-        }
-
-        [data-product]:active {
-            transform: scale(.985);
-        }
-
-        .deal-option:focus-visible {
-            outline: 3px solid #c58d39;
-            outline-offset: 3px;
-        }
-
-        .deal-option strong {
-            color: #194438;
-            font-size: 18px;
-            line-height: 1.3;
-        }
-
-        .deal-option small {
-            font-size: 12px;
-            line-height: 1.4;
-            color: #567467;
-        }
-
-        .deal-option .deal-extra {
-            color: #79500e;
-            font-weight: bold;
-        }
-
-        .deal-total {
-            margin-top: 12px;
-            padding: 10px 12px;
-            border: 1px solid rgb(25 68 56 / 7%);
-            border-radius: 10px;
-            background: #e9eee5;
-            color: #194438;
-            font-size: 14px;
-            transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
-        }
-
-        .deal-total.is-updating {
-            border-color: rgb(25 68 56 / 25%);
-            box-shadow: 0 0 0 3px rgb(25 68 56 / 8%);
-        }
-
-        .deal-total strong {
-            display: inline-block;
-            font-size: 18px;
-        }
-
-        #selectionPrice.price-pop {
-            animation: price-pop .34s cubic-bezier(.2, .8, .2, 1);
-        }
-
-        @keyframes price-pop {
-            0% {
-                opacity: .55;
-                transform: translateY(4px) scale(.96);
-            }
-            65% {
-                opacity: 1;
-                transform: translateY(-1px) scale(1.055);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .deal-option, .deal-option::after, [data-product], .deal-total,
-            #selectionPrice.price-pop {
-                animation: none !important;
-                transition: none !important;
-            }
-        }
-
-        .deal-summary {
-            margin: 12px 0;
-            padding: 12px;
-            border-radius: 10px;
-            background: #e9eee5;
-            font-size: 14px;
-        }
-
-        .deal-summary p {
-            margin: 4px 0;
-        }
-
-        @media (max-width: 360px) {
-            .deal-option {
-                padding: 9px;
-            }
-
-            .deal-option strong {
-                font-size: 16px;
-            }
-        }
-    </style>
 </head>
 <body class="box-border m-0 bg-[#F8F6EF] text-[#23352E] leading-[1.6] antialiased">
 <div class="box-border bg-[#102F27] text-[#e4eae2] text-center [padding:7px_14px] text-[11px] tracking-[.08em] [@media(max-width:640px)]:text-[10px]">
@@ -248,7 +74,7 @@
             </div>
             <hr class="box-border border-0 [border-top:1px_solid_#dfe4db] [margin:20px_0]"/>
             <div class="box-border text-[25px] text-[#194438] font-bold tracking-[-.04em]">110.000đ <span
-                    style="font-size:13px;font-weight:normal;letter-spacing:normal">/ chai</span></div>
+                    class="text-[13px] font-normal tracking-normal">/ chai</span></div>
             <p class="box-border m-0 text-[12px] text-[#788276]">Chỉ bán theo các combo có sẵn. Chọn một combo để áp
                 dụng giá ưu đãi.</p>
             <div class="box-border mt-[19px] text-[14px] font-bold">Chọn dòng sản
@@ -256,14 +82,14 @@
             </div>
             <div class="box-border grid grid-cols-2 gap-[10px] [margin:10px_0_18px]">
                 <button aria-pressed="true"
-                        class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] bg-[#fffdf7] [border:1px_solid_#d8dfd5] flex items-center gap-[10px] rounded-[12px] text-left [padding:11px] text-[#23352E] [@media(max-width:640px)]:[padding:9px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed aria-pressed:[border:1.5px_solid_#194438] aria-pressed:bg-[#e9eee5] aria-pressed:[box-shadow:0_0_0_1px_#194438]"
+                        class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] bg-[#fffdf7] [border:1px_solid_#d8dfd5] flex items-center gap-[10px] rounded-[12px] text-left [padding:11px] text-[#23352E] [@media(max-width:640px)]:[padding:9px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed aria-pressed:[border:1.5px_solid_#194438] aria-pressed:bg-[#e9eee5] aria-pressed:[box-shadow:0_0_0_1px_#194438] transition-all duration-[220ms] active:scale-[.985] aria-pressed:-translate-y-px motion-reduce:transition-none"
                         data-product="mouse" type="button"><span
                         class="box-border w-[28px] h-[34px] flex-none rounded-[6px] block [background:linear-gradient(180deg,#194438_36%,#e8b45b_36%)]"></span><span
                         class="box-border"><b class="box-border text-[13px] block leading-[1.3]">Pnairex</b><small
                         class="box-border text-[11px] text-[#718075] block">Xịt đuổi chuột</small></span>
                 </button>
                 <button aria-pressed="false"
-                        class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] bg-[#fffdf7] [border:1px_solid_#d8dfd5] flex items-center gap-[10px] rounded-[12px] text-left [padding:11px] text-[#23352E] [@media(max-width:640px)]:[padding:9px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed aria-pressed:[border:1.5px_solid_#194438] aria-pressed:bg-[#e9eee5] aria-pressed:[box-shadow:0_0_0_1px_#194438]"
+                        class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] bg-[#fffdf7] [border:1px_solid_#d8dfd5] flex items-center gap-[10px] rounded-[12px] text-left [padding:11px] text-[#23352E] [@media(max-width:640px)]:[padding:9px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed aria-pressed:[border:1.5px_solid_#194438] aria-pressed:bg-[#e9eee5] aria-pressed:[box-shadow:0_0_0_1px_#194438] transition-all duration-[220ms] active:scale-[.985] aria-pressed:-translate-y-px motion-reduce:transition-none"
                         data-product="mosquito" type="button"><span
                         class="box-border w-[28px] h-[34px] flex-none rounded-[6px] block [background:linear-gradient(180deg,#f1f1e9_24%,#194438_24%)]"></span><span
                         class="box-border"><b class="box-border text-[13px] block leading-[1.3]">Pranatha</b><small
@@ -271,49 +97,66 @@
                 </button>
             </div>
             <p class="box-border m-0 text-[14px] font-bold">Chọn deal</p>
-            <div class="deal-grid" role="group" aria-label="Chọn combo ưu đãi">
-                <button class="deal-option" type="button" data-deal="1" aria-pressed="true"><b>1 chai</b><strong>110.000đ</strong><small>Giá
+            <div class="grid grid-cols-2 gap-[10px] [margin:8px_0_18px]" role="group" aria-label="Chọn combo ưu đãi">
+                <button class="relative [font:inherit] text-left cursor-pointer bg-[#fffdf7] [border:1px_solid_#d8dfd5] rounded-[12px] p-3 text-[#23352e] min-w-0 flex flex-col gap-[3px] items-start transition-all duration-[220ms] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-3 active:scale-[.985] aria-pressed:[border:1.5px_solid_#194438] aria-pressed:shadow-[0_0_0_3px_rgb(25_68_56_/_12%),0_8px_18px_rgb(25_68_56_/_8%)] aria-pressed:bg-[#e9eee5] aria-pressed:-translate-y-0.5 after:content-['✓'] after:absolute after:top-[9px] after:right-[9px] after:w-5 after:h-5 after:grid after:place-items-center after:rounded-full after:text-[#fffdf7] after:bg-[#194438] after:text-xs after:font-extrabold after:opacity-0 after:scale-[.65] after:-rotate-[18deg] after:transition-all after:duration-200 aria-pressed:after:opacity-100 aria-pressed:after:scale-100 aria-pressed:after:rotate-0 hover:aria-pressed:bg-[#e9eee5] hover:not-aria-pressed:border-[#9eae9f] hover:not-aria-pressed:bg-[#fbfcf7] hover:not-aria-pressed:-translate-y-px max-[360px]:p-[9px] motion-reduce:transition-none"
+                        type="button" data-deal="1" aria-pressed="true"><b class="font-normal">1 chai</b><strong
+                        class="text-[18px] leading-[1.3] text-[#194438] max-[360px]:text-base">110.000đ</strong><small
+                        class="text-xs leading-[1.4] text-[#567467]">Giá
                     mua lẻ</small></button>
-                <button class="deal-option" type="button" data-deal="2" aria-pressed="false"><b>Combo 2 chai</b><strong>215.000đ</strong><small>Giảm
+                <button class="relative [font:inherit] text-left cursor-pointer bg-[#fffdf7] [border:1px_solid_#d8dfd5] rounded-[12px] p-3 text-[#23352e] min-w-0 flex flex-col gap-[3px] items-start transition-all duration-[220ms] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-3 active:scale-[.985] aria-pressed:[border:1.5px_solid_#194438] aria-pressed:shadow-[0_0_0_3px_rgb(25_68_56_/_12%),0_8px_18px_rgb(25_68_56_/_8%)] aria-pressed:bg-[#e9eee5] aria-pressed:-translate-y-0.5 after:content-['✓'] after:absolute after:top-[9px] after:right-[9px] after:w-5 after:h-5 after:grid after:place-items-center after:rounded-full after:text-[#fffdf7] after:bg-[#194438] after:text-xs after:font-extrabold after:opacity-0 after:scale-[.65] after:-rotate-[18deg] after:transition-all after:duration-200 aria-pressed:after:opacity-100 aria-pressed:after:scale-100 aria-pressed:after:rotate-0 hover:aria-pressed:bg-[#e9eee5] hover:not-aria-pressed:border-[#9eae9f] hover:not-aria-pressed:bg-[#fbfcf7] hover:not-aria-pressed:-translate-y-px max-[360px]:p-[9px] motion-reduce:transition-none"
+                        type="button" data-deal="2" aria-pressed="false"><b class="font-normal">Combo 2 chai</b><strong
+                        class="text-[18px] leading-[1.3] text-[#194438] max-[360px]:text-base">215.000đ</strong><small
+                        class="text-xs leading-[1.4] text-[#567467]">Giảm
                     10.000đ</small></button>
-                <button class="deal-option" type="button" data-deal="3" aria-pressed="false"><b>Combo 3 chai</b><strong>320.000đ</strong><small>Giảm
-                    18.000đ</small><small class="deal-extra">Tặng 1 cục xà bông gạo</small></button>
-                <button class="deal-option" type="button" data-deal="5" aria-pressed="false"><b>Mua 5 tặng 1</b><strong>550.000đ</strong><small>Nhận
-                    6 chai cùng loại</small><small class="deal-extra">Miễn phí vận chuyển</small></button>
+                <button class="relative [font:inherit] text-left cursor-pointer bg-[#fffdf7] [border:1px_solid_#d8dfd5] rounded-[12px] p-3 text-[#23352e] min-w-0 flex flex-col gap-[3px] items-start transition-all duration-[220ms] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-3 active:scale-[.985] aria-pressed:[border:1.5px_solid_#194438] aria-pressed:shadow-[0_0_0_3px_rgb(25_68_56_/_12%),0_8px_18px_rgb(25_68_56_/_8%)] aria-pressed:bg-[#e9eee5] aria-pressed:-translate-y-0.5 after:content-['✓'] after:absolute after:top-[9px] after:right-[9px] after:w-5 after:h-5 after:grid after:place-items-center after:rounded-full after:text-[#fffdf7] after:bg-[#194438] after:text-xs after:font-extrabold after:opacity-0 after:scale-[.65] after:-rotate-[18deg] after:transition-all after:duration-200 aria-pressed:after:opacity-100 aria-pressed:after:scale-100 aria-pressed:after:rotate-0 hover:aria-pressed:bg-[#e9eee5] hover:not-aria-pressed:border-[#9eae9f] hover:not-aria-pressed:bg-[#fbfcf7] hover:not-aria-pressed:-translate-y-px max-[360px]:p-[9px] motion-reduce:transition-none"
+                        type="button" data-deal="3" aria-pressed="false"><b class="font-normal">Combo 3 chai</b><strong
+                        class="text-[18px] leading-[1.3] text-[#194438] max-[360px]:text-base">320.000đ</strong><small
+                        class="text-xs leading-[1.4] text-[#567467]">Giảm
+                    18.000đ</small><small class="text-xs leading-[1.4] text-[#79500e] font-bold">Tặng 1 cục xà bông
+                    gạo</small></button>
+                <button class="relative [font:inherit] text-left cursor-pointer bg-[#fffdf7] [border:1px_solid_#d8dfd5] rounded-[12px] p-3 text-[#23352e] min-w-0 flex flex-col gap-[3px] items-start transition-all duration-[220ms] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-3 active:scale-[.985] aria-pressed:[border:1.5px_solid_#194438] aria-pressed:shadow-[0_0_0_3px_rgb(25_68_56_/_12%),0_8px_18px_rgb(25_68_56_/_8%)] aria-pressed:bg-[#e9eee5] aria-pressed:-translate-y-0.5 after:content-['✓'] after:absolute after:top-[9px] after:right-[9px] after:w-5 after:h-5 after:grid after:place-items-center after:rounded-full after:text-[#fffdf7] after:bg-[#194438] after:text-xs after:font-extrabold after:opacity-0 after:scale-[.65] after:-rotate-[18deg] after:transition-all after:duration-200 aria-pressed:after:opacity-100 aria-pressed:after:scale-100 aria-pressed:after:rotate-0 hover:aria-pressed:bg-[#e9eee5] hover:not-aria-pressed:border-[#9eae9f] hover:not-aria-pressed:bg-[#fbfcf7] hover:not-aria-pressed:-translate-y-px max-[360px]:p-[9px] motion-reduce:transition-none"
+                        type="button" data-deal="5" aria-pressed="false"><b class="font-normal">Mua 5 tặng 1</b><strong
+                        class="text-[18px] leading-[1.3] text-[#194438] max-[360px]:text-base">550.000đ</strong><small
+                        class="text-xs leading-[1.4] text-[#567467]">Nhận
+                    6 chai cùng loại</small><small class="text-xs leading-[1.4] text-[#79500e] font-bold">Miễn phí vận
+                    chuyển</small></button>
             </div>
             <div class="box-border flex items-center justify-between gap-3 mt-2 text-[13px] text-[#66766c]">
                 <span>Quy cách được áp dụng theo combo đã chọn</span>
                 <strong id="quantity" class="text-[#194438] whitespace-nowrap">1 chai</strong>
             </div>
-            <div class="deal-total" aria-live="polite">
-                Tiền hàng: <strong id="selectionPrice">110.000đ</strong>
-                <div id="selectionOffer" style="font-size:12px"></div>
-            </div>
-            <div class="box-border grid gap-[9px] mt-[17px]">
-                <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-[#194438] text-white focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#102F27]"
-                        id="addBtn" type="button">Thêm vào giỏ hàng
-                </button>
-                <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-[#E8B45B] [border-color:#e8b45b] text-[#102F27] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
-                        id="buyBtn" type="button">Mua ngay
-                </button>
-                <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-transparent text-[#194438] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
-                        type="button" onclick="window.location.href='https://zalo.me/0926616674'">Liên hệ tư vấn
-                </button>
-            </div>
-            <div class="box-border grid grid-cols-3 gap-[10px] mt-[20px] [border-top:1px_solid_#dfe4db] pt-[15px] [@media(max-width:640px)]:gap-[6px]">
-                <div class="box-border text-[12px] text-[#68766c]"><b
-                        class="box-border block text-[#194438] text-[13px] [@media(max-width:640px)]:text-[12px]">200
-                    ml</b>Dung tích
+            <div class="mt-3 rounded-xl border border-[#dce5da] bg-[#e9eee5] px-3.5 py-3 text-sm text-[#194438] transition-all duration-[220ms]" aria-live="polite">
+                <div class="flex items-center justify-between gap-3">
+                    <span class="text-[13px] font-medium text-[#52675b]">Tiền hàng</span>
+                    <strong id="selectionPrice" class="inline-block text-lg font-extrabold tabular-nums text-[#183c31] transition-transform duration-300 motion-reduce:transition-none">110.000đ</strong>
                 </div>
-                <div class="box-border text-[12px] text-[#68766c]"><b
-                        class="box-border block text-[#194438] text-[13px] [@media(max-width:640px)]:text-[12px]">Dạng
-                    xịt</b>Thiết kế vòi xịt
-                </div>
-                <div class="box-border text-[12px] text-[#68766c]"><b
-                        class="box-border block text-[#194438] text-[13px] [@media(max-width:640px)]:text-[12px]">Việt
-                    Nam</b>Xuất xứ trên nhãn
-                </div>
+                <div id="selectionOffer" class="mt-1 text-xs leading-relaxed text-[#607166]"></div>
             </div>
+        <div class="box-border grid gap-[9px] mt-[17px]">
+            <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-[#194438] text-white focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#102F27]"
+                    id="addBtn" type="button">Thêm vào giỏ hàng
+            </button>
+            <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-[#E8B45B] [border-color:#e8b45b] text-[#102F27] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                    id="buyBtn" type="button">Mua ngay
+            </button>
+            <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-transparent text-[#194438] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                    type="button" onclick="window.location.href='https://zalo.me/0926616674'">Liên hệ tư vấn
+            </button>
+        </div>
+        <div class="box-border grid grid-cols-3 gap-[10px] mt-[20px] [border-top:1px_solid_#dfe4db] pt-[15px] [@media(max-width:640px)]:gap-[6px]">
+            <div class="box-border text-[12px] text-[#68766c]"><b
+                    class="box-border block text-[#194438] text-[13px] [@media(max-width:640px)]:text-[12px]">200
+                ml</b>Dung tích
+            </div>
+            <div class="box-border text-[12px] text-[#68766c]"><b
+                    class="box-border block text-[#194438] text-[13px] [@media(max-width:640px)]:text-[12px]">Dạng
+                xịt</b>Thiết kế vòi xịt
+            </div>
+            <div class="box-border text-[12px] text-[#68766c]"><b
+                    class="box-border block text-[#194438] text-[13px] [@media(max-width:640px)]:text-[12px]">Việt
+                Nam</b>Xuất xứ trên nhãn
+            </div>
+        </div>
         </div>
     </section>
     <!-- 02. Mô tả + ảnh minh họa -->
@@ -345,6 +188,57 @@
                 </div>
             </div>
         </div>
+        <!-- Video giới thiệu: source thay đổi theo sản phẩm đang được chọn. -->
+        <section
+                class="box-border mt-[38px] rounded-[22px] overflow-hidden bg-[#f0f2e9] [border:1px_solid_#dfe5d8] [padding:clamp(20px,4vw,38px)]"
+                id="productVideoSection" aria-labelledby="productVideoHeading"
+                class="transition-[opacity,transform] duration-[220ms] ease-in-out">
+            <div class="box-border grid grid-cols-[1fr_auto] gap-[28px] items-center [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[20px]">
+                <div class="box-border max-w-[470px]">
+                    <div class="box-border text-[11px] tracking-[.18em] uppercase font-bold text-[#71836f]">
+                        02 / PRODUCT EXPERIENCE
+                    </div>
+                    <h3 class="box-border [margin:10px_0_12px] text-[clamp(25px,3.2vw,38px)] leading-[1.12] tracking-[-.04em] text-[#102f27]"
+                        id="productVideoHeading">Khám phá sản phẩm qua video</h3>
+                    <p class="box-border m-0 text-[14px] leading-[1.75] text-[#66766c]"
+                       id="productVideoDescription">
+                        Xem trực quan sản phẩm, thiết kế chai và cách sử dụng.
+                    </p>
+                    <div class="box-border inline-flex items-center gap-[8px] mt-[20px] rounded-full bg-white [border:1px_solid_#dce4d8] [padding:8px_12px]">
+                        <span class="box-border block w-[7px] h-[7px] rounded-full bg-[#6b8b68]"></span>
+                        <span class="box-border text-[11px] tracking-[.1em] uppercase font-bold text-[#315b48]"
+                              id="productVideoBrand">PNAIREX</span>
+                        <span class="box-border text-[11px] text-[#89958a]">·</span>
+                        <span class="box-border text-[11px] text-[#718075]">Video sản phẩm</span>
+                    </div>
+                </div>
+                <div class="box-border flex justify-center w-full sm:w-auto">
+                    <div class="box-border relative w-full max-w-[300px] rounded-[18px] overflow-hidden bg-[#102f27] [border:5px_solid_#ffffff] shadow-[0_16px_38px_rgba(16,47,39,.14)] [@media(max-width:640px)]:max-w-[min(100%,280px)]">
+                        <video
+                                class="box-border block w-full aspect-[9/16] object-contain bg-[#102f27]"
+                                id="productVideo"
+                                muted
+                                loop
+                                playsinline
+                                preload="none"
+                                aria-label="Video giới thiệu sản phẩm đang được chọn">
+                            <source id="productVideoSource"
+                                    src="/tinhdauduoichuotmuoi/videos/pnairex.mp4"
+                                    type="video/mp4"/>
+                            Trình duyệt của bạn không hỗ trợ phát video.
+                        </video>
+                        <button
+                                type="button"
+                                id="productVideoMuteToggle"
+                                class="box-border absolute right-[12px] bottom-[12px] inline-flex items-center gap-[7px] rounded-full bg-[rgba(16,47,39,.82)] text-white text-[11px] font-semibold [padding:9px_12px] shadow-[0_3px_12px_rgba(0,0,0,.2)] backdrop-blur-[8px] transition hover:bg-[#194438] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                                aria-label="Bật âm thanh video" aria-pressed="false" title="Bật âm thanh">
+                            <span id="productVideoMuteIcon" aria-hidden="true">🔇</span>
+                            <span id="productVideoMuteLabel">Bật tiếng</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
         <div class="box-border grid grid-cols-2 rounded-[20px] overflow-hidden bg-[#194438] text-white mt-[32px] min-h-[310px] [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-[22px]">
             <img alt="Hình ảnh mặt trước và mặt sau sản phẩm"
                  class="box-border p-3 block w-full h-full max-h-[370px] object-contain object-[center] bg-[#163b30] [@media(max-width:640px)]:max-h-[280px]"
@@ -507,17 +401,28 @@
         </div>
     </div>
 </footer>
-<dialog class="box-border m-auto w-[min(92vw,480px)] border-0 rounded-[18px] bg-[#F8F6EF] text-[#23352E] [padding:25px] [box-shadow:0_20px_80px_#102f2744] backdrop:bg-[#102f2777] [&amp;_p]:[margin:10px_0]"
-        id="modal" aria-labelledby="modalTitle">
-    <button aria-label="Đóng"
-            class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] float-right border-0 bg-transparent text-[#194438] text-[24px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
-            id="closeModal">×
-    </button>
-    <h2 class="box-border m-0 tracking-[-.045em] leading-[1.15] text-[28px] mb-[12px]" id="modalTitle">Giỏ hàng</h2>
-    <div class="box-border" id="modalBody"></div>
-    <button class="box-border [-webkit-tap-highlight-color:transparent] cursor-pointer [font:inherit] [border:1px_solid_#194438] rounded-[9px] [padding:12px_16px] text-[14px] font-bold text-center block bg-[#194438] text-white w-full mt-[12px] focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#102F27]"
-            id="modalDone">Đóng
-    </button>
+<dialog id="modal" aria-labelledby="modalTitle"
+        class="m-auto w-[calc(100%_-_24px)] max-w-[520px] max-h-[calc(100dvh_-_24px)] overflow-y-auto overscroll-contain border border-[#dfe5da] rounded-[22px] bg-[#fbfaf5] p-0 text-[#23352E] shadow-[0_24px_90px_#102f274d] backdrop:bg-[#102f2780]">
+    <div class="p-5 sm:p-6">
+        <header class="mb-5 flex items-start justify-between gap-4 border-b border-[#e2e7de] pb-4">
+            <div>
+                <p class="mb-1 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#789083]">LANVY SHOP · YOUR
+                    ORDER</p>
+                <h2 id="modalTitle" class="m-0 text-[29px] font-bold leading-tight tracking-[-.05em] text-[#102F27]">Giỏ
+                    hàng</h2>
+                <p class="mt-1 text-[13px] text-[#748075]">Kiểm tra sản phẩm trước khi đặt hàng.</p>
+            </div>
+            <button id="closeModal" type="button" aria-label="Đóng giỏ hàng"
+                    class="grid size-10 shrink-0 place-items-center rounded-full border border-[#dfe5da] bg-white text-xl text-[#194438] transition hover:bg-[#e9eee5] focus-visible:outline-2 focus-visible:outline-[#c58d39]">
+                ×
+            </button>
+        </header>
+        <div id="modalBody" class="space-y-3"></div>
+        <button id="modalDone" type="button"
+                class="mt-4 min-h-11 w-full rounded-xl border border-[#cbd7cd] bg-white px-4 py-3 text-sm font-bold text-[#194438] transition hover:bg-[#f0f3ec] focus-visible:outline-2 focus-visible:outline-[#c58d39] cursor-pointer">
+            Tiếp tục mua sắm
+        </button>
+    </div>
 </dialog>
 <dialog id="orderModal" aria-labelledby="orderTitle"
         class="m-auto w-[calc(100%_-_24px)] max-w-[850px] max-h-[calc(100dvh_-_24px)] overflow-auto overscroll-contain border border-[#CFD9CF] rounded-[18px] bg-[#F8F6EF] text-[#23352E] p-0 shadow-[0_20px_80px_#102f2744] backdrop:bg-[#102f2777]">
@@ -630,7 +535,7 @@
                     <div class="flex justify-between gap-2"><span>Phí vận chuyển</span><strong id="orderShipping">Chờ
                         xác nhận</strong>
                     </div>
-                    <div id="orderOffers" aria-live="polite" style="font-size:12px;color:#194438"></div>
+                    <div id="orderOffers" aria-live="polite" class="text-xs text-[#194438]"></div>
                     <div class="flex justify-between gap-2 pt-2 border-t border-[#CFD9CF] text-[#194438] font-bold">
                         <span>Tổng thanh toán</span><span id="orderTotal">0đ</span></div>
                 </div>
@@ -691,7 +596,8 @@
             intro: 'Tinh dầu xịt Pnairex mang đến giải pháp hỗ trợ xua đuổi chuột, giúp hạn chế chuột lui tới những khu vực trong nhà. Thiết kế dạng chai xịt tiện lợi, dễ dàng sử dụng tại các góc khuất, gầm tủ, nhà kho, góc bếp và những nơi chuột thường xuất hiện.',
             description: 'Tinh dầu xịt đuổi chuột Pnairex là sản phẩm được thiết kế nhằm hỗ trợ xua đuổi chuột bằng mùi hương. Thiết kế chai nhỏ gọn kết hợp vòi xịt dạng cò tiện lợi, giúp người dùng dễ dàng thao tác và sử dụng tại những khu vực cần hạn chế sự xuất hiện của chuột.',
             images: ['/tinhdauduoichuotmuoi/images/mouse/img1.png', '/tinhdauduoichuotmuoi/images/mouse/img2.png', '/tinhdauduoichuotmuoi/images/mouse/img3.png'],
-            feature: '/tinhdauduoichuotmuoi/images/mouse/img3.png'
+            feature: '/tinhdauduoichuotmuoi/images/mouse/img3.png',
+            video: '/tinhdauduoichuotmuoi/videos/pnairex.mp4'
         },
         mosquito: {
             brand: 'Pranatha',
@@ -700,7 +606,8 @@
             intro: 'Tinh dầu xịt Pranatha hương sả chanh mang đến hương thơm tươi mát, giúp khử mùi khó chịu và hỗ trợ xua đuổi muỗi. Thiết kế dạng chai xịt tiện lợi, dễ dàng sử dụng tại các góc khuất, tủ quần áo, gầm giường và những khu vực cần khử mùi trong nhà.',
             description: 'Tinh dầu xịt khử mùi, đuổi muỗi Pranatha kết hợp công dụng khử mùi và hỗ trợ xua đuổi muỗi trong cùng một sản phẩm. Hương sả chanh tươi mát, mang đến cảm giác dễ chịu và góp phần cải thiện không gian sinh hoạt hằng ngày.',
             images: ['/tinhdauduoichuotmuoi/images/mosquito/img1.png', '/tinhdauduoichuotmuoi/images/mosquito/img2.png', '/tinhdauduoichuotmuoi/images/mosquito/img3.png'],
-            feature: '/tinhdauduoichuotmuoi/images/mosquito/img3.png'
+            feature: '/tinhdauduoichuotmuoi/images/mosquito/img3.png',
+            video: '/tinhdauduoichuotmuoi/videos/pranatha.mp4'
         }
     };
     const $ = id => document.getElementById(id);
@@ -797,6 +704,59 @@
         });
     }
 
+    function updateProductVideoMuteButton() {
+        const video = $('productVideo');
+        const button = $('productVideoMuteToggle');
+        const icon = $('productVideoMuteIcon');
+        const label = $('productVideoMuteLabel');
+        if (!video || !button || !icon || !label) return;
+        const muted = video.muted || video.volume === 0;
+        icon.textContent = muted ? '🔇' : '🔊';
+        label.textContent = muted ? 'Bật tiếng' : 'Tắt tiếng';
+        button.setAttribute('aria-label', muted ? 'Bật âm thanh video' : 'Tắt âm thanh video');
+        button.setAttribute('aria-pressed', String(!muted));
+        button.title = muted ? 'Bật âm thanh' : 'Tắt âm thanh';
+    }
+
+    $('productVideoMuteToggle').addEventListener('click', () => {
+        const video = $('productVideo');
+        video.muted = !video.muted;
+        if (!video.muted && video.volume === 0) video.volume = 1;
+        updateProductVideoMuteButton();
+        if (!video.paused) return;
+        video.play().catch(error => {
+            console.warn('Không thể phát video sau khi đổi âm thanh:', error);
+        });
+    });
+
+    // Video chỉ phát khi khu vực video nằm trong viewport; mặc định luôn tắt tiếng.
+    let productVideoInView = false;
+    const productVideoElement = $('productVideo');
+    productVideoElement.muted = true;
+    updateProductVideoMuteButton();
+
+    const productVideoObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            productVideoInView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+            if (productVideoInView && !document.hidden) {
+                productVideoElement.play().catch(error => {
+                    // Trình duyệt có thể chặn autoplay; người dùng vẫn có thể bấm phát.
+                    console.warn('Không thể tự phát video:', error);
+                });
+            } else {
+                productVideoElement.pause();
+            }
+        });
+    }, {threshold: [0, 0.25, 0.5]});
+    productVideoObserver.observe($('productVideoSection'));
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) productVideoElement.pause();
+        else if (productVideoInView) {
+            productVideoElement.play().catch(error => console.warn('Không thể tiếp tục video:', error));
+        }
+    });
+
     function selectProduct(key) {
         if (!Object.prototype.hasOwnProperty.call(products, key)) return;
         selected = key;
@@ -812,6 +772,39 @@
         $('photoTag').textContent = p.brand.toUpperCase() + ' / 200 ML';
         $('featureImage').src = p.feature;
         $('featureImage').alt = 'Mặt trước và mặt sau ' + p.brand;
+
+        // Dừng video cũ và chỉ nạp video của sản phẩm vừa được chọn.
+        const videoSection = $('productVideoSection');
+        videoSection.style.opacity = '0.72';
+        videoSection.style.transform = 'translateY(5px)';
+        window.requestAnimationFrame(() => {
+            videoSection.style.opacity = '1';
+            videoSection.style.transform = 'translateY(0)';
+        });
+
+        const productVideo = $('productVideo');
+        const productVideoSource = $('productVideoSource');
+        productVideo.pause();
+        productVideoSource.src = p.video;
+        // Giữ nguyên lựa chọn bật/tắt tiếng của khách khi đổi sản phẩm.
+        productVideo.loop = true;
+        productVideo.autoplay = false;
+        productVideo.muted = true;
+        productVideo.load();
+        updateProductVideoMuteButton();
+        // Chỉ phát video mới nếu khu vực video đang hiển thị trên màn hình.
+        if (productVideoInView && !document.hidden) {
+            productVideo.play().catch(error => {
+                console.warn('Không thể tự phát video:', error);
+            });
+        }
+        $('productVideoBrand').textContent = p.brand.toUpperCase();
+        $('productVideoHeading').textContent = 'Khám phá ' + p.brand + ' qua video';
+        $('productVideoDescription').textContent =
+            key === 'mouse'
+                ? 'Tìm hiểu thiết kế chai Pnairex và thông tin sử dụng sản phẩm xịt đuổi chuột.'
+                : 'Tìm hiểu thiết kế chai Pranatha và thông tin sử dụng sản phẩm xịt khử mùi, đuổi muỗi.';
+
         document.querySelectorAll('[data-product]').forEach(b => {
             const active = b.dataset.product === key;
             b.setAttribute('aria-pressed', String(active));
@@ -848,21 +841,24 @@
 
         const q = quoteOrder({mouse: 0, mosquito: 0, [selected]: quantity});
         const price = $('selectionPrice');
-        const total = price.closest('.deal-total');
+        const total = price.closest('[aria-live=\"polite\"]');
         price.textContent = money(q.amount);
         $('selectionOffer').textContent = offerText(q) || 'Giá bán áp dụng theo combo đã chọn.';
 
         // Hiệu ứng chỉ chạy khi khách đổi lựa chọn, không nhấp nháy lúc vừa tải trang.
         if (animate) {
-            price.classList.remove('price-pop');
-            total.classList.remove('is-updating');
+            price.classList.remove('scale-105');
+            total.classList.remove('ring-0');
             void price.offsetWidth;
-            price.classList.add('price-pop');
-            total.classList.add('is-updating');
-            window.setTimeout(() => total.classList.remove('is-updating'), 420);
+            price.classList.add('scale-105');
+            total.classList.add('ring-4', 'ring-[rgb(25_68_56_/_8%)]', 'border-[rgb(25_68_56_/_25%)]');
+            window.setTimeout(() => {
+                price.classList.remove('scale-105');
+                total.classList.remove('ring-4', 'ring-[rgb(25_68_56_/_8%)]', 'border-[rgb(25_68_56_/_25%)]');
+            }, 420);
         } else {
-            price.classList.remove('price-pop');
-            total.classList.remove('is-updating');
+            price.classList.remove('scale-105');
+            total.classList.remove('ring-4', 'ring-[rgb(25_68_56_/_8%)]', 'border-[rgb(25_68_56_/_25%)]');
         }
     }
 
@@ -884,19 +880,69 @@
     }
 
     function showCart() {
-        const rows = Object.keys(cart).filter(k => cart[k] > 0).map(k => `<p><b>${products[k].brand}</b> · ${products[k].type} × ${cart[k]} <button type="button" data-remove="${k}" class="float-right text-[#194438] bg-transparent border-0 underline cursor-pointer focus-visible:[outline:3px_solid_#c58d39] focus-visible:outline-offset-4">Xóa</button></p>`).join('');
-        showModal('Giỏ hàng', rows || '<p>Giỏ hàng đang trống.</p>');
-        if (rows) {
-            const q = quoteOrder(cart);
-            $('modalBody').insertAdjacentHTML('beforeend', `<div class="deal-summary"><p>Tiền hàng: <strong>${money(q.amount)}</strong></p><p>${offerText(q)}</p><p>Phí vận chuyển: ${q.freeShipping ? '0đ' : 'Chờ xác nhận'}</p></div><button id="checkoutBtn" type="button" class="mt-3 w-full rounded-[9px] bg-[#E8B45B] text-[#102F27] font-bold p-3 cursor-pointer">Đặt hàng từ giỏ hàng</button>`);
-            $('checkoutBtn').onclick = () => openOrder(cart, 'cart');
-            $('modalBody').querySelectorAll('[data-remove]').forEach(b => b.onclick = () => {
-                cart[b.dataset.remove] = 0;
-                saveCart();
-                countCart();
-                showCart();
-            });
+        const items = Object.keys(cart).filter(k => cart[k] > 0);
+        if (!items.length) {
+            showModal('Giỏ hàng', `
+                <div class="rounded-2xl border border-dashed border-[#cbd7cd] bg-white px-5 py-9 text-center">
+                    <div class="mx-auto mb-3 grid size-14 place-items-center rounded-full bg-[#e9eee5] text-[#194438]">
+                        <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L22 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+                    </div>
+                    <p class="m-0 text-base font-bold text-[#194438]">Giỏ hàng đang trống</p>
+                    <p class="mb-0 mt-1 text-sm text-[#788276]">Chọn sản phẩm và combo phù hợp để thêm vào giỏ nhé.</p>
+                </div>`);
+            return;
         }
+
+        const q = quoteOrder(cart);
+        const rows = items.map(k => `
+            <article class="flex items-center gap-3 rounded-2xl border border-[#e1e7dd] bg-white p-3.5">
+                <div class="grid size-12 shrink-0 place-items-center rounded-xl ${k === 'mouse' ? 'bg-[#e7eee8] text-[#194438]' : 'bg-[#f8eedc] text-[#9a681b]'}">
+                    <span class="text-sm font-black tracking-tight">${products[k].brand.slice(0, 1)}</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <b class="text-[15px] text-[#183c31]">${products[k].brand}</b>
+                        <span class="rounded-full bg-[#edf1e9] px-2 py-0.5 text-[10px] font-bold text-[#607466]">× ${cart[k]}</span>
+                    </div>
+                    <p class="m-0 mt-0.5 text-[12px] leading-snug text-[#7a857b]">${products[k].type}</p>
+                </div>
+                <button type="button" data-remove="${k}" aria-label="Xóa ${products[k].brand} khỏi giỏ hàng"
+                        class="shrink-0 rounded-lg px-2.5 py-2 text-xs font-bold text-[#9b6254] transition hover:bg-[#fbefeb] hover:text-[#874333] focus-visible:outline-2 focus-visible:outline-[#c58d39]">Xóa</button>
+            </article>`).join('');
+
+        showModal('Giỏ hàng', `
+            <div class="mb-3 flex items-center justify-between">
+                <span class="text-sm font-semibold text-[#52675b]">Sản phẩm đã chọn</span>
+                <span class="rounded-full bg-[#e9eee5] px-3 py-1 text-[11px] font-extrabold text-[#194438]">${items.length} dòng sản phẩm</span>
+            </div>
+            <div class="space-y-2.5">${rows}</div>
+            <section class="mt-4 rounded-2xl bg-[#edf1e9] p-4">
+                <div class="mb-2 flex items-center justify-between gap-3 text-sm">
+                    <span class="text-[#607166]">Tiền hàng</span>
+                    <strong class="text-base font-extrabold tabular-nums text-[#183c31]">${money(q.amount)}</strong>
+                </div>
+                <div class="flex items-start justify-between gap-3 text-[12px] leading-relaxed text-[#607166]">
+                    <span class="max-w-[72%]">${offerText(q)}</span>
+                    <span class="shrink-0 font-semibold text-[#194438]">${q.freeShipping ? 'Miễn phí' : 'Chờ xác nhận'}</span>
+                </div>
+                <div class="mt-3 flex items-center justify-between border-t border-[#d6dfd3] pt-3 text-sm">
+                    <span class="font-bold text-[#52675b]">Phí vận chuyển</span>
+                    <strong class="text-[#194438]">${q.freeShipping ? '0đ' : 'Chờ xác nhận'}</strong>
+                </div>
+            </section>
+            <p class="mb-0 mt-3 text-center text-[11px] leading-relaxed text-[#879087]">Shop sẽ xác nhận đơn hàng và thông tin giao hàng với bạn.</p>
+            <button id="checkoutBtn" type="button"
+                    class="mt-4 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#e8b45b] px-4 py-3 text-sm font-extrabold text-[#183c31] shadow-[0_5px_14px_#b9852c26] transition hover:bg-[#edbd6c] active:scale-[.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#194438] cursor-pointer">
+                Đặt hàng từ giỏ hàng <span aria-hidden="true">→</span>
+            </button>`);
+
+        $('checkoutBtn').onclick = () => openOrder(cart, 'cart');
+        $('modalBody').querySelectorAll('[data-remove]').forEach(b => b.onclick = () => {
+            cart[b.dataset.remove] = 0;
+            saveCart();
+            countCart();
+            showCart();
+        });
     }
 
     // 06. Địa chỉ và Formspree (kế thừa luồng xử lý từ trang Mẹ Chọn).
